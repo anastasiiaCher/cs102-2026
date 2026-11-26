@@ -44,7 +44,7 @@ class GameOfLife:
         self.screen.fill(pygame.Color("white"))
 
         # Создание списка клеток
-        self.grid = self.create_grid(randomize=True)
+        self.grid = self.create_grid()
 
         running = True
         while running:
@@ -57,7 +57,7 @@ class GameOfLife:
             self.draw_grid()
 
             # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            self.grid = self.get_next_generation()
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -128,13 +128,15 @@ class GameOfLife:
             Список соседних клеток.
         """
         row, col = cell
+        height = len(self.grid)
+        width = len(self.grid[0])
         neighbours = []
-        for x in range(row - 1, row + 2):
-            for y in range(col - 1, col + 2):
-                if (x, y) == (row, col):
+        for i in range(row - 1, row + 2):
+            for j in range(col - 1, col + 2):
+                if (i, j) == (row, col):
                     continue
-                if 0 <= x < self.cell_width and 0 <= y < self.cell_height:
-                    neighbours.append(self.grid[x][y])
+                if 0 <= i < height and 0 <= j < width:
+                    neighbours.append(self.grid[i][j])
         return neighbours
 
 
@@ -147,4 +149,11 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+        new_grid = []
+        for i, row in enumerate(self.grid):
+            new_row = []
+            for j, cell in enumerate(row):
+                alive = sum(self.get_neighbours((i, j)))
+                new_row.append(int(alive == 3 or (cell == 1 and alive == 2)))
+            new_grid.append(new_row)
+        return new_grid
