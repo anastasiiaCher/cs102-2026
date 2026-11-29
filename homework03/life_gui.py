@@ -7,6 +7,7 @@ from ui import UI
 class GUI(UI):
     def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
         super().__init__(life)
+
         self.cell_size = cell_size
         self.speed = speed
         self.width = self.life.cols * self.cell_size
@@ -82,3 +83,17 @@ if __name__ == "__main__":
     life = GameOfLife((20, 20))
     gui = GUI(life)
     gui.run()
+=======
+
+    def draw_lines(self) -> None:
+        # Copy from previous assignment
+        pass
+
+    def draw_grid(self) -> None:
+        # Copy from previous assignment
+        pass
+
+    def run(self) -> None:
+        # Copy from previous assignment
+        pass
+

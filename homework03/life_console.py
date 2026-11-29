@@ -9,6 +9,7 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
+
         """Отобразить рамку."""
         screen.addstr(0, 0, "-" * (self.life.cols + 2))
         screen.addstr(self.life.rows + 1, 0, "-" * (self.life.cols + 2))
@@ -46,3 +47,16 @@ if __name__ == "__main__":
     life = GameOfLife((5, 5))
     console = Console(life)
     console.run()
+=======
+        """ Отобразить рамку. """
+        pass
+
+    def draw_grid(self, screen) -> None:
+        """ Отобразить состояние клеток. """
+        pass
+
+    def run(self) -> None:
+        screen = curses.initscr()
+        # PUT YOUR CODE HERE
+        curses.endwin()
+

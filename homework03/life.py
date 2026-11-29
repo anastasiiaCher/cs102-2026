@@ -1,7 +1,10 @@
 import pathlib
 import random
 import typing as tp
+
 from email.utils import collapse_rfc2231_value
+=======
+
 
 import pygame
 from pygame.locals import *
@@ -31,6 +34,7 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         # Copy from previous assignment
+
 
         grid = []
         for i in range(self.rows):
@@ -79,37 +83,60 @@ class GameOfLife:
                     row.append(0)
             new_grid.append(row)
         return new_grid
+=======
+        pass
+
+    def get_neighbours(self, cell: Cell) -> Cells:
+        # Copy from previous assignment
+        pass
+
+    def get_next_generation(self) -> Grid:
+        # Copy from previous assignment
+        pass
+
 
     def step(self) -> None:
         """
         Выполнить один шаг игры.
         """
+
         self.prev_generation = [row.copy() for row in self.curr_generation]
         self.curr_generation = self.get_next_generation()
         self.generations += 1
+=======
+        pass
+
 
     @property
     def is_max_generations_exceeded(self) -> bool:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
+
         if self.max_generations is None:
             return False
 
         return self.generations >= self.max_generations
+=======
+        pass
+
 
     @property
     def is_changing(self) -> bool:
         """
         Изменилось ли состояние клеток с предыдущего шага.
         """
+
         return self.prev_generation != self.curr_generation
+=======
+        pass
 
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
         """
         Прочитать состояние клеток из указанного файла.
         """
+
         grid = []
         with open(filename, "r") as file:
             for line in file:
@@ -123,14 +150,21 @@ class GameOfLife:
         life = GameOfLife((rows, cols), randomize=False)
         life.curr_generation = grid
         return life
+=======
+        pass
+
 
     def save(self, filename: pathlib.Path) -> None:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
+
         with open(filename, "w") as file:
             for row in self.curr_generation:
                 text = ""
                 for number in row:
                     text += str(number)
                 file.write(text + "\n")
+=======
+        pass
+
