@@ -1,6 +1,7 @@
 import pathlib
 import random
 import typing as tp
+from email.utils import collapse_rfc2231_value
 
 import pygame
 from pygame.locals import *
@@ -53,10 +54,10 @@ class GameOfLife:
                 new_row = row + i
                 new_col = col + j
                 if (
-                        new_row >= self.rows
-                        or new_col >= self.cols
-                        or new_row < 0
-                        or new_col < 0
+                    new_row >= self.rows
+                    or new_col >= self.cols
+                    or new_row < 0
+                    or new_col < 0
                 ):
                     continue
                 neighbours.append(self.curr_generation[new_row][new_col])
@@ -92,6 +93,9 @@ class GameOfLife:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
+        if self.max_generations is None:
+            return False
+
         return self.generations >= self.max_generations
 
     @property
@@ -106,10 +110,27 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        pass
+        grid = []
+        with open(filename, "r") as file:
+            for line in file:
+                line = line.strip()
+                row = []
+                for character in line:
+                    row.append(int(character))
+                grid.append(row)
+        rows = len(grid)
+        cols = len(grid[0])
+        life = GameOfLife((rows, cols), randomize=False)
+        life.curr_generation = grid
+        return life
 
     def save(self, filename: pathlib.Path) -> None:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        pass
+        with open(filename, "w") as file:
+            for row in self.curr_generation:
+                text = ""
+                for number in row:
+                    text += str(number)
+                file.write(text + "\n")
