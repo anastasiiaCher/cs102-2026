@@ -83,7 +83,7 @@ if __name__ == "__main__":
     life = GameOfLife((20, 20))
     gui = GUI(life)
     gui.run()
-=======
+
 
     def draw_lines(self) -> None:
         # Copy from previous assignment
