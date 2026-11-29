@@ -85,15 +85,5 @@ if __name__ == "__main__":
     gui.run()
 
 
-    def draw_lines(self) -> None:
-        # Copy from previous assignment
-        pass
 
-    def draw_grid(self) -> None:
-        # Copy from previous assignment
-        pass
-
-    def run(self) -> None:
-        # Copy from previous assignment
-        pass
 
