@@ -2,10 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-from email.utils import collapse_rfc2231_value
-
-
-
 import pygame
 from pygame.locals import *
 
