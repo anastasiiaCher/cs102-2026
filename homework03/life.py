@@ -57,9 +57,7 @@ class GameOfLife:
                 neighbour_col = col + col_shift
 
                 if 0 <= neighbour_row < self.rows and 0 <= neighbour_col < self.cols:
-                    neighbours.append(
-                        self.curr_generation[neighbour_row][neighbour_col]
-                    )
+                    neighbours.append(self.curr_generation[neighbour_row][neighbour_col])
 
         return neighbours
 
@@ -112,9 +110,7 @@ class GameOfLife:
         Прочитать состояние клеток из указанного файла.
         """
         with open(filename, "r", encoding="utf-8") as file:
-            grid = [
-                [int(cell) for cell in line.strip()] for line in file if line.strip()
-            ]
+            grid = [[int(cell) for cell in line.strip()] for line in file if line.strip()]
 
         game = GameOfLife(
             size=(len(grid), len(grid[0])),

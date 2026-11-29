@@ -76,9 +76,7 @@ class GUI(UI):
                     row = event.pos[1] // self.cell_size
 
                     if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
-                        self.life.curr_generation[row][col] = (
-                            1 - self.life.curr_generation[row][col]
-                        )
+                        self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
 
             self.screen.fill(pygame.Color("white"))
             self.draw_grid()
