@@ -47,7 +47,7 @@ if __name__ == "__main__":
     life = GameOfLife((5, 5))
     console = Console(life)
     console.run()
-=======
+
         """ Отобразить рамку. """
         pass
 
