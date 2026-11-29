@@ -43,77 +43,74 @@ class GameOfLife:
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
-        # Создание списка клеток
-        # PUT YOUR CODE HERE
-
         running = True
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
+
+            self.draw_grid()
             self.draw_lines()
 
-            # Отрисовка списка клеток
-            # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            if self.life.is_changing and not self.life.is_max_generations_exceeded:
+                self.life.step()
 
             pygame.display.flip()
             clock.tick(self.speed)
         pygame.quit()
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        """
-        Создание списка клеток.
+        if randomize:
+            return [
+                [random.randint(0, 1) for _ in range(self.cell_width)]
+                for _ in range(self.cell_height)
+            ]
 
-        Клетка считается живой, если ее значение равно 1, в противном случае клетка
-        считается мертвой, то есть, ее значение равно 0.
-
-        Parameters
-        ----------
-        randomize : bool
-            Если значение истина, то создается матрица, где каждая клетка может
-            быть равновероятно живой или мертвой, иначе все клетки создаются мертвыми.
-
-        Returns
-        ----------
-        out : Grid
-            Матрица клеток размером `cell_height` х `cell_width`.
-        """
-        pass
+        return [
+            [0 for _ in range(self.cell_width)]
+            for _ in range(self.cell_height)
+        ]
 
     def draw_grid(self) -> None:
-        """
-        Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
-        """
-        pass
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                x = col * self.cell_size
+                y = row * self.cell_size
+                if self.grid[row][col] == 0:
+                    color = pygame.Color('white')
+                else:
+                    color = pygame.Color('green')
+                pygame.draw.rect(
+                    self.screen,
+                    color,
+                    (x, y, self.cell_size, self.cell_size)
+                )
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        """
-        Вернуть список соседних клеток для клетки `cell`.
-
-        Соседними считаются клетки по горизонтали, вертикали и диагоналям,
-        то есть, во всех направлениях.
-
-        Parameters
-        ----------
-        cell : Cell
-            Клетка, для которой необходимо получить список соседей. Клетка
-            представлена кортежем, содержащим ее координаты на игровом поле.
-
-        Returns
-        ----------
-        out : Cells
-            Список соседних клеток.
-        """
-        pass
+        row, col = cell
+        neighbours = []
+        for i in range(3):
+            for j in range(3):
+                a = row - 1 + i
+                b = col - 1 + j
+                if not (i == 1 and j == 1) \
+                        and 0 <= a < self.cell_height \
+                        and 0 <= b < self.cell_width:
+                    neighbours.append(self.grid[a][b])
+        return neighbours
 
     def get_next_generation(self) -> Grid:
-        """
-        Получить следующее поколение клеток.
-
-        Returns
-        ----------
-        out : Grid
-            Новое поколение клеток.
-        """
-        pass
+        newgrid = [
+            [0 for _ in range(self.cell_width)]
+            for _ in range(self.cell_height)
+        ]
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                alive = sum(self.get_neighbours((row, col)))
+                if self.grid[row][col] == 1:
+                    if alive in (2,3):
+                        newgrid[row][col] = 1
+                else:
+                    if alive == 3:
+                        newgrid[row][col] = 1
+        return newgrid
