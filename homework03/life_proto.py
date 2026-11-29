@@ -43,7 +43,7 @@ class GameOfLife:
 
     def run(self) -> None:
         """Запустить игру"""
-=======
+
         """ Отрисовать сетку """
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
@@ -61,7 +61,7 @@ class GameOfLife:
         # Создание списка клеток
 
         self.grid = self.create_grid(randomize=True)
-=======
+
         # PUT YOUR CODE HERE
 
 
@@ -77,7 +77,7 @@ class GameOfLife:
 
             self.grid = self.get_next_generation()
             self.draw_grid()
-=======
+
             # PUT YOUR CODE HERE
 
 
@@ -116,7 +116,7 @@ class GameOfLife:
                     row.append(0)
             grid.append(row)
         return grid
-=======
+
         pass
 
 
@@ -136,7 +136,7 @@ class GameOfLife:
                 y = i * self.cell_size
                 rect = x, y, self.cell_size, self.cell_size
                 pygame.draw.rect(self.screen, color, rect)
-=======
+
         pass
 
 
@@ -176,7 +176,7 @@ class GameOfLife:
                     continue
                 neighbours.append(self.grid[new_row][new_col])
         return neighbours
-=======
+
         pass
 
 
@@ -209,6 +209,6 @@ class GameOfLife:
 if __name__ == "__main__":
     game = GameOfLife(320, 240, 20)
     game.run()
-=======
+
         pass
 
