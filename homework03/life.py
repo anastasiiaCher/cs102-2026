@@ -80,15 +80,9 @@ class GameOfLife:
             new_grid.append(row)
         return new_grid
 
-        pass
 
-    def get_neighbours(self, cell: Cell) -> Cells:
-        # Copy from previous assignment
-        pass
 
-    def get_next_generation(self) -> Grid:
-        # Copy from previous assignment
-        pass
+
 
 
     def step(self) -> None:
@@ -100,7 +94,7 @@ class GameOfLife:
         self.curr_generation = self.get_next_generation()
         self.generations += 1
 
-        pass
+
 
 
     @property
@@ -114,7 +108,7 @@ class GameOfLife:
 
         return self.generations >= self.max_generations
 
-        pass
+
 
 
     @property
@@ -125,7 +119,7 @@ class GameOfLife:
 
         return self.prev_generation != self.curr_generation
 
-        pass
+
 
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
@@ -147,7 +141,7 @@ class GameOfLife:
         life.curr_generation = grid
         return life
 
-        pass
+
 
 
     def save(self, filename: pathlib.Path) -> None:
@@ -162,5 +156,5 @@ class GameOfLife:
                     text += str(number)
                 file.write(text + "\n")
 
-        pass
+
 
