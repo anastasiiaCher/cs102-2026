@@ -39,7 +39,3 @@ class Console(UI):
             ):
                 running = False
         curses.endwin()
-if __name__ == "__main__":
-    life = GameOfLife((8, 40), max_generations=50)
-    ui = Console(life)
-    ui.run()
