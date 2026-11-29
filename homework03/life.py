@@ -3,7 +3,7 @@ import random
 import typing as tp
 
 from email.utils import collapse_rfc2231_value
-=======
+
 
 
 import pygame
@@ -83,7 +83,7 @@ class GameOfLife:
                     row.append(0)
             new_grid.append(row)
         return new_grid
-=======
+
         pass
 
     def get_neighbours(self, cell: Cell) -> Cells:
@@ -103,7 +103,7 @@ class GameOfLife:
         self.prev_generation = [row.copy() for row in self.curr_generation]
         self.curr_generation = self.get_next_generation()
         self.generations += 1
-=======
+
         pass
 
 
@@ -117,7 +117,7 @@ class GameOfLife:
             return False
 
         return self.generations >= self.max_generations
-=======
+
         pass
 
 
@@ -128,7 +128,7 @@ class GameOfLife:
         """
 
         return self.prev_generation != self.curr_generation
-=======
+
         pass
 
     @staticmethod
@@ -150,7 +150,7 @@ class GameOfLife:
         life = GameOfLife((rows, cols), randomize=False)
         life.curr_generation = grid
         return life
-=======
+
         pass
 
 
@@ -165,6 +165,6 @@ class GameOfLife:
                 for number in row:
                     text += str(number)
                 file.write(text + "\n")
-=======
+
         pass
 
