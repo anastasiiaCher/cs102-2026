@@ -9,7 +9,6 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-
         """Отобразить рамку."""
         screen.addstr(0, 0, "-" * (self.life.cols + 2))
         screen.addstr(self.life.rows + 1, 0, "-" * (self.life.cols + 2))
