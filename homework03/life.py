@@ -74,7 +74,6 @@ class GameOfLife:
             new_grid.append(row)
         return new_grid
 
-
     def step(self) -> None:
         """
         Выполнить один шаг игры.
@@ -83,7 +82,6 @@ class GameOfLife:
         self.prev_generation = [row.copy() for row in self.curr_generation]
         self.curr_generation = self.get_next_generation()
         self.generations += 1
-
 
     @property
     def is_max_generations_exceeded(self) -> bool:
@@ -103,7 +101,6 @@ class GameOfLife:
         """
 
         return self.prev_generation != self.curr_generation
-
 
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
@@ -125,7 +122,6 @@ class GameOfLife:
         life.curr_generation = grid
         return life
 
-
     def save(self, filename: pathlib.Path) -> None:
         """
         Сохранить текущее состояние клеток в указанный файл.
@@ -137,4 +133,3 @@ class GameOfLife:
                 for number in row:
                     text += str(number)
                 file.write(text + "\n")
-
