@@ -1,4 +1,5 @@
 import pathlib
+import random
 import typing as tp
 
 T = tp.TypeVar("T")
@@ -42,7 +43,6 @@ def group(values: tp.List[T], n: int) -> tp.List[tp.List[T]]:
     [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     """
     return [values[i : i + n] for i in range(0, len(values), n)]
-    # для каждого начала i (0, 3, 6…) вырежи из values кусочек от i длиной n и верни список этих кусочков
 
 
 def get_row(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
@@ -167,11 +167,6 @@ def check_solution(solution: tp.List[tp.List[str]]) -> bool:
 
 
 
-
-
-
-
-
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     """Генерация судоку заполненного на N элементов
     >>> grid = generate_sudoku(40)
@@ -193,7 +188,19 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     >>> check_solution(solution)
     True
     """
-    pass
+    grid = [["."] * 9 for i in range(9)]
+    solution = solve(grid)
+    if N > 81:
+        N = 81
+    toremove = 81 - N
+    while toremove > 0:
+        r = random.randint(0, 8)  # 8 включительно
+        c = random.randint(0, 8)
+        if solution[r][c] != '.':
+            toremove -= 1
+            solution[r][c] = '.'
+    return solution
+
 
 
 if __name__ == "__main__":
