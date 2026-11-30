@@ -5,8 +5,6 @@ from ui import UI
 
 
 class Console(UI):
-    def __init__(self, life: GameOfLife) -> None:
-        super().__init__(life)
 
     def draw_borders(self, screen) -> None:
         """Отобразить рамку."""
@@ -35,9 +33,6 @@ class Console(UI):
 
             if screen.getch() == ord("q"):
                 break
-            if (
-                self.life.is_max_generations_exceeded
-                or not self.life.is_changing
-            ):
+            if self.life.is_max_generations_exceeded or not self.life.is_changing:
                 break
         curses.endwin()
