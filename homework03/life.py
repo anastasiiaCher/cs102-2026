@@ -5,7 +5,6 @@ import typing as tp
 import pygame
 from pygame.locals import *
 
-# Исправляем опечатку из шаблона: Cells - это список клеток (кортежей), а не int
 Cell = tp.Tuple[int, int]
 Cells = tp.List[Cell] 
 Grid = tp.List[Cells]
