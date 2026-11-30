@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -92,9 +89,9 @@ class GameOfLife:
         Прочитать состояние клеток из указанного файла.
         """
         grid = []
-        with open(filename, 'r') as file:
+        with open(filename, encoding="utf-8") as file:
             for line in file:
-                if line == '':
+                if line == "":
                     continue
                 row = []
                 for char in line:
@@ -110,6 +107,6 @@ class GameOfLife:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        with open(filename, "w") as file:
+        with open(filename, "w", encoding="utf-8") as file:
             for row in self.curr_generation:
                 file.write("".join(map(str, row)) + "\n")

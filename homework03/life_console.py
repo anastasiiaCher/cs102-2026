@@ -9,11 +9,11 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         screen.border()
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         max_y, max_x = screen.getmaxyx()
         for i, row in enumerate(self.life.curr_generation):
             for j, cell in enumerate(row):
@@ -35,6 +35,9 @@ class Console(UI):
 
             if screen.getch() == ord("q"):
                 break
-            if self.life.is_max_generations_exceeded or not self.life.is_changing:
+            if (
+                self.life.is_max_generations_exceeded
+                or not self.life.is_changing
+            ):
                 break
         curses.endwin()

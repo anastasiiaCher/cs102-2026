@@ -1,11 +1,14 @@
 import pygame
+from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
+
 from life import GameOfLife
-from pygame.locals import *
 from ui import UI
 
 
 class GUI(UI):
-    def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
+    def __init__(
+        self, life: GameOfLife, cell_size: int = 10, speed: int = 10
+    ) -> None:
         super().__init__(life)
         self.cell_size = cell_size
         self.speed = speed
@@ -80,8 +83,8 @@ class GUI(UI):
             if not paused:
                 self.life.step()
                 if (
-                        self.life.is_max_generations_exceeded
-                        or not self.life.is_changing
+                    self.life.is_max_generations_exceeded
+                    or not self.life.is_changing
                 ):
                     running = False
             clock.tick(self.speed)
