@@ -1,4 +1,5 @@
 import pathlib
+
 import pygame
 from life import GameOfLife
 from pygame.locals import *
@@ -28,15 +29,10 @@ class GUI(UI):
                 x = col * self.cell_size
                 y = row * self.cell_size
                 if self.life.curr_generation[row][col] == 0:
-                    color = pygame.Color('white')
+                    color = pygame.Color("white")
                 else:
-                    color = pygame.Color('green')
-                pygame.draw.rect(
-                    self.screen,
-                    color,
-                    (x, y, self.cell_size, self.cell_size)
-                )
-        pass
+                    color = pygame.Color("green")
+                pygame.draw.rect(self.screen, color, (x, y, self.cell_size, self.cell_size))
 
     def run(self) -> None:
         pygame.init()

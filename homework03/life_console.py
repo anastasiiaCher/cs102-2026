@@ -1,6 +1,7 @@
 import curses
 import pathlib
 import time
+
 from life import GameOfLife
 from ui import UI
 
@@ -10,7 +11,7 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         width = self.life.cols
         height = self.life.rows
 
@@ -23,9 +24,8 @@ class Console(UI):
             screen.addstr(row + 1, 0, "|")
             screen.addstr(row + 1, width + 1, "|")
 
-
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 if self.life.curr_generation[row][col] == 1:
@@ -36,15 +36,16 @@ class Console(UI):
 
     def run(self) -> None:
         screen = curses.initscr()
-        self.draw_borders(screen)
+        try:
+            self.draw_borders(screen)
 
-        while self.life.is_changing and not self.life.is_max_generations_exceeded:
-            self.draw_grid(screen)
-            screen.refresh()
-            time.sleep(0.2)
-            self.life.step()
-
-        curses.endwin()
+            while self.life.is_changing and not self.life.is_max_generations_exceeded:
+                self.draw_grid(screen)
+                screen.refresh()
+                time.sleep(0.4)
+                self.life.step()
+        finally:
+            curses.endwin()
 
 
 if __name__ == "__main__":

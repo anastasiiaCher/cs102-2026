@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -30,15 +27,9 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         if randomize:
-            return [
-                [random.randint(0, 1) for _ in range(self.cols)]
-                for _ in range(self.rows)
-            ]
+            return [[random.randint(0, 1) for _ in range(self.cols)] for _ in range(self.rows)]
 
-        return [
-            [0 for _ in range(self.cols)]
-            for _ in range(self.rows)
-        ]
+        return [[0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
         row, col = cell
@@ -47,22 +38,17 @@ class GameOfLife:
             for j in range(3):
                 a = row - 1 + i
                 b = col - 1 + j
-                if not (i == 1 and j == 1) \
-                        and 0 <= a < self.rows \
-                        and 0 <= b < self.cols:
+                if not (i == 1 and j == 1) and 0 <= a < self.rows and 0 <= b < self.cols:
                     neighbours.append(self.curr_generation[a][b])
         return neighbours
 
     def get_next_generation(self) -> Grid:
-        newgrid = [
-            [0 for _ in range(self.cols)]
-            for _ in range(self.rows)
-        ]
+        newgrid = [[0 for _ in range(self.cols)] for _ in range(self.rows)]
         for row in range(self.rows):
             for col in range(self.cols):
                 alive = sum(self.get_neighbours((row, col)))
                 if self.curr_generation[row][col] == 1:
-                    if alive in (2,3):
+                    if alive in (2, 3):
                         newgrid[row][col] = 1
                 else:
                     if alive == 3:
@@ -76,6 +62,8 @@ class GameOfLife:
 
     @property
     def is_max_generations_exceeded(self) -> bool:
+        if self.max_generations is None:
+            return False
         return self.generations >= self.max_generations
 
     @property
@@ -84,12 +72,8 @@ class GameOfLife:
 
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
-        with open(filename, "r") as f:
-            grid = [
-                [int(v) for v in line.strip()]
-                for line in f
-                if line.strip()
-            ]
+        with open(filename, "r", encoding="utf-8") as f:
+            grid = [[int(v) for v in line.strip()] for line in f if line.strip()]
 
         rows = len(grid)
         cols = len(grid[0]) if rows else 0
@@ -99,6 +83,6 @@ class GameOfLife:
         return game
 
     def save(self, filename: pathlib.Path) -> None:
-        with open(filename, "w") as f:
+        with open(filename, "w", encoding="utf-8") as f:
             for row in self.curr_generation:
                 f.write("".join(str(v) for v in row) + "\n")
