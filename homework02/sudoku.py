@@ -81,7 +81,15 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     >>> get_block(grid, (8, 8))
     ['2', '8', '.', '.', '.', '5', '.', '7', '9']
     """
-    pass
+    row, col = pos
+    first_row = (row // 3) * 3
+    first_col = (col // 3) * 3
+
+    return [
+        grid[r][c]
+        for r in range(first_row, first_row + 3)
+        for c in range(first_col, first_col + 3)
+    ]
 
 
 def find_empty_positions(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.Tuple[int, int]]:
