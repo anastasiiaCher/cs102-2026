@@ -148,26 +148,28 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
     if pos == ".":
         return grid
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
     """ Если решение solution верно, то вернуть True, в противном случае False """
     # TODO: Add doctests with bad puzzles
-    pass
+    for row in solution:
+        if set(row) != set('123456789'):
+            return False
+    for i in range(9):
+        column = get_col(solution, (0, i))
+        if set(column) != set('123456789'):
+            return False
+    for r in range(0, 9, 3):
+        for c in range(0, 9, 3):
+            block = get_block(solution, (r, c))
+            if set(block) != set('123456789'):
+                return False
+    return True
+
+
+
+
+
+
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
