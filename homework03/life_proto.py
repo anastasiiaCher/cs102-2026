@@ -5,13 +5,17 @@ import pygame
 from pygame.locals import *
 
 Cell = tp.Tuple[int, int]
-Cells = tp.List[int]
+Cells = tp.List[Cell]
 Grid = tp.List[Cells]
 
 
 class GameOfLife:
     def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
+        self,
+        width: int = 640,
+        height: int = 480,
+        cell_size: int = 10,
+        speed: int = 10
     ) -> None:
         self.width = width
         self.height = height
@@ -28,6 +32,9 @@ class GameOfLife:
 
         # Скорость протекания игры
         self.speed = speed
+        
+        # Создание списка клеток
+        self.grid = self.create_grid(randomize=True)
 
     def draw_lines(self) -> None:
         """ Отрисовать сетку """
@@ -43,77 +50,67 @@ class GameOfLife:
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
-        # Создание списка клеток
-        # PUT YOUR CODE HERE
-
         running = True
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
-            self.draw_lines()
 
-            # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
-
+            self.grid = self.get_next_generation()
+            
+            self.draw_grid()
+            self.draw_lines()
             pygame.display.flip()
             clock.tick(self.speed)
         pygame.quit()
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        """
-        Создание списка клеток.
-
-        Клетка считается живой, если ее значение равно 1, в противном случае клетка
-        считается мертвой, то есть, ее значение равно 0.
-
-        Parameters
-        ----------
-        randomize : bool
-            Если значение истина, то создается матрица, где каждая клетка может
-            быть равновероятно живой или мертвой, иначе все клетки создаются мертвыми.
-
-        Returns
-        ----------
-        out : Grid
-            Матрица клеток размером `cell_height` х `cell_width`.
-        """
-        pass
+        """ Создание списка клеток """
+        grid = []
+        for _ in range(self.cell_height):
+            row = []
+            for _ in range(self.cell_width):
+                row.append(random.randint(0, 1) if randomize else 0)
+            grid.append(row)
+        return grid
 
     def draw_grid(self) -> None:
-        """
-        Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
-        """
-        pass
+        """ Отрисовка списка клеток с закрашиванием их в соответствующе цвета """
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                color = pygame.Color("green") if self.grid[row][col] else pygame.Color("white")
+                rect = pygame.Rect(
+                    col * self.cell_size,
+                    row * self.cell_size,
+                    self.cell_size,
+                    self.cell_size,
+                )
+                pygame.draw.rect(self.screen, color, rect)
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        """
-        Вернуть список соседних клеток для клетки `cell`.
-
-        Соседними считаются клетки по горизонтали, вертикали и диагоналям,
-        то есть, во всех направлениях.
-
-        Parameters
-        ----------
-        cell : Cell
-            Клетка, для которой необходимо получить список соседей. Клетка
-            представлена кортежем, содержащим ее координаты на игровом поле.
-
-        Returns
-        ----------
-        out : Cells
-            Список соседних клеток.
-        """
-        pass
+        """ Вернуть список соседних клеток для клетки `cell` """
+        row, col = cell
+        neighbours = []
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                if dr == 0 and dc == 0:
+                    continue
+                r, c = row + dr, col + dc
+                if 0 <= r < self.cell_height and 0 <= c < self.cell_width:
+                    neighbours.append((r, c))
+        return neighbours
 
     def get_next_generation(self) -> Grid:
-        """
-        Получить следующее поколение клеток.
-
-        Returns
-        ----------
-        out : Grid
-            Новое поколение клеток.
-        """
-        pass
+        """ Получить следующее поколение клеток """
+        new_grid = [[0] * self.cell_width for _ in range(self.cell_height)]
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                alive_neighbours = sum(
+                    self.grid[r][c] for r, c in self.get_neighbours((row, col))
+                )
+                if self.grid[row][col] == 1:
+                    new_grid[row][col] = 1 if alive_neighbours in (2, 3) else 0
+                else:
+                    new_grid[row][col] = 1 if alive_neighbours == 3 else 0
+        return new_grid
