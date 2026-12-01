@@ -35,5 +35,12 @@ def decrypt_caesar(ciphertext: str, shift: int = 3) -> str:
     ''
     """
     plaintext = ""
-    # PUT YOUR CODE HERE
+    for letter in ciphertext:
+        if "A" <= letter <= "Z":
+            position = ((ord(letter) - ord("A") - shift) % 26) + ord("A")
+        elif "a" <= letter <= "z":
+            position = ((ord(letter) - ord("a") - shift) % 26) + ord("a")
+        else:
+            position = ord(letter)
+        plaintext += chr(position)
     return plaintext
