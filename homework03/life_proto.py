@@ -79,13 +79,22 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-        pass
+        if randomize:
+            return [[random.randint(0, 1) for _ in range(self.cell_width)]
+                    for _ in range(self.cell_height)]
+        return [[0 for _ in range(self.cell_width)]
+        for _ in range(self.cell_height)
 
     def draw_grid(self) -> None:
         """
         Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
         """
-        pass
+        for i in range(self.cell_height):
+            for j in range(self.cell_width):
+                color = pygame.Color('green') if self.grid[i][j] else pygame.Color('white')
+                rect = (j * self.cell_size, i * self.cell_size,
+                        self.cell_size, self.cell_size)
+                pygame.draw.rect(self.screen, color, rect)
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
