@@ -11,7 +11,14 @@ def encrypt_caesar(plaintext: str, shift: int = 3) -> str:
     ''
     """
     ciphertext = ""
-    # PUT YOUR CODE HERE
+    for letter in plaintext:
+        if "A" <= letter <= "Z":
+            position = ((ord(letter) - ord("A") + shift) % 26) + ord("A")
+        elif "a" <= letter <= "z":
+            position = ((ord(letter) - ord("a") + shift) % 26) + ord("a")
+        else:
+            position = ord(letter)
+        ciphertext += chr(position)
     return ciphertext
 
 
