@@ -1,5 +1,5 @@
 import curses
-
+import time
 from life import GameOfLife
 from ui import UI
 
@@ -9,14 +9,40 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
-        pass
+        screen.border(0)
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
-        pass
+        for r in range(self.life.rows):
+            for c in range(self.life.cols):
+                # '█' для живых, пробел для мертвых
+                char = "█" if self.life.curr_generation[r][c] else " "
+                try:
+                    screen.addstr(r + 1, c * 2 + 1, char * 2)
+                except curses.error:
+                    pass
 
     def run(self) -> None:
         screen = curses.initscr()
-        # PUT YOUR CODE HERE
-        curses.endwin()
+        curses.curs_set(0)  # Скрыть курсор
+        screen.nodelay(1)  # Не блокировать терминал
+
+        try:
+            while True:
+                screen.clear()
+                self.draw_borders(screen)
+                self.draw_grid(screen)
+                screen.refresh()
+
+                # Проверка условий завершения
+                if not self.life.is_changing or self.life.is_max_generations_exceeded:
+                    break
+
+                # Выход по нажатию 'q'
+                key = screen.getch()
+                if key == ord("q"):
+                    break
+
+                self.life.step()
+                time.sleep(0.1)  # Скорость игры
+        finally:
+            curses.endwin()

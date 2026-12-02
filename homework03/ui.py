@@ -1,5 +1,4 @@
 import abc
-
 from life import GameOfLife
 
 
@@ -9,4 +8,6 @@ class UI(abc.ABC):
 
     @abc.abstractmethod
     def run(self) -> None:
-        pass
+        raise NotImplementedError(
+            "Этот метод должен быть переопределен в дочернем классе"
+        )
