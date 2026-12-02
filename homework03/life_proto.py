@@ -90,7 +90,6 @@ class GameOfLife:
                     row.append(0)
             grid.append(row)
         return grid
-        pass
 
     def draw_grid(self) -> None:
         """
