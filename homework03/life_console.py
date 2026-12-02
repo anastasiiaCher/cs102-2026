@@ -5,18 +5,34 @@ from ui import UI
 
 
 class Console(UI):
-    def __init__(self, life: GameOfLife) -> None:
-        super().__init__(life)
+    def draw_borders(self, screen: curses.window) -> None:
+        """Отобразить рамку."""
+        screen.border()
 
-    def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
-        pass
-
-    def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
-        pass
+    def draw_grid(self, screen: curses.window) -> None:
+        """Отобразить состояние клеток."""
+        height, width = screen.getmaxyx()
+        for row, cells in enumerate(self.life.curr_generation[: height - 2]):
+            line = "".join("#" if cell else " " for cell in cells[: width - 2])
+            screen.addstr(row + 1, 1, line)
 
     def run(self) -> None:
-        screen = curses.initscr()
-        # PUT YOUR CODE HERE
-        curses.endwin()
+        curses.wrapper(self._run)
+
+    def _run(self, screen: curses.window) -> None:
+        screen.timeout(100)
+        while True:
+            screen.erase()
+            self.draw_borders(screen)
+            self.draw_grid(screen)
+            screen.refresh()
+
+            if screen.getch() == ord("q"):
+                return
+            if not self.life.is_changing or self.life.is_max_generations_exceeded:
+                return
+            self.life.step()
+
+
+if __name__ == "__main__":
+    Console(GameOfLife((20, 60), max_generations=50)).run()
