@@ -1,4 +1,5 @@
 import curses
+
 from ui import UI
 
 
