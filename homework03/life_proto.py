@@ -33,14 +33,18 @@ class GameOfLife:
         self.grid = self.create_grid()
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
+            )
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (0, y), (self.width, y)
+            )
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
@@ -103,7 +107,12 @@ class GameOfLife:
                 pygame.draw.rect(
                     self.screen,
                     color,
-                    (j * self.cell_size, i * self.cell_size, self.cell_size, self.cell_size),
+                    (
+                        j * self.cell_size,
+                        i * self.cell_size,
+                        self.cell_size,
+                        self.cell_size,
+                    ),
                 )
 
     def get_neighbours(self, cell: Cell) -> Cells:
@@ -153,7 +162,6 @@ class GameOfLife:
                 else:
                     new_grid[r][c] = 1 if alive == 3 else 0
         return new_grid
-
 
 
 if __name__ == "__main__":
