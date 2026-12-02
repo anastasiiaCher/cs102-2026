@@ -44,18 +44,19 @@ class GameOfLife:
         self.screen.fill(pygame.Color("white"))
 
         # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.grid = self.create_grid(randomize=True)
 
         running = True
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
-            self.draw_lines()
-
-            # Отрисовка списка клеток
+                    
             # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            self.grid = self.get_next_generation()
+            # Отрисовка списка клеток
+            self.draw_grid()
+            self.draw_lines()
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -79,13 +80,27 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-        pass
+        if randomize:
+            return [
+                [random.randint(0, 1) for _ in range(self.cell_width)]
+                for _ in range(self.cell_height)
+            ]
+        return [[0 for _ in range(self.cell_width)] for _ in range(self.cell_height)]
 
     def draw_grid(self) -> None:
         """
         Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
         """
-        pass
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                color = pygame.Color("green") if self.grid[row][col] == 1 else pygame.Color("white")
+                x = col * self.cell_size
+                y = row * self.cell_size
+                pygame.draw.rect(
+                    self.screen,
+                    color,
+                    (x, y, self.cell_size, self.cell_size),
+                )
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -105,7 +120,13 @@ class GameOfLife:
         out : Cells
             Список соседних клеток.
         """
-        pass
+        row, col = cell
+        neighbours = []
+        for r in range(row - 1, row + 2):
+            for c in range(col - 1, col + 2):
+                if (r, c) != cell and 0 <= r < self.cell_height and 0 <= c < self.cell_width:
+                    neighbours.append(self.grid[r][c])
+        return neighbours
 
     def get_next_generation(self) -> Grid:
         """
@@ -116,4 +137,18 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+        new_grid = self.create_grid(randomize=False)
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                alive_neighbours = sum(self.get_neighbours((row, col)))
+                if self.grid[row][col] == 1:
+                    if alive_neighbours in (2, 3):
+                        new_grid[row][col] = 1
+                else:
+                    if alive_neighbours == 3:
+                        new_grid[row][col] = 1
+        return new_grid
+
+if __name__ == "__main__":
+    game = GameOfLife(320, 240, 20)
+    game.run()
