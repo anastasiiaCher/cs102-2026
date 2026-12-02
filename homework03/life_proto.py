@@ -53,6 +53,7 @@ class GameOfLife:
                     running = False
             self.draw_lines()
 
+            self.draw_grid()
             # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
             # PUT YOUR CODE HERE
@@ -79,13 +80,35 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
+        grid = []
+        for i in range(self.cell_height):
+            row = []
+            for j in range(self.cell_width):
+                if randomize:
+                    row.append(random.randint(0, 1))
+                else:
+                    row.append(0)
+            grid.append(row)
+        return grid
         pass
 
     def draw_grid(self) -> None:
         """
         Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
         """
-        pass
+        for y in range(self.cell_height):
+            for x in range(self.cell_width):
+                if self.grid[y][x] == 1:
+                    color = pygame.Color("green")
+                else:
+                    color = pygame.Color("white")
+
+                pygame.draw.rect(
+                    self.screen,
+                    color,
+                    (x * self.cell_size, y * self.cell_size, self.cell_size, self.cell_size)
+                )
+
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -105,7 +128,23 @@ class GameOfLife:
         out : Cells
             Список соседних клеток.
         """
-        pass
+        row, col = cell #tuple
+        neighbours = []
+
+        vicini = [
+            (-1, -1), (-1, 0), (-1, 1),
+            (0, -1), (0, 1),
+            (1, -1), (1, 0), (1, 1)
+        ]
+
+        for r, c in vicini:
+            new_row = row + r
+            new_col = col + c
+
+            if 0 <= new_row < self.cell_height and 0 <= new_col < self.cell_width:
+                neighbours.append(self.grid[new_row][new_col])
+
+        return neighbours
 
     def get_next_generation(self) -> Grid:
         """
@@ -116,4 +155,27 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+        new_grid = []
+        for row in range(self.cell_height):
+            new_row = []
+            for col in range(self.cell_width):
+                neighbours = self.get_neighbours((row, col))
+                alive_neighbours = sum(neighbours)  # считаем живых
+
+                is_alive = self.grid[row][col] == 1 #bool
+
+                # rules
+                if is_alive:
+                    # 2 или 3 соседа -> alive
+                    if alive_neighbours == 2 or alive_neighbours == 3:
+                        new_row.append(1)
+                    else:
+                        new_row.append(0)  # одиночество или перенаселение
+                else:
+                    # мертвая оживает, если у неё ровно 3 соседа
+                    if alive_neighbours == 3:
+                        new_row.append(1)
+                    else:
+                        new_row.append(0)
+            new_grid.append(new_row)
+        return new_grid
