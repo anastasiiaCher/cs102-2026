@@ -1,6 +1,7 @@
 import pygame
-from life import GameOfLife
 from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
+
+from life import GameOfLife
 from ui import UI
 
 
@@ -15,23 +16,15 @@ class GUI(UI):
         self.screen = pygame.display.set_mode((self.width, self.height))
 
     def draw_lines(self) -> None:
-        # Copy from previous assignment
-        for y, row in enumerate(self.life.curr_generation):
-            for x, cell in enumerate(row):
-                if cell == 1:
-                    colour = "green"
-                else:
-                    colour = "white"
-                pygame.draw.rect(
-                    self.screen,
-                    pygame.Color(colour),
-                    pygame.Rect(
-                        x * self.cell_size,
-                        y * self.cell_size,
-                        self.cell_size,
-                        self.cell_size,
-                    ),
-                )
+        # Нарисовать линии сетки
+        for x in range(0, self.width, self.cell_size):
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
+            )
+        for y in range(0, self.height, self.cell_size):
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (0, y), (self.width, y)
+            )
 
     def draw_grid(self) -> None:
         # Copy from previous assignment
