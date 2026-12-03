@@ -25,7 +25,7 @@ class Console(UI):
     def run(self) -> None:
         screen = curses.initscr()
         curses.curs_set(0)  # Скрыть курсор
-        screen.nodelay(1)  # Не блокировать выполнение при отсутствии ввода
+        screen.nodelay(True)  # Не блокировать выполнение при отсутствии ввода
 
         try:
             while True:
