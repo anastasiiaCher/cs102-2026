@@ -15,22 +15,14 @@ class GUI(UI):
 
     def draw_lines(self) -> None:
         for x in range(0, self.screen_size[0], self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (x, 0), (x, self.screen_size[1])
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.screen_size[1]))
         for y in range(0, self.screen_size[1], self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (0, y), (self.screen_size[0], y)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.screen_size[0], y))
 
     def draw_grid(self) -> None:
         for r in range(self.life.rows):
             for c in range(self.life.cols):
-                color = (
-                    pygame.Color("green")
-                    if self.life.curr_generation[r][c]
-                    else pygame.Color("white")
-                )
+                color = pygame.Color("green") if self.life.curr_generation[r][c] else pygame.Color("white")
                 rect = (
                     c * self.cell_size,
                     r * self.cell_size,
@@ -57,9 +49,7 @@ class GUI(UI):
                     x, y = event.pos
                     c, r = x // self.cell_size, y // self.cell_size
                     if 0 <= r < self.life.rows and 0 <= c < self.life.cols:
-                        self.life.curr_generation[r][c] = (
-                            1 - self.life.curr_generation[r][c]
-                        )
+                        self.life.curr_generation[r][c] = 1 - self.life.curr_generation[r][c]
 
             if not self.paused:
                 self.life.step()

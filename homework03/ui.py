@@ -9,6 +9,4 @@ class UI(abc.ABC):
 
     @abc.abstractmethod
     def run(self) -> None:
-        raise NotImplementedError(
-            "Этот метод должен быть переопределен в дочернем классе"
-        )
+        raise NotImplementedError("Этот метод должен быть переопределен в дочернем классе")
