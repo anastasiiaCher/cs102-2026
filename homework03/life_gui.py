@@ -67,7 +67,11 @@ class GUI(UI):
             self.draw_lines()
             pygame.display.flip()
 
-            if not paused and self.life.is_changing and not self.life.is_max_generations_exceeded:
+            if (
+                not paused
+                and self.life.is_changing
+                and not self.life.is_max_generations_exceeded
+            ):
                 self.life.step()
 
             clock.tick(self.speed)

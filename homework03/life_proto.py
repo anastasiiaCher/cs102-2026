@@ -84,8 +84,7 @@ class GameOfLife:
             ]
         else:
             grid = [
-                [0 for _ in range(self.cell_width)]
-                for _ in range(self.cell_height)
+                [0 for _ in range(self.cell_width)] for _ in range(self.cell_height)
             ]
         self.grid = grid
         return grid
@@ -97,9 +96,7 @@ class GameOfLife:
         for r in range(len(grid)):
             for c in range(len(grid[r])):
                 color = (
-                    pygame.Color("green")
-                    if grid[r][c] == 1
-                    else pygame.Color("white")
+                    pygame.Color("green") if grid[r][c] == 1 else pygame.Color("white")
                 )
                 rect = (
                     c * self.cell_size,

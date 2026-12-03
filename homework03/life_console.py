@@ -70,7 +70,11 @@ class Console(UI):
 
     def _safe_addch(self, screen, y: int, x: int, ch: str) -> None:
         max_y, max_x = screen.getmaxyx()
-        if 0 <= y < max_y and 0 <= x < max_x and not (y == max_y - 1 and x == max_x - 1):
+        if (
+            0 <= y < max_y
+            and 0 <= x < max_x
+            and not (y == max_y - 1 and x == max_x - 1)
+        ):
             screen.addch(y, x, ch)
 
 
