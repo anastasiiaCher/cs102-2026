@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -44,13 +41,9 @@ class GameOfLife:
     def get_neighbours(self, cell: Cell) -> Cells:
         # Copy from previous assignment
 
-        row, col = cell #tuple
+        row, col = cell  # tuple
         neighbours = []
-        vicini = [
-            (-1, -1), (-1, 0), (-1, 1),
-            (0, -1), (0, 1),
-            (1, -1), (1, 0), (1, 1)
-        ]
+        vicini = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
         for r, c in vicini:
             new_row = row + r
             new_col = col + c
@@ -112,7 +105,7 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        with open(filename, 'r') as f:
+        with open(filename, "r") as f:
             lines = [line.strip() for line in f if line.strip()]
 
         rows = len(lines)
@@ -134,6 +127,6 @@ class GameOfLife:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        with open(filename, 'w') as f:
+        with open(filename, "w") as f:
             for row in self.curr_generation:
-                f.write(''.join(str(cell) for cell in row) + '\n')
+                f.write("".join(str(cell) for cell in row) + "\n")
