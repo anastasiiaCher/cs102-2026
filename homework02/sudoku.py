@@ -157,7 +157,25 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
     """ Если решение solution верно, то вернуть True, в противном случае False """
     # TODO: Add doctests with bad puzzles
-    pass
+    if solution is None or len(solution) != 9:
+        return False
+    if any(len(row) != 9 for row in solution):
+        return False
+
+    digits = set("123456789")
+
+    for index in range(9):
+        if set(get_row(solution, (index, 0))) != digits:
+            return False
+        if set(get_col(solution, (0, index))) != digits:
+            return False
+
+    for row in range(0, 9, 3):
+        for col in range(0, 9, 3):
+            if set(get_block(solution, (row, col))) != digits:
+                return False
+
+    return True
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
