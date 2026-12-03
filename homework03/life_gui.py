@@ -1,10 +1,10 @@
 import pygame
-from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
-
 from life import GameOfLife
+from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
 from ui import UI
 
 # pylint: disable=no-member, no-name-in-module
+
 
 class GUI(UI):
     def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
@@ -23,23 +23,15 @@ class GUI(UI):
     def draw_lines(self) -> None:
         # Copy from previous assignment
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (0, y), (self.width, y)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
         # Copy from previous assignment
         for row in range(self.life.rows):
             for col in range(self.life.cols):
-                color = (
-                    pygame.Color("green")
-                    if self.life.curr_generation[row][col] == 1
-                    else pygame.Color("white")
-                )
+                color = pygame.Color("green") if self.life.curr_generation[row][col] == 1 else pygame.Color("white")
                 pygame.draw.rect(
                     self.screen,
                     color,
@@ -71,9 +63,7 @@ class GUI(UI):
                         # Если снимаем с паузы, синхронизируем предыдущее поколение,
                         # чтобы игра не "дернулась" из-за изменений, сделанных мышкой
                         if not self.paused:
-                            self.life.prev_generation = [
-                                r[:] for r in self.life.curr_generation
-                            ]
+                            self.life.prev_generation = [r[:] for r in self.life.curr_generation]
 
                 # Обработка кликов мыши (только на паузе)
                 elif event.type == MOUSEBUTTONDOWN:
@@ -84,9 +74,7 @@ class GUI(UI):
                         # Проверка, что кликнули внутри поля
                         if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
                             # Инвертируем состояние: 0 -> 1, 1 -> 0
-                            self.life.curr_generation[row][col] = (
-                                1 - self.life.curr_generation[row][col]
-                            )
+                            self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
 
             # Логика игры (только если не на паузе)
             if not self.paused:
