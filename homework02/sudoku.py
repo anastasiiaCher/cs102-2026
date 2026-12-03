@@ -1,3 +1,4 @@
+import random
 import pathlib
 import typing as tp
 
@@ -199,7 +200,19 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     >>> check_solution(solution)
     True
     """
-    pass
+    clue_count = max(0, min(N, 81))
+    digits = random.sample("123456789", 9)
+
+    board = [
+        [digits[(row * 3 + row // 3 + col) % 9] for col in range(9)]
+        for row in range(9)
+    ]
+
+    for index in random.sample(range(81), 81 - clue_count):
+        row, col = divmod(index, 9)
+        board[row][col] = "."
+
+    return board
 
 
 if __name__ == "__main__":
