@@ -1,6 +1,8 @@
 import pygame
 from life import GameOfLife
-from pygame.locals import *
+
+# pylint: disable-next=no-name-in-module
+from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
 from ui import UI
 
 
@@ -40,6 +42,7 @@ class GUI(UI):
                 )
 
     def run(self) -> None:
+        # pylint: disable-next=no-member
         pygame.init()
         clock = pygame.time.Clock()
 
@@ -87,4 +90,5 @@ class GUI(UI):
                     paused = True
 
             clock.tick(self.speed)
+        # pylint: disable-next=no-member
         pygame.quit()

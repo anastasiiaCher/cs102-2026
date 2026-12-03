@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -64,7 +61,7 @@ class GameOfLife:
                 neighbours = sum(self.get_neighbours((i, j)))
 
                 if self.curr_generation[i][j] == 1:
-                    if neighbours == 2 or neighbours == 3:
+                    if neighbours in (2, 3):
                         new_grid[i][j] = 1
                 else:
                     if neighbours == 3:
@@ -104,6 +101,8 @@ class GameOfLife:
 
         with open(filename, "r", encoding="utf-8") as file:
             for line in file:
+                if not line.strip():
+                    continue
                 row = []
 
                 for cell in line.strip():

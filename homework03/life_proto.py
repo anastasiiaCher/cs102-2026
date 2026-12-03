@@ -2,7 +2,9 @@ import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
+
+# pylint: disable-next=no-name-in-module
+from pygame.locals import QUIT
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -10,9 +12,7 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -31,14 +31,15 @@ class GameOfLife:
         self.grid = self.create_grid()
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
+        # pylint: disable-next=no-member
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
@@ -61,9 +62,9 @@ class GameOfLife:
             # Выполнение одного шага игры (обновление состояния ячеек)
             self.grid = self.get_next_generation()
 
-
             pygame.display.flip()
             clock.tick(self.speed)
+        # pylint: disable-next=no-member
         pygame.quit()
 
     def create_grid(self, randomize: bool = False) -> Grid:
@@ -85,10 +86,10 @@ class GameOfLife:
             Матрица клеток размером `cell_height` х `cell_width`.
         """
         grid = []
-        for i in range(self.cell_height):
+        for _ in range(self.cell_height):
             row = []
 
-            for j in range(self.cell_width):
+            for _ in range(self.cell_width):
                 if randomize:
                     row.append(random.randint(0, 1))
                 else:
@@ -163,12 +164,13 @@ class GameOfLife:
                 neighbours = sum(self.get_neighbours((i, j)))
 
                 if self.grid[i][j] == 1:
-                    if neighbours == 2 or neighbours == 3:
+                    if neighbours in (2, 3):
                         new_grid[i][j] = 1
                 else:
                     if neighbours == 3:
                         new_grid[i][j] = 1
         return new_grid
+
 
 if __name__ == "__main__":
     game = GameOfLife(320, 240, 20)
