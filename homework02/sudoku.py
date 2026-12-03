@@ -124,6 +124,7 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     """Генерация судоку заполненного на N элементов"""
     grid = [["." for _ in range(9)] for _ in range(9)]
     solved = solve(grid)
+    assert solved is not None
     cells = [(r, c) for r in range(9) for c in range(9)]
     random.shuffle(cells)
     to_remove = max(0, min(81, 81 - N))
