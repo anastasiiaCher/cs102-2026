@@ -118,7 +118,9 @@ def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -
     >>> values == {'2', '5', '9'}
     True
     """
-    pass
+    digits = set("123456789")
+    used = set(get_row(grid, pos) + get_col(grid, pos) + get_block(grid, pos))
+    return digits - used
 
 
 def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
