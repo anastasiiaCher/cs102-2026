@@ -88,7 +88,7 @@ class GameOfLife:
         return life
 
     def save(self, filename: pathlib.Path) -> None:
-        """Сохранить текущее состояние клеток в указанный файл"""
+        """Сохранить текущее состояние клеток в указанный файл."""
         with open(filename, "w") as f:
             for row in self.curr_generation:
                 f.write("".join(str(cell) for cell in row) + "\n")
