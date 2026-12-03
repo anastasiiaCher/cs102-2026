@@ -37,8 +37,7 @@ def display(grid: tp.List[tp.List[str]]) -> None:
     for row in range(9):
         print(
             "".join(
-                (grid[row][col] + " " if grid[row][col] != "." else ". ")
-                + ("|" if col % 3 == 2 and col < 8 else "")
+                (grid[row][col] + " " if grid[row][col] != "." else ". ") + ("|" if col % 3 == 2 and col < 8 else "")
                 for col in range(9)
             )
         )
@@ -62,11 +61,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     block_size = int(len(grid) ** 0.5)
     r0 = (row // block_size) * block_size
     c0 = (col // block_size) * block_size
-    return [
-        grid[r][c]
-        for r in range(r0, r0 + block_size)
-        for c in range(c0, c0 + block_size)
-    ]
+    return [grid[r][c] for r in range(r0, r0 + block_size) for c in range(c0, c0 + block_size)]
 
 
 def find_empty_positions(
@@ -80,9 +75,7 @@ def find_empty_positions(
     return None
 
 
-def find_possible_values(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.Set[str]:
+def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.Set[str]:
     """Вернуть множество всех возможных значений для указанной позиции"""
     n = len(grid)
     all_values = set(str(i) for i in range(1, n + 1))
@@ -120,11 +113,7 @@ def check_solution(solution: tp.List[tp.List[str]]) -> bool:
 
     for br in range(0, n, block_size):
         for bc in range(0, n, block_size):
-            block = {
-                solution[r][c]
-                for r in range(br, br + block_size)
-                for c in range(bc, bc + block_size)
-            }
+            block = {solution[r][c] for r in range(br, br + block_size) for c in range(bc, bc + block_size)}
             if block != expected:
                 return False
 
