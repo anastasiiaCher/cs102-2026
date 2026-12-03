@@ -19,6 +19,7 @@ class GameOfLife:
         self.cell_width = self.width // self.cell_size
         self.cell_height = self.height // self.cell_size
         self.speed = speed
+        self.curr_generation = self.create_grid()
 
     def draw_lines(self) -> None:
         for x in range(0, self.width, self.cell_size):
