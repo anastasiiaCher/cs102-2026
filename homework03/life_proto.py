@@ -44,13 +44,14 @@ class GameOfLife:
         self.screen.fill(pygame.Color("white"))
 
         # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.grid = self.create_grid(randomize=True)
 
         running = True
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
+            self.draw_grid()
             self.draw_lines()
 
             # Отрисовка списка клеток
@@ -108,7 +109,18 @@ class GameOfLife:
         out : Cells
             Список соседних клеток.
         """
-        pass
+        alive_color = pygame.Color("green")
+        dead_color = pygame.Color("white")
+
+        for row_index, row in enumerate(self.grid):
+            for col_index, value in enumerate(row):
+                x = col_index * self.cell_size
+                y = row_index * self.cell_size
+                color = alive_color if value == 1 else dead_color
+
+                pygame.draw.rect(
+                    self.screen, color, (x, y, self.cell_size, self.cell_size)
+                )
 
     def get_next_generation(self) -> Grid:
         """
