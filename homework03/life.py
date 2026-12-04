@@ -2,6 +2,7 @@ import pathlib
 import random
 import typing as tp
 
+
 class GameOfLife:
     def __init__(
         self,
