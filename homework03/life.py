@@ -15,7 +15,7 @@ class GameOfLife:
         self,
         size: tp.Tuple[int, int],
         randomize: bool = True,
-        max_generations: tp.Optional[float] = float("inf"),
+        max_generations: tp.Optional[int] = None,
     ) -> None:
         # Размер клеточного поля
         self.rows, self.cols = size
@@ -29,16 +29,95 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        # Copy from previous assignment
-        pass
+            """
+            Создание списка клеток.
+    
+            Клетка считается живой, если ее значение равно 1, в противном случае клетка
+            считается мертвой, то есть, ее значение равно 0.
+    
+            Parameters
+            ----------
+            randomize : bool
+                Если значение истина, то создается матрица, где каждая клетка может
+                быть равновероятно живой или мертвой, иначе все клетки создаются мертвыми.
+    
+            Returns
+            ----------
+            out : Grid
+                Матрица клеток размером `cell_height` х `cell_width`.
+            """
+    # рандомизируем заданные клетки, задаем рандомно значение из 1 и 0, 
+    # если параметр randomize принимает значение true 
+    # иначе возвращаем пустое поле
+            return [[random.randint(0, 1) if randomize else 0
+                     # создаем необходимое количество строк и столбцов
+                    for _ in range(self.cols)] 
+                    for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        # Copy from previous assignment
-        pass
+            """
+            Вернуть список соседних клеток для клетки `cell`.
+    
+            Соседними считаются клетки по горизонтали, вертикали и диагоналям,
+            то есть, во всех направлениях.
+    
+            Parameters
+            ----------
+            cell : Cell
+                Клетка, для которой необходимо получить список соседей. Клетка
+                представлена кортежем, содержащим ее координаты на игровом поле.
+    
+            Returns
+            ----------
+            out : Cells
+                Список соседних клеток.
+            """
+            # получаем координаты клетки и создаем пустой список,
+            # куда будем заносить соседей
+            row, col = cell
+            neighbours = []
+            # проходимся по столбцам и строкам в поисках соседей
+            for i in range(row - 1, row + 2):
+                for j in range(col - 1, col + 2):
+                    # если мы встречаем клетку,
+                    # соседей которой мы рассматриваем, 
+                    # то мы ее не считаем, и продолжаем
+                    if (i, j) == (row, col):
+                        continue
+                    # проверяем не обратились ли к клетке за пределами поля 
+                    # или существует ли эта строка или столбец
+                    if 0 <= i < self.rows and 0 <= j < self.cols:
+                        # добавляем значение соседа в список 
+                        neighbours.append(self.curr_generation[i][j])
+            return neighbours
+        # возвращаем готовый список из всех соседей
 
     def get_next_generation(self) -> Grid:
-        # Copy from previous assignment
-        pass
+            """
+            Получить следующее поколение клеток.
+    
+            Returns
+            ----------
+            out : Grid
+                Новое поколение клеток.
+            """
+            # создаем новое игровое поле
+            new_grid = self.create_grid()
+            # проходимся по элементам в строках и столбцах
+            for row in range(self.rows):
+                for col in range(self.cols):
+                    # считаем количество живых соседей
+                    n = sum(self.get_neighbours((row, col)))
+                    # если наша клетка живая
+                    if self.curr_generation[row][col]:
+                        # проверяем выживет ли клетка
+                        new_grid[row][col] = int(n in (2, 3))
+                    # если клетка мертвая
+                    else:
+                        # проверяем не родится ли новая клетка, 
+                        # условие для ее рождения ровно 3 соседа
+                        new_grid[row][col] = int(n == 3)
+            return new_grid
 
     def step(self) -> None:
         """
