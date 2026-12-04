@@ -31,10 +31,7 @@ class GameOfLife:
     def create_grid(self, randomize: bool = False) -> Grid:
 
         if randomize:
-            grid = [
-                [random.randint(0, 1) for j in range(self.cols)]
-                for i in range(self.rows)
-            ]
+            grid = [[random.randint(0, 1) for j in range(self.cols)] for i in range(self.rows)]
         else:
             grid = [[0 for j in range(self.cols)] for i in range(self.rows)]
         return grid
