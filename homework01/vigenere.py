@@ -14,12 +14,12 @@ def encrypt_vigenere(plaintext: str, keyword: str) -> str:
         key_letter = keyword[key_index]
         shift = ord(key_letter.upper()) - ord("A")
         if "A" <= letter <= "Z":
-            letter = ((ord(letter) - ord("A") + shift) % 26) + ord("A")
+            new_code = ((ord(letter) - ord("A") + shift) % 26) + ord("A")
         elif "a" <= letter <= "z":
-            letter = ((ord(letter) - ord("a") + shift) % 26) + ord("a")
+            new_code = ((ord(letter) - ord("a") + shift) % 26) + ord("a")
         else:
-            letter = ord(letter)
-        ciphertext += chr(letter)
+            new_code = ord(letter)
+        ciphertext += chr(new_code)
     return ciphertext
 
 
@@ -39,10 +39,10 @@ def decrypt_vigenere(ciphertext: str, keyword: str) -> str:
         key_letter = keyword[key_index]
         shift = ord(key_letter.upper()) - ord("A")
         if "A" <= letter <= "Z":
-            letter = ((ord(letter) - ord("A") - shift) % 26) + ord("A")
+            new_code = ((ord(letter) - ord("A") - shift) % 26) + ord("A")
         elif "a" <= letter <= "z":
-            letter = ((ord(letter) - ord("a") - shift) % 26) + ord("a")
+            new_code = ((ord(letter) - ord("a") - shift) % 26) + ord("a")
         else:
-            letter = ord(letter)
-        plaintext += chr(letter)
+            new_code = ord(letter)
+        plaintext += chr(new_code)
     return plaintext
