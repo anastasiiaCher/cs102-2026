@@ -64,7 +64,7 @@ class GUI(UI):
                         i = y // self.cell_size
 
                         if 0 <= i < self.life.rows and 0 <= j < self.life.cols:
-                            self.life.curr_generation[i][j] = (1 - self.life.curr_generation[i][j])
+                            self.life.curr_generation[i][j] = 1 - self.life.curr_generation[i][j]
 
             self.draw_grid()
             self.draw_lines()
