@@ -56,7 +56,7 @@ class GameOfLife:
 
             # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            self.grid = self.get_next_generation()
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -150,4 +150,15 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+        next_grid = self.create_grid()
+
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                live_neighbours = sum(self.get_neighbours((row, col)))
+                is_alive = self.grid[row][col] == 1
+
+                next_grid[row][col] = int(
+                    live_neighbours == 3 or (is_alive and live_neighbours == 2)
+                )
+
+        return next_grid
