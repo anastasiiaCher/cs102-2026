@@ -2,14 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
-Cell = tp.Tuple[int, int]
-Cells = tp.List[int]
-Grid = tp.List[Cells]
-
-
 class GameOfLife:
     def __init__(
         self,
@@ -29,11 +21,9 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        # Copy from previous assignment
-        for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
-        for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
+        if randomize:
+            return [[random.randint(0, 1) for _ in range(self.cols)] for _ in range(self.rows)]
+        return [[0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
         row, col = cell
@@ -51,19 +41,27 @@ class GameOfLife:
         return neighbours
 
     def get_next_generation(self) -> Grid:
-        # Новое поле создаём отдельно, чтобы не портить текущее
+        """
+        Получить следующее поколение клеток.
+
+        Returns
+        ----------
+        out : Grid
+            Новое поколение клеток.
+        """
         new_grid = self.create_grid()
+
         for i in range(self.rows):
             for j in range(self.cols):
                 alive_count = sum(self.get_neighbours((i, j)))
+
                 if self.curr_generation[i][j] == 1:
-                    # живая клетка выживает при 2 или 3 соседях
                     if alive_count == 2 or alive_count == 3:
                         new_grid[i][j] = 1
                 else:
-                    # мёртвая оживает ровно при 3 соседях
                     if alive_count == 3:
                         new_grid[i][j] = 1
+
         return new_grid
 
     def step(self) -> None:
@@ -79,7 +77,7 @@ class GameOfLife:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
-        return self.generations >= self.max_generations
+        return self.max_generations is not None and self.generations >= self.max_generations
 
     @property
     def is_changing(self) -> bool:

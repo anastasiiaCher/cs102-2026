@@ -42,9 +42,13 @@ class Console(UI):
                 if screen.getch() == ord("q"):  # выход по клавише q
                     running = False
 
-                self.life.step()
-                if not self.life.is_changing or self.life.is_max_generations_exceeded:
+                if (
+                        not self.life.is_changing
+                        or self.life.is_max_generations_exceeded
+                ):
                     running = False
+                else:
+                    self.life.step()
                 curses.napms(100)  # пауза 100 мс между кадрами
         finally:
             curses.endwin()

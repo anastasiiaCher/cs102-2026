@@ -2,7 +2,7 @@ import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
+from pygame.locals import QUIT
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -54,7 +54,7 @@ class GameOfLife:
             # Отрисовка списка клеток
             self.draw_grid()
             # Выполнение одного шага игры (обновление состояния ячеек)
-            self.life.step()
+            self.grid = self.get_next_generation()
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -117,8 +117,8 @@ class GameOfLife:
                 r = row + dr
                 c = col + dc
                 # берём только тех, кто не вышел за границы поля
-                if 0 <= r < self.rows and 0 <= c < self.cols:
-                    neighbours.append(self.curr_generation[r][c])
+                if 0 <= r < self.cell_height and 0 <= c < self.cell_width:
+                    neighbours.append(self.grid[r][c])
         return neighbours
 
     def get_next_generation(self) -> Grid:
@@ -131,17 +131,18 @@ class GameOfLife:
             Новое поколение клеток.
         """
         new_grid = self.create_grid()
-        for i in range(self.rows):
-            for j in range(self.cols):
+
+        for i in range(self.cell_height):
+            for j in range(self.cell_width):
                 alive_count = sum(self.get_neighbours((i, j)))
-                if self.curr_generation[i][j] == 1:
-                    # живая клетка выживает при 2 или 3 соседях
+
+                if self.grid[i][j] == 1:
                     if alive_count == 2 or alive_count == 3:
                         new_grid[i][j] = 1
                 else:
-                    # мёртвая оживает ровно при 3 соседях
                     if alive_count == 3:
                         new_grid[i][j] = 1
+
         return new_grid
 
 
