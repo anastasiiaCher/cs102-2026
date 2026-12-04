@@ -37,7 +37,21 @@ class GameOfLife:
 
     def get_neighbours(self, cell: Cell) -> Cells:
         # Copy from previous assignment
-        pass
+        row, col = cell
+        neighbours = []
+
+        for row_offset in (-1, 0, 1):
+            for col_offset in (-1, 0, 1):
+                if row_offset == 0 and col_offset == 0:
+                    continue
+
+                neighbour_row = row + row_offset
+                neighbour_col = col + col_offset
+
+                if 0 <= neighbour_row < self.rows and 0 <= neighbour_col < self.cols:
+                    neighbours.append(self.curr_generation[neighbour_row][neighbour_col])
+
+        return neighbours
 
     def get_next_generation(self) -> Grid:
         # Copy from previous assignment
