@@ -35,9 +35,7 @@ class Console(UI):
 
             height, width = screen.getmaxyx()
 
-            status = (
-                f" Generation: {self.life.generations} | Q - Exit "
-            )
+            status = f" Generation: {self.life.generations} | Q - Exit "
 
             screen.addnstr(0, 2, status, max(0, width - 4))
             screen.refresh()
@@ -47,10 +45,7 @@ class Console(UI):
             if key in (ord("q"), ord("Q")):
                 break
 
-            if (
-                self.life.is_changing
-                and not self.life.is_max_generations_exceeded
-            ):
+            if self.life.is_changing and not self.life.is_max_generations_exceeded:
                 self.life.step()
 
 

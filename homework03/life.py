@@ -21,13 +21,7 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        return [
-            [
-                random.randint(0, 1) if randomize else 0
-                for _ in range(self.cols)
-            ]
-            for _ in range(self.rows)
-        ]
+        return [[random.randint(0, 1) if randomize else 0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
         row, col = cell
@@ -68,10 +62,7 @@ class GameOfLife:
 
     @property
     def is_max_generations_exceeded(self) -> bool:
-        return (
-            self.max_generations is not None
-            and self.generations >= self.max_generations
-        )
+        return self.max_generations is not None and self.generations >= self.max_generations
 
     @property
     def is_changing(self) -> bool:
@@ -80,29 +71,18 @@ class GameOfLife:
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
         lines = pathlib.Path(filename).read_text().splitlines()
-        grid = [
-            [int(cell) for cell in line.strip()]
-            for line in lines if line.strip()
-        ]
+        grid = [[int(cell) for cell in line.strip()] for line in lines if line.strip()]
 
-        if not grid or any(
-            len(row) != len(grid[0]) for row in grid
-        ):
+        if not grid or any(len(row) != len(grid[0]) for row in grid):
             raise ValueError("Invalid grid size")
 
         if any(cell not in (0, 1) for row in grid for cell in row):
             raise ValueError("Invalid cell value")
 
-        life = GameOfLife(
-            (len(grid), len(grid[0])),
-            randomize=False
-        )
+        life = GameOfLife((len(grid), len(grid[0])), randomize=False)
         life.curr_generation = grid
         return life
 
     def save(self, filename: pathlib.Path) -> None:
-        text = "\n".join(
-            "".join(str(cell) for cell in row)
-            for row in self.curr_generation
-        )
+        text = "\n".join("".join(str(cell) for cell in row) for row in self.curr_generation)
         pathlib.Path(filename).write_text(text + "\n")
