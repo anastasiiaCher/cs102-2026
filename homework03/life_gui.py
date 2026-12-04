@@ -3,6 +3,7 @@ from life import GameOfLife
 from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
 from ui import UI
 
+
 class GUI(UI):
     def __init__(
             self,
