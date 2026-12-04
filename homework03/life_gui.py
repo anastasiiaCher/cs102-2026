@@ -14,7 +14,6 @@ class GUI(UI):
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
-
     def draw_grid(self) -> None:
         for i in range(self.life.rows):
             for j in range(self.life.cols):

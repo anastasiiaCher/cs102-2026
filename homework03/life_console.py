@@ -9,11 +9,11 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         screen.border()
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         for i in range(self.life.rows):
             for j in range(self.life.cols):
                 if self.life.curr_generation[i][j] == 1:
@@ -48,6 +48,7 @@ class Console(UI):
                 curses.napms(100)  # пауза 100 мс между кадрами
         finally:
             curses.endwin()
+
 
 if __name__ == "__main__":
     life = GameOfLife((24, 80), max_generations=50)
