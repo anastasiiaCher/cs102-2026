@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -123,31 +120,67 @@ class GameOfLife:
         """
         Выполнить один шаг игры.
         """
-        pass
+        # запоминаем текущее поколение, как предыдущее
+        self.prev_generation = self.curr_generation
+        # генерируем новое поколение
+        self.curr_generation = self.get_next_generation()
+        # увеличиваем счетчик поколений
+        self.generations += 1
 
+# это декоратор, чтобы можно было обращаться к методу без скобок,
+# как к обычному атрибуту
     @property
     def is_max_generations_exceeded(self) -> bool:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
-        pass
-
+        # если ограничение не задано, то возвращаем False
+        if self.max_generations is None:
+            return False
+        # иначе сравниваем текущее количество и максимальное
+        return self.generations >= self.max_generations
+    
     @property
     def is_changing(self) -> bool:
         """
         Изменилось ли состояние клеток с предыдущего шага.
         """
-        pass
+        # проверяем изменилось ли,
+        # чтобы можно было остановить игру, например,
+        # когда все клетки мертвы, или установилась стабильная фигура
+        return self.prev_generation != self.curr_generation
 
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
         """
         Прочитать состояние клеток из указанного файла.
         """
-        pass
+        # открываем файл и читаем
+        with open(filename, "r") as file:
+            # рассматриваем наше поле, переводим его в матрицу чисел
+            grid = [
+                 [int(cell) for cell in line.strip()]
+                 for line in file
+                 if line.strip()
+                 ]
+        # определяем размер поля
+        rows = len(grid)
+        cols = len(grid[0])
+        # создаем пустое поле по размерам
+        game = GameOfLife((rows, cols), randomize=False)
+        # делаем текущее поле импортированным из файла
+        game.curr_generation = grid
+        # возвращаем готовое поле
+        return game 
 
     def save(self, filename: pathlib.Path) -> None:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        pass
+        # открываем файлик для записи
+        with open(filename, "w") as file:
+            # рассматриваем строки текущего поля
+            for row in self.curr_generation:
+                # записываем их в файл без разделителя, 
+                # переводя в строку и перенося каждую строку на новую
+                file.write("".join(map(str, row)) + "\n")
