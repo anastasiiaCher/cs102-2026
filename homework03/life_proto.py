@@ -27,6 +27,9 @@ class GameOfLife:
         # Скорость протекания игры
         self.speed = speed
 
+        # В прототипе поле хранится в атрибуте grid (старое API)
+        self.grid = self.create_grid()
+
     def draw_lines(self) -> None:
         """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
@@ -40,7 +43,7 @@ class GameOfLife:
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
-        self.curr_generation = self.create_grid(randomize=True)
+        self.grid = self.create_grid(randomize=True)
         running = True
         while running:
             for event in pygame.event.get():
@@ -49,7 +52,7 @@ class GameOfLife:
             self.draw_grid()
             self.draw_lines()
             pygame.display.flip()
-            self.curr_generation = self.get_next_generation()
+            self.grid = self.get_next_generation()
             clock.tick(self.speed)
         pygame.quit()
 
@@ -98,7 +101,7 @@ class GameOfLife:
         for i in range(max(0, row - 1), min(self.cell_height, row + 2)):
             for j in range(max(0, col - 1), min(self.cell_width, col + 2)):
                 if (i, j) != (row, col):
-                    neighbours.append(self.curr_generation[i][j])
+                    neighbours.append(self.grid[i][j])
         return neighbours
 
     def get_next_generation(self) -> Grid:
@@ -114,7 +117,7 @@ class GameOfLife:
         for row in range(self.cell_height):
             for col in range(self.cell_width):
                 n = sum(self.get_neighbours((row, col)))
-                if self.curr_generation[row][col] == 1:
+                if self.grid[row][col] == 1:
                     new_grid[row][col] = int(n in (2, 3))
                 else:
                     new_grid[row][col] = int(n == 3)
@@ -124,7 +127,7 @@ class GameOfLife:
         """Отрисовка списка клеток с закрашиванием их в соответствующие цвета."""
         for row in range(self.cell_height):
             for col in range(self.cell_width):
-                color = "green" if self.curr_generation[row][col] else "white"
+                color = "green" if self.grid[row][col] else "white"
                 rect = (col * self.cell_size, row * self.cell_size, self.cell_size, self.cell_size)
                 pygame.draw.rect(self.screen, pygame.Color(color), rect)
 
