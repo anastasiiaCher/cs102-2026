@@ -42,9 +42,9 @@ class GUI(UI):
                 if event.type == QUIT:
                     running = False
                 elif event.type == KEYDOWN:
-                    if event.key == K_SPACE:          # пауза / продолжить
+                    if event.key == K_SPACE:  # пауза / продолжить
                         self.paused = not self.paused
-                    elif event.key == K_ESCAPE:       # выход
+                    elif event.key == K_ESCAPE:  # выход
                         running = False
                 elif event.type == MOUSEBUTTONDOWN and self.paused:
                     # на паузе клик меняет состояние клетки

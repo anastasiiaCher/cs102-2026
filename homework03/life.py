@@ -35,10 +35,7 @@ class GameOfLife:
         Если randomize=True, каждая клетка равновероятно живая (1) или мертвая (0),
         иначе все клетки мертвые.
         """
-        return [
-            [random.randint(0, 1) if randomize else 0 for _ in range(self.cols)]
-            for _ in range(self.rows)
-        ]
+        return [[random.randint(0, 1) if randomize else 0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -99,11 +96,7 @@ class GameOfLife:
         Прочитать состояние клеток из указанного файла.
         """
         with open(filename, "r", encoding="utf-8") as f:
-            grid: Grid = [
-                [int(ch) for ch in line.strip()]
-                for line in f
-                if line.strip()
-            ]
+            grid: Grid = [[int(ch) for ch in line.strip()] for line in f if line.strip()]
         life = GameOfLife((len(grid), len(grid[0])), randomize=False)
         life.curr_generation = grid
         return life
