@@ -121,6 +121,25 @@ class GameOfLife:
                 pygame.draw.rect(
                     self.screen, color, (x, y, self.cell_size, self.cell_size)
                 )
+        row, col = cell
+        neighbours = []
+
+        for row_offset in (-1, 0, 1):
+            for col_offset in (-1, 0, 1):
+                if row_offset == 0 and col_offset == 0:
+                    continue
+
+                neighbour_row = row + row_offset
+                neighbour_col = col + col_offset
+
+                if (
+                    0 <= neighbour_row < self.cell_height
+                    and 0 <= neighbour_col < self.cell_width
+                ):
+                    neighbours.append(self.grid[neighbour_row][neighbour_col])
+
+        return neighbours
+        
 
     def get_next_generation(self) -> Grid:
         """
