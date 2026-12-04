@@ -6,10 +6,10 @@ from ui import UI
 
 class GUI(UI):
     def __init__(
-            self,
-            life: GameOfLife,
-            cell_size: int = 10,
-            speed: int = 10,
+        self,
+        life: GameOfLife,
+        cell_size: int = 10,
+        speed: int = 10,
     ) -> None:
         super().__init__(life)
 
@@ -82,9 +82,7 @@ class GUI(UI):
                     row = y // self.cell_size
 
                     if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
-                        self.life.curr_generation[row][col] = (
-                                1 - self.life.curr_generation[row][col]
-                        )
+                        self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
 
             self.screen.fill(pygame.Color("white"))
             self.draw_grid()
@@ -92,10 +90,7 @@ class GUI(UI):
             pygame.display.flip()
 
             if not paused:
-                if (
-                        self.life.is_changing
-                        and not self.life.is_max_generations_exceeded
-                ):
+                if self.life.is_changing and not self.life.is_max_generations_exceeded:
                     self.life.step()
 
             clock.tick(self.speed)

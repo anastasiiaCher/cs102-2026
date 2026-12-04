@@ -42,10 +42,7 @@ class Console(UI):
                 if screen.getch() == ord("q"):  # выход по клавише q
                     running = False
 
-                if (
-                        not self.life.is_changing
-                        or self.life.is_max_generations_exceeded
-                ):
+                if not self.life.is_changing or self.life.is_max_generations_exceeded:
                     running = False
                 else:
                     self.life.step()
