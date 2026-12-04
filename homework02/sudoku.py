@@ -198,6 +198,7 @@ def generate_sudoku(n: int) -> tp.List[tp.List[str]]:
     board = group(["." for _ in range(81)], 9)
     if n == 0:
         return board
+    board[0] = random.sample('123456789', 9)
     solve(board)
     if n >= 81:
         return board
