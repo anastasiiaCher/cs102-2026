@@ -34,5 +34,15 @@ def decrypt_vigenere(ciphertext: str, keyword: str) -> str:
     'ATTACKATDAWN'
     """
     plaintext = ""
-    # PUT YOUR CODE HERE
+    for index, letter in enumerate(ciphertext):
+        key_index = index % len(keyword)
+        key_letter = keyword[key_index]
+        shift = ord(key_letter.upper()) - ord("A")
+        if "A" <= letter <= "Z":
+            letter = ((ord(letter) - ord("A") - shift) % 26) + ord("A")
+        elif "a" <= letter <= "z":
+            letter = ((ord(letter) - ord("a") - shift) % 26) + ord("a")
+        else:
+            letter = ord(letter)
+        plaintext += chr(letter)
     return plaintext
