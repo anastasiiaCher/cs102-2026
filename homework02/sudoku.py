@@ -192,6 +192,7 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     True
     """
     grid = solve([["."] * 9 for _ in range(9)])
+    assert grid is not None
     digits = list("123456789")
     random.shuffle(digits)
     grid = [[digits[int(value) - 1] for value in row] for row in grid]
