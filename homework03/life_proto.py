@@ -63,12 +63,6 @@ class GameOfLife:
             clock.tick(self.speed)
         pygame.quit()
 
-
-# добавила из шаблона
-if __name__ == "__main__":
-    game = GameOfLife(320, 240, 20)
-    game.run()
-
     def create_grid(self, randomize: bool = False) -> Grid:
         """
         Создание списка клеток.
@@ -186,3 +180,7 @@ if __name__ == "__main__":
                     # условие для ее рождения ровно 3 соседа
                     new_grid[row][col] = int(n == 3)
         return new_grid
+# добавила из шаблона
+if __name__ == "__main__":
+    game = GameOfLife(320, 240, 20)
+    game.run()
