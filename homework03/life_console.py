@@ -9,7 +9,7 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         line = "+" + "-" * self.life.cols + "+"
         screen.addstr(0, 0, line)
         screen.addstr(self.life.rows + 1, 0, line)
@@ -18,7 +18,7 @@ class Console(UI):
             screen.addstr(i, self.life.cols + 1, "|")
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         for i in range(self.life.rows):
             for j in range(self.life.cols):
                 if self.life.curr_generation[i][j] == 1:
@@ -47,7 +47,6 @@ class Console(UI):
 
             curses.napms(200)
         curses.endwin()
-
 
 
 if __name__ == "__main__":

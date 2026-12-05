@@ -8,10 +8,10 @@ class GUI(UI):
     def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
         super().__init__(life)
         self.cell_size = cell_size
-        self.speed = speed 
+        self.speed = speed
         self.width = self.life.cols * cell_size
         self.height = self.life.rows * cell_size
-        self.screen = pygame.display.set_mode((self.width, self.height))   
+        self.screen = pygame.display.set_mode((self.width, self.height))
 
     def draw_lines(self) -> None:
         # Copy from previous assignment
@@ -39,7 +39,7 @@ class GUI(UI):
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
-        paused = False  # пауза 
+        paused = False  # пауза
         running = True
         while running:
             for event in pygame.event.get():
