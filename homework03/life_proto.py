@@ -1,3 +1,5 @@
+"""Прототип игры "Жизнь" с графическим интерфейсом."""
+
 import random
 import typing as tp
 
@@ -10,9 +12,9 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    """Реализация прототипа игры"""
+
+    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -30,14 +32,14 @@ class GameOfLife:
         self.speed = speed
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
@@ -60,8 +62,10 @@ class GameOfLife:
             pygame.display.flip()
             clock.tick(self.speed)
         pygame.quit()
+
+
 # добавила из шаблона
-if __name__ == '__main__':
+if __name__ == "__main__":
     game = GameOfLife(320, 240, 20)
     game.run()
 
@@ -83,14 +87,17 @@ if __name__ == '__main__':
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-# рандомизируем заданные клетки, задаем рандомно значение из 1 и 0, 
-# если параметр randomize принимает значение true 
-# иначе возвращаем пустое поле
-        return [[random.randint(0, 1) if randomize else 0
-                 # создаем необходимое количество строк и столбцов
-                for _ in range(self.cell_width)] 
-                for _ in range(self.cell_height)]
-    
+        # рандомизируем заданные клетки, задаем рандомно значение из 1 и 0,
+        # если параметр randomize принимает значение true
+        # иначе возвращаем пустое поле
+        return [
+            [
+                random.randint(0, 1) if randomize else 0
+                # создаем необходимое количество строк и столбцов
+                for _ in range(self.cell_width)
+            ]
+            for _ in range(self.cell_height)
+        ]
 
     def draw_grid(self) -> None:
         """
@@ -102,16 +109,17 @@ if __name__ == '__main__':
         for row in range(self.cell_height):
             for col in range(self.cell_width):
                 if self.grid[row][col]:
-                   color = pygame.Color("green")
+                    color = pygame.Color("green")
                 else:
-                   color = pygame.Color("white")
+                    color = pygame.Color("white")
                 # рисуем наши прямоугольники встроенной функцией pygame
-                pygame.draw.rect(self.screen, color,
-                                 (col * self.cell_size, row * self.cell_size,
-                                  self.cell_size, self.cell_size))
-# где self.screen - то где мы рисуем,
-# col * self.cell_size, row * self.cell_size координаты по x и y
-# self.cell_size, self.cell_size - высота и широта прямоугольника
+                pygame.draw.rect(
+                    self.screen, color, (col * self.cell_size, row * self.cell_size, self.cell_size, self.cell_size)
+                )
+
+    # где self.screen - то где мы рисуем,
+    # col * self.cell_size, row * self.cell_size координаты по x и y
+    # self.cell_size, self.cell_size - высота и широта прямоугольника
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -139,18 +147,19 @@ if __name__ == '__main__':
         for i in range(row - 1, row + 2):
             for j in range(col - 1, col + 2):
                 # если мы встречаем клетку,
-                # соседей которой мы рассматриваем, 
+                # соседей которой мы рассматриваем,
                 # то мы ее не считаем, и продолжаем
                 if (i, j) == (row, col):
                     continue
-                # проверяем не обратились ли к клетке за пределами поля 
+                # проверяем не обратились ли к клетке за пределами поля
                 # или существует ли эта строка или столбец
                 if 0 <= i < self.cell_height and 0 <= j < self.cell_width:
-                    # добавляем значение соседа в список 
+                    # добавляем значение соседа в список
                     neighbours.append(self.grid[i][j])
         return neighbours
+
     # возвращаем готовый список из всех соседей
- 
+
     def get_next_generation(self) -> Grid:
         """
         Получить следующее поколение клеток.
@@ -173,7 +182,7 @@ if __name__ == '__main__':
                     new_grid[row][col] = int(n in (2, 3))
                 # если клетка мертвая
                 else:
-                    # проверяем не родится ли новая клетка, 
+                    # проверяем не родится ли новая клетка,
                     # условие для ее рождения ровно 3 соседа
                     new_grid[row][col] = int(n == 3)
         return new_grid

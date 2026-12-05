@@ -1,7 +1,8 @@
 import curses
+
 # добавляем модуль, чтобы была небольшая задержка
 # между сменой поколений
-import time 
+import time
 
 from life import GameOfLife
 from ui import UI
@@ -12,13 +13,13 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
-        # библиотека содержит метод, 
+        """Отобразить рамку."""
+        # библиотека содержит метод,
         # чтобы нарисовать рамку по краям терминала
         screen.border()
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         # получаем высоту и ширину терминала в символах
         height, width = screen.getmaxyx()
         # перебираем клетки, но учитываем размеры терминала
@@ -30,14 +31,14 @@ class Console(UI):
                 # иначе пробел
                 else:
                     symbol = " "
-            # рисуем символ в указанных координатах
+                # рисуем символ в указанных координатах
                 screen.addch(row + 1, col + 1, symbol)
             # добавляем единицу, чтобы не закрасить рамку
 
     def run(self) -> None:
         # создаем экран для игры
         screen = curses.initscr()
-        
+
         try:
             # скрываем вводимые символы
             curses.noecho()
@@ -47,20 +48,19 @@ class Console(UI):
             while True:
                 # очищает экран
                 screen.clear()
-            # рисуем границы и состояние клеток
+                # рисуем границы и состояние клеток
                 self.draw_borders(screen)
                 self.draw_grid(screen)
-            # показываем нарисованное поле
+                # показываем нарисованное поле
                 screen.refresh()
-            # если нажимаем определенную клавишу выходим
+                # если нажимаем определенную клавишу выходим
                 if screen.getch() == ord("q"):
-                   break
-            # если игра не меняется,
-            # или вышли за предел генерации тоже останавливаемся
-                if (not self.life.is_changing
-                        or self.life.is_max_generations_exceeded):
                     break
-            # а пока запускаем игру с небольшой задержкой
+                # если игра не меняется,
+                # или вышли за предел генерации тоже останавливаемся
+                if not self.life.is_changing or self.life.is_max_generations_exceeded:
+                    break
+                # а пока запускаем игру с небольшой задержкой
                 self.life.step()
                 time.sleep(0.1)
 
