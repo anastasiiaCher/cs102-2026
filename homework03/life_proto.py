@@ -17,9 +17,7 @@ class GameOfLife:
         speed: int = 10,
     ) -> None:
         if width <= 0 or height <= 0 or cell_size <= 0 or speed <= 0:
-            raise ValueError(
-                "Ширина, высота, размер клетки и скорость должны быть положительными."
-            )
+            raise ValueError("Ширина, высота, размер клетки и скорость должны быть положительными.")
 
         pygame.init()
 
