@@ -41,49 +41,56 @@ class GameOfLife:
 
         return grid
 
-    def get_neighbours(self, cell: tuple[int, int]) -> list[tuple[int, int]]:
-        """Получение координат соседних клеток."""
-
+    def get_neighbours(self, cell: tuple[int, int]) -> list[int]:
         row, col = cell
         neighbours = []
-
-        for i in range(-1, 2):
-            for j in range(-1, 2):
-
-                if i == 0 and j == 0:
+        
+        for i in range(row - 1, row + 2):
+            for j in range(col - 1, col + 2):
+                if (i, j) == (row, col):
                     continue
-
-                new_row = row + i
-                new_col = col + j
-
-                if 0 <= new_row < self.rows:
-                    if 0 <= new_col < self.cols:
-                        neighbours.append((new_row, new_col))
-
+        
+                if 0 <= i < len(self.curr_generation):
+                    if 0 <= j < len(self.curr_generation[0]):
+                        neighbours.append(self.curr_generation[i][j])
+                        
         return neighbours
+    
 
-    def get_next_generation(self) -> list[list[int]]:
-        """Расчёт следующего поколения."""
+    
+    def get_next_generation(self):
+        """Получить следующее поколение клеток."""
+        next_generation = []
 
-        new_grid = []
+        for row in range(len(self.curr_generation)):
+            new_row = []
 
-        for row in range(self.rows):
-            new_line = []
-
-            for col in range(self.cols):
-
+            for col in range(len(self.curr_generation[row])):
+                # Получаем значения соседних клеток
                 neighbours = self.get_neighbours((row, col))
 
-                alive = sum(self.curr_generation[r][c] for r, c in neighbours)
+                # Подсчитываем количество живых соседей
+                alive = sum(neighbours)
 
-                if self.curr_generation[row][col] == 1:
-                    new_line.append(1 if alive in (2, 3) else 0)
+                # Получаем текущее состояние клетки
+                current_cell = self.curr_generation[row][col]
+
+                # Применяем правила игры «Жизнь»
+                if current_cell == 1:
+                    if alive == 2 or alive == 3:
+                        new_row.append(1)
+                    else:
+                        new_row.append(0)
                 else:
-                    new_line.append(1 if alive == 3 else 0)
+                    if alive == 3:
+                        new_row.append(1)
+                    else:
+                        new_row.append(0)
 
-            new_grid.append(new_line)
+            next_generation.append(new_row)
 
-        return new_grid
+        return next_generation
+
 
     def step(self) -> None:
         """Выполнение одного шага игры."""
