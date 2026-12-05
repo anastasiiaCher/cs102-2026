@@ -33,24 +33,42 @@ class GUI(UI):
                 pygame.draw.rect(self.screen, color, (x, y, self.cell_size, self.cell_size))
 
     def run(self) -> None:
-        # Copy from previous assignment
         pygame.init()
         try:
             self.screen = pygame.display.set_mode((self.width, self.height))
             pygame.display.set_caption("Game of Life")
             clock = pygame.time.Clock()
+            paused = False
+            board_edited = False
 
             while True:
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         return
 
+                    if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+                        paused = not paused
+                        pygame.display.set_caption("Game of Life — PAUSED" if paused else "Game of Life")
+                    elif paused and event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                        x, y = event.pos
+                        row = y // self.cell_size
+                        col = x // self.cell_size
+                        if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
+                            grid = self.life.curr_generation
+                            grid[row][col] = 1 - grid[row][col]
+                            board_edited = True
+
                 self.draw_grid()
                 self.draw_lines()
                 pygame.display.flip()
 
-                if self.life.is_changing and not self.life.is_max_generations_exceeded:
+                if (
+                    not paused
+                    and not self.life.is_max_generations_exceeded
+                    and (self.life.is_changing or board_edited)
+                ):
                     self.life.step()
+                    board_edited = False
 
                 clock.tick(self.speed)
         finally:
