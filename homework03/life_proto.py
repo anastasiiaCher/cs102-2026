@@ -27,7 +27,7 @@ class GameOfLife:
         # Вычисляем количество ячеек по вертикали и горизонтали
         self.cell_width = self.width // self.cell_size
         self.cell_height = self.height // self.cell_size
-
+        self.grid = self.create_grid(randomize=True)
         # Скорость протекания игры
         self.speed = speed
 
@@ -180,6 +180,8 @@ class GameOfLife:
                     # условие для ее рождения ровно 3 соседа
                     new_grid[row][col] = int(n == 3)
         return new_grid
+
+
 # добавила из шаблона
 if __name__ == "__main__":
     game = GameOfLife(320, 240, 20)
