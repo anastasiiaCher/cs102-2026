@@ -9,7 +9,15 @@ def encrypt_vigenere(plaintext: str, keyword: str) -> str:
     'LXFOPVEFRNHR'
     """
     ciphertext = ""
-    # PUT YOUR CODE HERE
+    if not keyword or any(not ("a" <= char.lower() <= "z") for char in keyword):
+        raise ValueError("Keyword must contain only English letters and cannot be empty.")
+    for key_index, char in enumerate(plaintext):
+        if "A" <= char <= "Z" or "a" <= char <= "z":
+            base = ord("A") if "A" <= char <= "Z" else ord("a")
+            shift = ord(keyword[key_index % len(keyword)].lower()) - ord("a")
+            ciphertext += chr((ord(char) - base + shift) % 26 + base)
+        else:
+            ciphertext += char
     return ciphertext
 
 
@@ -24,5 +32,13 @@ def decrypt_vigenere(ciphertext: str, keyword: str) -> str:
     'ATTACKATDAWN'
     """
     plaintext = ""
-    # PUT YOUR CODE HERE
+    if not keyword or any(not ("a" <= char.lower() <= "z") for char in keyword):
+        raise ValueError("Keyword must contain only English letters and cannot be empty.")
+    for key_index, char in enumerate(ciphertext):
+        if "A" <= char <= "Z" or "a" <= char <= "z":
+            base = ord("A") if "A" <= char <= "Z" else ord("a")
+            shift = ord(keyword[key_index % len(keyword)].lower()) - ord("a")
+            plaintext += chr((ord(char) - base - shift) % 26 + base)
+        else:
+            plaintext += char
     return plaintext
