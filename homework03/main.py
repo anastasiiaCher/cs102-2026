@@ -1,6 +1,6 @@
 import pathlib
 
-from life import Console, GameOfLife, GUI, UI
+from life import GUI, UI, Console, GameOfLife
 
 
 def main() -> None:
