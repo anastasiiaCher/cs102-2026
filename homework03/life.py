@@ -202,9 +202,7 @@ class Console(UI):
                 self.draw_grid(screen)
 
                 try:
-                    screen.addstr(
-                        0, 2, f" Generation: {self.life.generations} | Q - exit "
-                    )
+                    screen.addstr(0, 2, f" Generation: {self.life.generations} | Q - exit ")
                 except curses.error:
                     pass
 
@@ -253,14 +251,10 @@ class GUI(UI):
         """Отрисовка линий игрового поля."""
 
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
 
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (0, y), (self.width, y)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
         """Отрисовка клеток игрового поля."""
@@ -296,20 +290,14 @@ class GUI(UI):
                 if event.key == pygame.K_SPACE:
                     self.paused = not self.paused
 
-            if (
-                event.type == pygame.MOUSEBUTTONDOWN
-                and self.paused
-                and event.button == 1
-            ):
+            if event.type == pygame.MOUSEBUTTONDOWN and self.paused and event.button == 1:
                 col = event.pos[0] // self.cell_size
                 row = event.pos[1] // self.cell_size
 
                 if 0 <= row < self.life.rows:
                     if 0 <= col < self.life.cols:
 
-                        self.life.curr_generation[row][col] = (
-                            1 - self.life.curr_generation[row][col]
-                        )
+                        self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
 
                         self.edited = True
 
@@ -329,9 +317,7 @@ class GUI(UI):
 
             if not self.paused:
 
-                if (
-                    self.life.is_changing or self.edited
-                ) and not self.life.is_max_generations_exceeded:
+                if (self.life.is_changing or self.edited) and not self.life.is_max_generations_exceeded:
 
                     self.life.step()
                     self.edited = False
