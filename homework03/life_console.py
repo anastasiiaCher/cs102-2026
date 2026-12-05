@@ -9,11 +9,11 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         screen.border()
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         height, width = screen.getmaxyx()
         if height < 3 or width < 3:
             return
@@ -24,7 +24,8 @@ class Console(UI):
             screen.addstr(row_index + 1, 1, line)
 
     def run(self) -> None:
-        screen = curses.initscr()
+        # screen = curses.initscr()
+
         def game_loop(screen) -> None:
             screen.timeout(150)
 

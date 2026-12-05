@@ -1,6 +1,7 @@
 import pygame
-from life import GameOfLife
 from pygame.locals import *
+
+from life import GameOfLife
 from ui import UI
 
 
@@ -62,11 +63,7 @@ class GUI(UI):
                 self.draw_lines()
                 pygame.display.flip()
 
-                if (
-                    not paused
-                    and not self.life.is_max_generations_exceeded
-                    and (self.life.is_changing or board_edited)
-                ):
+                if not paused and not self.life.is_max_generations_exceeded and (self.life.is_changing or board_edited):
                     self.life.step()
                     board_edited = False
 

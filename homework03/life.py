@@ -30,10 +30,7 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         # Copy from previous assignment
-        return [
-            [random.randint(0, 1) if randomize else 0 for _ in range(self.cols)]
-            for _ in range(self.rows)
-        ]
+        return [[random.randint(0, 1) if randomize else 0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
         # Copy from previous assignment
@@ -61,9 +58,7 @@ class GameOfLife:
             for col in range(self.cols):
                 live_neighbours = sum(self.get_neighbours((row, col)))
                 is_alive = self.curr_generation[row][col] == 1
-                next_grid[row][col] = int(
-                    live_neighbours == 3 or (is_alive and live_neighbours == 2)
-                )
+                next_grid[row][col] = int(live_neighbours == 3 or (is_alive and live_neighbours == 2))
 
         return next_grid
 
@@ -95,10 +90,22 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        pass
+        lines = pathlib.Path(filename).read_text(encoding="utf-8").strip().splitlines()
+        if not lines:
+            raise ValueError("Файл с полем пуст")
+
+        cols = len(lines[0])
+        if any(len(line) != cols or set(line) - {"0", "1"} for line in lines):
+            raise ValueError("Поле должно быть прямоугольным и содержать только 0 и 1")
+
+        grid = [[int(value) for value in line] for line in lines]
+        game = GameOfLife((len(grid), cols), randomize=False)
+        game.curr_generation = grid
+        return game
 
     def save(self, filename: pathlib.Path) -> None:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        pass
+        lines = ["".join(str(value) for value in row) for row in self.curr_generation]
+        pathlib.Path(filename).write_text("\n".join(lines) + "\n", encoding="utf-8")
