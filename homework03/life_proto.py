@@ -79,7 +79,9 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-        pass
+        if randomize:
+            return [[random.randint(0, 1) for _ in range(self.cols)] for _ in range(self.rows)]
+        return [[0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def draw_grid(self) -> None:
         """
@@ -105,7 +107,21 @@ class GameOfLife:
         out : Cells
             Список соседних клеток.
         """
-        pass
+        row, col = cell
+        neighbours = []
+        directions = [
+            (-1, -1), (-1, 0), (-1, 1),
+            (0, -1),           (0, 1),
+            (1, -1),  (1, 0),  (1, 1)
+        ]
+        
+        for dr, dc in directions:
+            # Используем остаток от деления (%) для эффекта «бесконечного» замкнутого поля
+            r = (row + dr) % self.rows
+            c = (col + dc) % self.cols
+            neighbours.append(self.curr_generation[r][c])
+            
+        return neighbours
 
     def get_next_generation(self) -> Grid:
         """
