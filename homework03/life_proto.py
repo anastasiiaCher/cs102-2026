@@ -44,7 +44,7 @@ class GameOfLife:
         self.screen.fill(pygame.Color("white"))
 
         # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.curr_generation = self.create_grid(randomize=True)
 
         running = True
         while running:
@@ -55,7 +55,8 @@ class GameOfLife:
 
             # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            self.draw_grid()
+            self.get_next_generation()
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -87,7 +88,21 @@ class GameOfLife:
         """
         Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
         """
-        pass
+        for row in range(self.rows):
+            for col in range(self.cols):
+                # Определяем цвет в зависимости от состояния клетки (1 - живая, 0 - мертвая)
+                if self.curr_generation[row][col] == 1:
+                    color = pygame.Color('green')
+                else:
+                    color = pygame.Color('white')
+                
+                # Рисуем прямоугольник для каждой клетки
+                # Координаты x и y вычисляются умножением индекса на размер клетки (cell_size)
+                pygame.draw.rect(
+                    self.screen,
+                    color,
+                    (col * self.cell_size, row * self.cell_size, self.cell_size, self.cell_size)
+                )
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -114,7 +129,7 @@ class GameOfLife:
             (0, -1),           (0, 1),
             (1, -1),  (1, 0),  (1, 1)
         ]
-        
+
         for dr, dc in directions:
             # Используем остаток от деления (%) для эффекта «бесконечного» замкнутого поля
             r = (row + dr) % self.rows
@@ -132,4 +147,25 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+        new_grid = [[0 for _ in range(self.cols)] for _ in range(self.rows)]
+        
+        for row in range(self.rows):
+            for col in range(self.cols):
+                # Получаем список соседей для текущей клетки
+                neighbours = self.get_neighbours((row, col))
+                live_neighbours_count = sum(neighbours)
+                
+                # Применяем правила Конвея
+                if self.curr_generation[row][col] == 1:
+                    if live_neighbours_count in (2, 3):
+                        new_grid[row][col] = 1
+                    else:
+                        new_grid[row][col] = 0
+                else:
+                    if live_neighbours_count == 3:
+                        new_grid[row][col] = 1
+                    else:
+                        new_grid[row][col] = 0
+                        
+        self.curr_generation = new_grid
+        return new_grid
