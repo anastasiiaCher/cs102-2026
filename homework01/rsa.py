@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import random
 import typing as tp
 
@@ -124,7 +123,6 @@ if __name__ == "__main__":
     print("Decrypting message with private key ", public, " . . .")
     print("Your message is:")
     print(decrypt(private, encrypted_msg))
-=======
 import random
 import typing as tp
 
@@ -239,4 +237,3 @@ if __name__ == "__main__":
     print("Dcrypting message with private key ", public, " . . .")
     print("Your message is:")
     print(decrypt(private, encrypted_msg))
->>>>>>> 980f7da (Решил дз)
