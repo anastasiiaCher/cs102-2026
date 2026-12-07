@@ -1,6 +1,7 @@
 import pygame
-from life import GameOfLife
 from pygame.locals import *
+
+from life import GameOfLife
 from ui import UI
 
 
@@ -58,13 +59,16 @@ class GUI(UI):
 
         while running:
             for event in pygame.event.get():
-
                 if event.type == QUIT:
                     running = False
 
                 if event.type == KEYDOWN:
                     if event.key == K_SPACE:
                         paused = not paused
+                    elif event.key == K_UP:
+                        self.speed = min(self.speed + 5, 60)
+                    elif event.key == K_DOWN:
+                        self.speed = max(self.speed - 5, 1)
 
                 if event.type == MOUSEBUTTONDOWN and paused:
                     if event.button == 1:
@@ -73,9 +77,10 @@ class GUI(UI):
                         col = x // self.cell_size
                         row = y // self.cell_size
 
-                        self.life.curr_generation[row][col] = (
-                            1 - self.life.curr_generation[row][col]
-                        )
+                        if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
+                            self.life.curr_generation[row][col] = (
+                                1 - self.life.curr_generation[row][col]
+                            )
 
             self.screen.fill(pygame.Color("white"))
 

@@ -40,7 +40,6 @@ class Console(UI):
 
                 key = screen.getch()
 
-                # Выход по q или Q
                 if key in (ord("q"), ord("Q")):
                     break
 
