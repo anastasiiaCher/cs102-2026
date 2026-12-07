@@ -1,11 +1,8 @@
-"""Лаба 00"""
-
-
 def text(message: str = "message") -> str:
-    """Function
+    """Возвращает переданное текстовое сообщение.
 
-    param message: message
-    return: message
+    :param message: Строка текста для вывода.
+    :return: Исходная строка текста.
     """
     return message
 
