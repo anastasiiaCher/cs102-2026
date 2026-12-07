@@ -1,7 +1,9 @@
 import pygame
-from life import GameOfLife
 from pygame.locals import *
+
+from life import GameOfLife
 from ui import UI
+
 
 class GUI(UI):
     def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
@@ -25,18 +27,23 @@ class GUI(UI):
                     color = pygame.Color("green")
                 else:
                     color = pygame.Color("white")
-                
-                rect = (c * self.cell_size, r * self.cell_size, self.cell_size, self.cell_size)
+
+                rect = (
+                    c * self.cell_size,
+                    r * self.cell_size,
+                    self.cell_size,
+                    self.cell_size,
+                )
                 pygame.draw.rect(self.screen, color, rect)
 
     def run(self) -> None:
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
-        
+
         paused = False
         running = True
-        
+
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
@@ -44,24 +51,26 @@ class GUI(UI):
                 if event.type == KEYDOWN:
                     if event.key == K_SPACE:
                         paused = not paused
-                
+
                 if event.type == MOUSEBUTTONDOWN and paused:
                     if event.button == 1:
                         mouse_x, mouse_y = event.pos
                         col = mouse_x // self.cell_size
                         row = mouse_y // self.cell_size
-                        
+
                         if 0 <= row < self.life.rows:
                             if 0 <= col < self.life.cols:
-                                self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
-            
+                                self.life.curr_generation[row][col] = (
+                                    1 - self.life.curr_generation[row][col]
+                                )
+
             self.screen.fill(pygame.Color("white"))
             self.draw_lines()
             self.draw_grid()
-            
+
             if not paused:
                 self.life.step()
-            
+
             pygame.display.flip()
             clock.tick(self.speed)
         pygame.quit()

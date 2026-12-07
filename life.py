@@ -1,6 +1,6 @@
+import pathlib
 import random
 import typing as tp
-import pathlib
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -9,8 +9,10 @@ Grid = tp.List[Cells]
 
 class GameOfLife:
     def __init__(
-        self, size: tp.Tuple[int, int], randomize: bool = True, 
-max_generations: tp.Optional[int] = None
+        self,
+        size: tp.Tuple[int, int],
+        randomize: bool = True,
+        max_generations: tp.Optional[int] = None,
     ) -> None:
         self.rows, self.cols = size
         self.prev_generation = self.create_grid()
@@ -21,8 +23,7 @@ max_generations: tp.Optional[int] = None
     def create_grid(self, randomize: bool = False) -> Grid:
         grid = []
         for _ in range(self.rows):
-            row = [random.randint(0, 1) if randomize else 0 for _ in 
-range(self.cols)]
+            row = [random.randint(0, 1) if randomize else 0 for _ in range(self.cols)]
             grid.append(row)
         return grid
 
@@ -39,8 +40,7 @@ range(self.cols)]
         return neighbours
 
     def get_next_generation(self) -> Grid:
-        new_grid = [[0 for _ in range(self.cols)] for _ in 
-range(self.rows)]
+        new_grid = [[0 for _ in range(self.cols)] for _ in range(self.rows)]
         for r in range(self.rows):
             for c in range(self.cols):
                 alive = sum(self.get_neighbours((r, c)))
@@ -68,8 +68,8 @@ range(self.rows)]
         return self.prev_generation != self.curr_generation
 
     @staticmethod
-    def from_file(filename: pathlib.Path) -> 'GameOfLife':
-        with open(filename, 'r') as f:
+    def from_file(filename: pathlib.Path) -> "GameOfLife":
+        with open(filename, "r") as f:
             lines = f.readlines()
         grid = [[int(x) for x in line.split()] for line in lines]
         game = GameOfLife((len(grid), len(grid[0])), randomize=False)
@@ -77,6 +77,6 @@ range(self.rows)]
         return game
 
     def save(self, filename: pathlib.Path) -> None:
-        with open(filename, 'w') as f:
+        with open(filename, "w") as f:
             for row in self.curr_generation:
                 f.write(" ".join(map(str, row)) + "\n")

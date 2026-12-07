@@ -1,8 +1,8 @@
 import argparse
-from life import GameOfLife
-from gui import GUI
-from console import Console
 
+from console import Console
+from gui import GUI
+from life import GameOfLife
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

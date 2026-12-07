@@ -1,5 +1,6 @@
 import random
 import typing as tp
+
 import pygame
 from pygame.locals import *
 
@@ -10,8 +11,7 @@ Grid = tp.List[Cells]
 
 class GameOfLife:
     def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, 
-speed: int = 10
+        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
     ) -> None:
         self.width = width
         self.height = height
@@ -26,11 +26,13 @@ speed: int = 10
 
     def draw_lines(self) -> None:
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), 
-(x, self.height))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
+            )
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), 
-(self.width, y))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (0, y), (self.width, y)
+            )
 
     def run(self) -> None:
         pygame.init()
@@ -47,19 +49,19 @@ speed: int = 10
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
-                
+
                 # Пауза
                 if event.type == KEYDOWN:
                     if event.key == K_SPACE:
                         paused = not paused
-                
+
                 # Клик мыши (только на паузе)
                 if event.type == MOUSEBUTTONDOWN and paused:
                     if event.button == 1:
                         mouse_x, mouse_y = event.pos
                         col = mouse_x // self.cell_size
                         row = mouse_y // self.cell_size
-                        
+
                         # Проверяем, что не вышли за пределы поля
                         if 0 <= row < self.cell_height:
                             if 0 <= col < self.cell_width:
@@ -80,7 +82,7 @@ speed: int = 10
 
             pygame.display.flip()
             clock.tick(self.speed)
-            
+
         pygame.quit()
 
     def create_grid(self, randomize: bool = False) -> Grid:
@@ -104,8 +106,9 @@ speed: int = 10
                     color = pygame.Color("white")
                 x = c * self.cell_size
                 y = r * self.cell_size
-                pygame.draw.rect(self.screen, color, (x, y, 
-self.cell_size, self.cell_size))
+                pygame.draw.rect(
+                    self.screen, color, (x, y, self.cell_size, self.cell_size)
+                )
 
     def get_neighbours(self, cell: Cell) -> Cells:
         r, c = cell

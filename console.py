@@ -1,6 +1,8 @@
 import curses
+
 from life import GameOfLife
 from ui import UI
+
 
 class Console(UI):
     def __init__(self, life: GameOfLife) -> None:
@@ -36,9 +38,8 @@ class Console(UI):
             key = screen.getch()
             if key == ord("q"):
                 running = False
-            
+
             self.life.step()
             curses.napms(100)
 
         curses.endwin()
-
