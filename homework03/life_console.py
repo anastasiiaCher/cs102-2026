@@ -1,3 +1,4 @@
+
 import curses
 
 from life import GameOfLife
@@ -9,11 +10,11 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         screen.border()
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 if self.life.curr_generation[row][col] == 1:
@@ -28,7 +29,7 @@ class Console(UI):
             curses.curs_set(0)
             screen.nodelay(True)
             screen.keypad(True)
-    
+
             while True:
                 screen.clear()
 
@@ -39,11 +40,13 @@ class Console(UI):
 
                 key = screen.getch()
 
-                if key == ord("q"):
+                # Выход по q или Q
+                if key in (ord("q"), ord("Q")):
                     break
 
                 self.life.step()
                 curses.napms(300)
+
         finally:
             curses.endwin()
 
