@@ -23,25 +23,32 @@ class Console(UI):
 
     def run(self) -> None:
         screen = curses.initscr()
-        curses.curs_set(0)
-        screen.nodelay(True)
-        screen.keypad(True)
-    try:
-        while true
-            screen.clear()
 
-            self.draw_borders(screen)
-            self.draw_grid(screen)
+        try:
+            curses.curs_set(0)
+            screen.nodelay(True)
+            screen.keypad(True)
+    
+            while True:
+                screen.clear()
 
-            screen.refresh()
+                self.draw_borders(screen)
+                self.draw_grid(screen)
 
-            key = screen.getch()
+                screen.refresh()
 
-            if key == ord("q"):
-                break
+                key = screen.getch()
 
-            self.life.step()
+                if key == ord("q"):
+                    break
 
-            curses.napms(300)
-    finally:
-        curses.endwin()
+                self.life.step()
+                curses.napms(300)
+        finally:
+            curses.endwin()
+
+
+if __name__ == "__main__":
+    life = GameOfLife((10, 15))
+    game = Console(life)
+    game.run()
