@@ -95,8 +95,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     >>> get_block(grid, (8, 8))
     ['2', '8', '.', '.', '.', '5', '.', '7', '9']
     """
-    row = pos[0]
-    col = pos[1]
+    row, col = pos
     start_row = (row // 3) * 3  # получение номера группы и индекса первой строки
     start_col = (col // 3) * 3  # получение номера группы и индекса первого столбца
     block = []
@@ -140,9 +139,7 @@ def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -
     col = get_col(grid, pos)  # получение всех значений столбца, в котором находится выбранная клетка
     block = get_block(grid, pos)  # получение всех значений квадрата, в котором находится выбранная клетка
     possible = set("123456789")  # множество цифр от 1 до 9
-    possible.difference_update(row)  # удаление из possible уже имеющихся цифр в строке
-    possible.difference_update(col)  # удаление из possible уже имеющихся цифр в столбце
-    possible.difference_update(block)  # удаление из possible уже имеющихся цифр в квадрате
+    possible.difference_update(row | col | block)  # удаление из possible уже имеющихся цифр в строке
     return possible
 
 
