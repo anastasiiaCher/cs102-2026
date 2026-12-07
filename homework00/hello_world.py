@@ -1,7 +1,7 @@
 """Лаба 00"""
 
 
-def text(message: str = "default") -> str:
+def text(message: str = "message") -> str:
     """Function
 
     param message: message
