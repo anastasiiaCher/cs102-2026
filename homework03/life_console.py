@@ -10,13 +10,38 @@ class Console(UI):
 
     def draw_borders(self, screen) -> None:
         """ Отобразить рамку. """
-        pass
+        screen.border()
 
     def draw_grid(self, screen) -> None:
         """ Отобразить состояние клеток. """
-        pass
+        for row in range(self.life.rows):
+            for col in range(self.life.cols):
+                if self.life.curr_generation[row][col] == 1:
+                    screen.addstr(row + 1, col + 1, "O")
+                else:
+                    screen.addstr(row + 1, col + 1, " ")
 
     def run(self) -> None:
         screen = curses.initscr()
-        # PUT YOUR CODE HERE
+        curses.curs_set(0)
+        screen.nodelay(True)
+        screen.keypad(True)
+    try:
+        while true
+            screen.clear()
+
+            self.draw_borders(screen)
+            self.draw_grid(screen)
+
+            screen.refresh()
+
+            key = screen.getch()
+
+            if key == ord("q"):
+                break
+
+            self.life.step()
+
+            curses.napms(300)
+    finally:
         curses.endwin()
