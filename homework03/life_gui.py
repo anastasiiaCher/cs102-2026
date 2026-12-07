@@ -9,7 +9,7 @@ class GUI(UI):
         super().__init__(life)
         self.cell_size = cell_size
         self.speed = speed
-        self.screen = None
+        self.screen: pygame.Surface
 
     def draw_lines(self) -> None:
         """Отобразить сетку."""
