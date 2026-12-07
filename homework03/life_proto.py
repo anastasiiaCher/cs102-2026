@@ -30,14 +30,18 @@ class GameOfLife:
         self.speed = speed
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
+            )
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (0, y), (self.width, y)
+            )
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
@@ -113,8 +117,8 @@ class GameOfLife:
                         col * self.cell_size,
                         row * self.cell_size,
                         self.cell_size,
-                        self.cell_size
-                    )
+                        self.cell_size,
+                    ),
                 )
 
     def get_neighbours(self, cell: Cell) -> Cells:
@@ -158,8 +162,7 @@ class GameOfLife:
             Новое поколение клеток.
         """
         next_generation = [
-            [0 for col in range(self.cell_width)]
-            for row in range(self.cell_height)
+            [0 for col in range(self.cell_width)] for row in range(self.cell_height)
         ]
 
         for row in range(self.cell_height):
@@ -175,6 +178,7 @@ class GameOfLife:
                         next_generation[row][col] = 1
 
         return next_generation
+
 
 if __name__ == "__main__":
     game = GameOfLife(320, 240, 20)
