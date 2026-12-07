@@ -24,12 +24,7 @@ def display(grid: tp.List[tp.List[str]]) -> None:
     width = 2
     line = "+".join(["-" * (width * 3)] * 3)
     for row in range(9):
-        print(
-            "".join(
-                grid[row][col].center(width) + ("|" if str(col) in "25" else "")
-                for col in range(9)
-            )
-        )
+        print("".join(grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)))
         if str(row) in "25":
             print(line)
     print()
@@ -93,11 +88,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     # Находим координаты левого верхнего угла блока 3x3 (0, 3 или 6)
     block_row = (row // 3) * 3
     block_col = (col // 3) * 3
-    return [
-        grid[r][c]
-        for r in range(block_row, block_row + 3)
-        for c in range(block_col, block_col + 3)
-    ]
+    return [grid[r][c] for r in range(block_row, block_row + 3) for c in range(block_col, block_col + 3)]
 
 
 def find_empty_positions(
@@ -120,9 +111,7 @@ def find_empty_positions(
     return None
 
 
-def find_possible_values(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.Set[str]:
+def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.Set[str]:
     """Вернуть множество возможных значения для указанной позиции
 
     >>> grid = read_sudoku('puzzle1.txt')
@@ -134,16 +123,12 @@ def find_possible_values(
     True
     """
     all_values = set("123456789")
-    used_values = (
-        set(get_row(grid, pos)) | set(get_col(grid, pos)) | set(get_block(grid, pos))
-    )
+    used_values = set(get_row(grid, pos)) | set(get_col(grid, pos)) | set(get_block(grid, pos))
     # Исключаем цифры, уже занятые в строке, столбце или квадрате 3x3
     return all_values - used_values
 
 
-def _solve_backtracking(
-    grid: tp.List[tp.List[str]], randomize: bool = False
-) -> tp.Optional[tp.List[tp.List[str]]]:
+def _solve_backtracking(grid: tp.List[tp.List[str]], randomize: bool = False) -> tp.Optional[tp.List[tp.List[str]]]:
     """Вспомогательный решатель методом поиска с возвратом (backtracking)"""
     empty_pos = find_empty_positions(grid)
     # Базовый случай 1: пустых клеток нет — пазл решён
