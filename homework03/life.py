@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -34,7 +31,7 @@ class GameOfLife:
         
         for row in range(self.rows):
             line = []
-            
+
             for col in range(self.cols):
                 if randomize:
                     line.append(random.randint(0, 1))
@@ -93,6 +90,9 @@ class GameOfLife:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
+        if self.max_generations is None:
+            return False
+
         return self.generations >= self.max_generations  # проверка достижения макс. количества поколений
 
     # Проверка поля на изменение
