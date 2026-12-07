@@ -12,8 +12,14 @@ def is_prime(n: int) -> bool:
     >>> is_prime(8)
     False
     """
-    # PUT YOUR CODE HERE
-    pass
+    if n < 2:
+        return False
+    t = [1] * (n + 1)
+    for i in range(2, (n + 1) // 2 + 1):
+        if t[i]:
+            for j in range(i * 2, n + 1, i):
+                t[j] = 0
+    return bool(t[n])
 
 
 def gcd(a: int, b: int) -> int:
