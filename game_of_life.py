@@ -1,4 +1,3 @@
-cat > game_of_life.py << 'EOF'
 import random
 import typing as tp
 import pygame
@@ -40,20 +39,48 @@ speed: int = 10
         self.screen.fill(pygame.Color("white"))
 
         self.grid = self.create_grid(randomize=True)
+        paused = False
 
         running = True
         while running:
+            # Обработка событий
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
-            
+                
+                # Пауза
+                if event.type == KEYDOWN:
+                    if event.key == K_SPACE:
+                        paused = not paused
+                
+                # Клик мыши (только на паузе)
+                if event.type == MOUSEBUTTONDOWN and paused:
+                    if event.button == 1:
+                        mouse_x, mouse_y = event.pos
+                        col = mouse_x // self.cell_size
+                        row = mouse_y // self.cell_size
+                        
+                        # Проверяем, что не вышли за пределы поля
+                        if 0 <= row < self.cell_height:
+                            if 0 <= col < self.cell_width:
+                                # Инвертируем значение (0 -> 1, 1 -> 0)
+                                if self.grid[row][col] == 1:
+                                    self.grid[row][col] = 0
+                                else:
+                                    self.grid[row][col] = 1
+
+            # Отрисовка
             self.screen.fill(pygame.Color("white"))
             self.draw_lines()
             self.draw_grid()
-            self.grid = self.get_next_generation()
+
+            # Обновление поколения (если не пауза)
+            if not paused:
+                self.grid = self.get_next_generation()
 
             pygame.display.flip()
             clock.tick(self.speed)
+            
         pygame.quit()
 
     def create_grid(self, randomize: bool = False) -> Grid:
@@ -113,6 +140,5 @@ self.cell_size, self.cell_size))
 
 
 if __name__ == "__main__":
-    game = GameOfLife(320, 240, 20)
+    game = GameOfLife(640, 480, 20)
     game.run()
-EOF
