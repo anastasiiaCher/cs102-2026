@@ -9,9 +9,14 @@ def encrypt_vigenere(plaintext: str, keyword: str) -> str:
     'LXFOPVEFRNHR'
     """
     ciphertext = ""
-    s = [range(ord('A'), ord('Z') + 1), range(ord('a'), ord('z') + 1), range(ord('А'), ord('Я') + 1), range(ord('а'), ord('я') + 1)]
+    s = [
+        range(ord("A"), ord("Z") + 1),
+        range(ord("a"), ord("z") + 1),
+        range(ord("А"), ord("Я") + 1),
+        range(ord("а"), ord("я") + 1),
+    ]
     for n, i in enumerate(plaintext):
-        shift = ord(keyword[n % len(keyword)].upper()) - ord('A')
+        shift = ord(keyword[n % len(keyword)].upper()) - ord("A")
         t1 = ord(i)
         t2 = ord(i) + shift
         flag = 0
@@ -39,9 +44,14 @@ def decrypt_vigenere(ciphertext: str, keyword: str) -> str:
     'ATTACKATDAWN'
     """
     plaintext = ""
-    s = [range(ord('A'), ord('Z') + 1), range(ord('a'), ord('z') + 1), range(ord('А'), ord('Я') + 1), range(ord('а'), ord('я') + 1)]
+    s = [
+        range(ord("A"), ord("Z") + 1),
+        range(ord("a"), ord("z") + 1),
+        range(ord("А"), ord("Я") + 1),
+        range(ord("а"), ord("я") + 1),
+    ]
     for n, i in enumerate(ciphertext):
-        shift = ord(keyword[n % len(keyword)].upper()) - ord('A')
+        shift = ord(keyword[n % len(keyword)].upper()) - ord("A")
         t1 = ord(i)
         t2 = ord(i) - shift
         flag = 0
