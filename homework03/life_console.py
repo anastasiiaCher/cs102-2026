@@ -26,7 +26,7 @@ class Console(UI):
     def run(self) -> None:
         screen = curses.initscr()
         curses.curs_set(0)  # Скрываем курсор
-        screen.nodelay(1)  # Не блокировать выполнение в ожидании ввода
+        screen.nodelay(True)  # Не блокировать выполнение в ожидании ввода
         screen.timeout(100)  # Обновление каждые 100 мс (10 кадров в секунду)
 
         try:
