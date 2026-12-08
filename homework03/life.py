@@ -82,9 +82,7 @@ class GameOfLife:
         """
         Выполнить один шаг игры.
         """
-        self.prev_generation = (
-            self.curr_generation
-        )  # сохранение текущего поколения как предыдущее
+        self.prev_generation = self.curr_generation  # сохранение текущего поколения как предыдущее
         self.curr_generation = self.get_next_generation()  # установка нового поколения
         self.generations += 1  # увеличение счетчика поколений на 1
 
@@ -97,9 +95,7 @@ class GameOfLife:
         if self.max_generations is None:
             return False
 
-        return (
-            self.generations >= self.max_generations
-        )  # проверка достижения макс. количества поколений
+        return self.generations >= self.max_generations  # проверка достижения макс. количества поколений
 
     # Проверка поля на изменение
     @property
@@ -116,9 +112,7 @@ class GameOfLife:
         Прочитать состояние клеток из указанного файла.
         """
         with filename.open("r") as file:
-            grid = [  # создание матрицы, генератор списка
-                [int(cell) for cell in line.strip()] for line in file
-            ]
+            grid = [[int(cell) for cell in line.strip()] for line in file]  # создание матрицы, генератор списка
         #  определение размеров поля
         rows = len(grid)
         cols = len(grid[0])
