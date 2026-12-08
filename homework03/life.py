@@ -28,10 +28,7 @@ class GameOfLife:
     def create_grid(self, randomize: bool = False) -> Grid:
         """Создание списка клеток."""
         if randomize:
-            return [
-                [random.randint(0, 1) for _ in range(self.cols)]
-                for _ in range(self.rows)
-            ]
+            return [[random.randint(0, 1) for _ in range(self.cols)] for _ in range(self.rows)]
         else:
             return [[0 for _ in range(self.cols)] for _ in range(self.rows)]
 
