@@ -1,4 +1,5 @@
 import random
+
 from life import GameOfLife
 
 random.seed(1234)

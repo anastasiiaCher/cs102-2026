@@ -28,7 +28,10 @@ class GameOfLife:
     def create_grid(self, randomize: bool = False) -> Grid:
         """Создание списка клеток."""
         if randomize:
-            return [[random.randint(0, 1) for _ in range(self.cols)] for _ in range(self.rows)]
+            return [
+                [random.randint(0, 1) for _ in range(self.cols)]
+                for _ in range(self.rows)
+            ]
         else:
             return [[0 for _ in range(self.cols)] for _ in range(self.rows)]
 
@@ -53,7 +56,7 @@ class GameOfLife:
             for j in range(self.cols):
                 neighbours = self.get_neighbours((i, j))
                 alive_neighbours = sum(neighbours)
-                
+
                 if self.curr_generation[i][j] == 1:
                     # Если клетка жива: выживает при 2 или 3 соседях
                     row.append(1 if alive_neighbours in (2, 3) else 0)
@@ -84,10 +87,10 @@ class GameOfLife:
         """Прочитать состояние клеток из указанного файла."""
         with open(filename, "r") as f:
             lines = f.read().strip().split("\n")
-        
+
         rows = len(lines)
         cols = len(lines[0])
-        
+
         life = GameOfLife((rows, cols), randomize=False)
         life.curr_generation = [[int(char) for char in line] for line in lines]
         return life
