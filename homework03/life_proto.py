@@ -139,4 +139,20 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+        new_grid = [
+            [0 for _ in range(self.cell_width)] for _ in range(self.cell_height)
+        ]
+
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+
+                neighbours = self.get_neighbours((row, col))
+                alive_neighbours = sum(neighbours)
+                current_cell = self.grid[row][col]
+
+                if current_cell == 1 and alive_neighbours in (2, 3):
+                    new_grid[row][col] = 1
+                elif current_cell == 0 and alive_neighbours == 3:
+                    new_grid[row][col] = 1
+
+        return new_grid
