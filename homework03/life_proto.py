@@ -28,6 +28,7 @@ class GameOfLife:
 
         # Скорость протекания игры
         self.speed = speed
+        self.grid = self.create_grid(randomize=True)
 
     def draw_lines(self) -> None:
         """ Отрисовать сетку """
@@ -54,6 +55,9 @@ class GameOfLife:
             self.draw_lines()
 
             # Отрисовка списка клеток
+            self.draw_grid()
+            self.draw_lines()
+            pygame.display.flip()
             # Выполнение одного шага игры (обновление состояния ячеек)
             # PUT YOUR CODE HERE
 
@@ -79,13 +83,36 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-        pass
+        grid = []
+
+        for _ in range(self.cell_height):
+            row = []
+            for _ in range(self.cell_width):
+                cell = random.randint(0, 1) if randomize else 0
+                row.append(cell)
+            grid.append(row)
+
+        return grid
 
     def draw_grid(self) -> None:
         """
         Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
         """
-        pass
+        green = pygame.Color("green")
+        white = pygame.Color("white")
+
+        for row_index, row in enumerate(self.grid):
+            for col_index, cell in enumerate(row):
+                x = col_index * self.cell_size
+                y = row_index * self.cell_size
+                color = green if cell == 1 else white
+
+                pygame.draw.rect(
+                    self.screen,
+                    color,
+                    (x, y, self.cell_size, self.cell_size),
+                )
+
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
