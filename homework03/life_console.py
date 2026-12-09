@@ -9,7 +9,7 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         rows = self.life.rows
         cols = self.life.cols
         for row in range(rows + 2):
@@ -20,7 +20,7 @@ class Console(UI):
                 screen.addstr(row, cols + 1, "|")
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         for row in range(self.life.rows):
             line = "".join("O" if cell else "." for cell in self.life.curr_generation[row])
             screen.addstr(row + 1, 1, line)
@@ -40,12 +40,8 @@ class Console(UI):
 
             self.life.rows = rows
             self.life.cols = cols
-            self.life.curr_generation = [
-                row[:cols] for row in self.life.curr_generation[:rows]
-            ]
-            self.life.prev_generation = [
-                row[:cols] for row in self.life.prev_generation[:rows]
-            ]
+            self.life.curr_generation = [row[:cols] for row in self.life.curr_generation[:rows]]
+            self.life.prev_generation = [row[:cols] for row in self.life.prev_generation[:rows]]
 
             while True:
                 screen.erase()
@@ -59,10 +55,7 @@ class Console(UI):
                     key = None
                 if key in ("q", "Q", "й", "Й", "\x1b"):
                     break
-                if (
-                    self.life.is_changing
-                    and not self.life.is_max_generations_exceeded
-                ):
+                if self.life.is_changing and not self.life.is_max_generations_exceeded:
                     self.life.step()
         finally:
             curses.nocbreak()
