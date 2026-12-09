@@ -44,19 +44,13 @@ class GUI(UI):
             for event in pygame.event.get():
                 if event.type == pygame.constants.QUIT:
                     running = False
-                elif (
-                    event.type == pygame.constants.KEYDOWN and event.key == pygame.constants.K_SPACE
-                ):
+                elif event.type == pygame.constants.KEYDOWN and event.key == pygame.constants.K_SPACE:
                     paused = not paused
-                elif (
-                    event.type == pygame.constants.MOUSEBUTTONDOWN and event.button == 1 and paused
-                ):
+                elif event.type == pygame.constants.MOUSEBUTTONDOWN and event.button == 1 and paused:
                     x, y = event.pos
                     row, col = y // self.cell_size, x // self.cell_size
                     if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
-                        self.life.curr_generation[row][col] = (
-                            1 - self.life.curr_generation[row][col]
-                        )
+                        self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
                         edited = True
 
             if not running:
@@ -66,11 +60,7 @@ class GUI(UI):
             self.draw_lines()
             pygame.display.flip()
 
-            if (
-                not paused
-                and not self.life.is_max_generations_exceeded
-                and (self.life.is_changing or edited)
-            ):
+            if not paused and not self.life.is_max_generations_exceeded and (self.life.is_changing or edited):
                 self.life.step()
                 edited = False
 
