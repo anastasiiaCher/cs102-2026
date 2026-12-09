@@ -54,13 +54,8 @@ class GameOfLife:
                 neighbour_row = row + row_offset
                 neighbour_col = col + col_offset
 
-                if (
-                    0 <= neighbour_row < self.rows
-                    and 0 <= neighbour_col < self.cols
-                ):
-                    neighbours.append(
-                        self.curr_generation[neighbour_row][neighbour_col]
-                    )
+                if 0 <= neighbour_row < self.rows and 0 <= neighbour_col < self.cols:
+                    neighbours.append(self.curr_generation[neighbour_row][neighbour_col])
 
         return neighbours
 
@@ -91,10 +86,7 @@ class GameOfLife:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
-        return (
-            self.max_generations is not None
-            and self.generations >= self.max_generations
-        )
+        return self.max_generations is not None and self.generations >= self.max_generations
 
     @property
     def is_changing(self) -> bool:

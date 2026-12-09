@@ -10,9 +10,7 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -31,23 +29,24 @@ class GameOfLife:
         self.grid = self.create_grid(randomize=True)
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
         # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.grid = self.create_grid(randomize=True)
 
         running = True
+
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
@@ -113,7 +112,6 @@ class GameOfLife:
                     (x, y, self.cell_size, self.cell_size),
                 )
 
-
     def get_neighbours(self, cell: Cell) -> Cells:
         """
         Вернуть список соседних клеток для клетки `cell`.
@@ -139,13 +137,10 @@ class GameOfLife:
             for col_offset in (-1, 0, 1):
                 if row_offset == 0 and col_offset == 0:
                     continue
-                
+
                 neighbour_row = row + row_offset
                 neighbour_col = col + col_offset
-                if (
-                    0 <= neighbour_row < self.cell_height
-                    and 0 <= neighbour_col < self.cell_width
-                ):
+                if 0 <= neighbour_row < self.cell_height and 0 <= neighbour_col < self.cell_width:
                     neighbours.append(self.grid[neighbour_row][neighbour_col])
 
         return neighbours
@@ -170,4 +165,3 @@ class GameOfLife:
                     next_grid[row][col] = 1
 
         return next_grid
-               

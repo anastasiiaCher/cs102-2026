@@ -76,11 +76,7 @@ class GUI(UI):
             self.draw_lines()
             pygame.display.flip()
 
-            if (
-                not paused
-                and not self.life.is_max_generations_exceeded
-                and (edited or self.life.is_changing)
-            ):
+            if not paused and not self.life.is_max_generations_exceeded and (edited or self.life.is_changing):
                 self.life.step()
                 edited = False
 

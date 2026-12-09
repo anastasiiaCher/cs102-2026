@@ -9,11 +9,11 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         screen.border()
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
 
         height, width = screen.getmaxyx()
         visible_rows = max(0, height - 2)
@@ -23,7 +23,6 @@ class Console(UI):
             cells = row[:visible_cols]
             line = "".join("*" if cell == 1 else " " for cell in cells)
             screen.addstr(row_index + 1, 1, line)
-        
 
     def run(self) -> None:
         screen = curses.initscr()
