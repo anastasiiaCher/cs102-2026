@@ -120,13 +120,8 @@ class GameOfLife:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        # Файл это строки из символов 0 и 1, одна строка файла на одну строку поля.
-        # Пустые строки (например, в конце файла) пропускаем.
-        with open(filename, encoding="utf-8") as file:
-            lines = [line.strip() for line in file if line.strip()]
-        grid = [[int(char) for char in line] for line in lines]
-        # Размер поля берём из файла. randomize=False, чтобы не генерировать случайное поле,
-        # которое тут же заменим прочитанным.
-        life = GameOfLife((len(grid), len(grid[0])), randomize=False)
-        life.curr_generation = grid
-        return life
+        # Формат тот же, что читает from_file: строка поля это строка файла,
+        # клетки записаны подряд без пробелов
+        with open(filename, "w", encoding="utf-8") as file:
+            for row in self.curr_generation:
+                file.write("".join(str(cell) for cell in row) + "\n")
