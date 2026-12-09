@@ -14,9 +14,16 @@ def is_prime(n: int) -> bool:
     """
     if n < 2:
         return False
-    for i in range(2, n):
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+
+    i = 3
+    while i * i <= n:
         if n % i == 0:
             return False
+        i += 2
     return True
 
 
