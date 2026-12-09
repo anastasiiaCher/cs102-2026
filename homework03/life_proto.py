@@ -1,8 +1,12 @@
+"""Прототип игры Жизнь."""
+
+# pylint: disable=no-member, line-too-long
+
 import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
+from pygame.locals import QUIT
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -10,6 +14,8 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
+    """Класс для реализации прототипа игры Жизнь."""
+
     def __init__(
         self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
     ) -> None:
@@ -49,19 +55,18 @@ class GameOfLife:
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
-        # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.grid = self.create_grid(randomize=True)
 
         running = True
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
+
+            self.draw_grid()
             self.draw_lines()
 
-            # Отрисовка списка клеток
-            # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            self.grid = self.get_next_generation()
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -100,7 +105,23 @@ class GameOfLife:
         """
         Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
         """
-        pass
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+
+                current_cell = self.grid[row][col]
+
+                color = (
+                    pygame.Color("green")
+                    if current_cell == 1
+                    else pygame.Color("white")
+                )
+
+                x = col * self.cell_size
+                y = row * self.cell_size
+
+                pygame.draw.rect(
+                    self.screen, color, (x, y, self.cell_size, self.cell_size)
+                )
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -156,3 +177,8 @@ class GameOfLife:
                     new_grid[row][col] = 1
 
         return new_grid
+
+
+if __name__ == "__main__":
+    game = GameOfLife(320, 240, 20)
+    game.run()
