@@ -29,6 +29,8 @@ class GameOfLife:
         # Скорость протекания игры
         self.speed = speed
 
+        self.grid = self.create_grid()  #
+
     def draw_lines(self) -> None:
         """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
@@ -118,7 +120,15 @@ class GameOfLife:
         out : Cells
             Список соседних клеток.
         """
-        pass
+        row, col = cell
+        return [
+            self.grid[x][y]
+            for x in range(row - 1, row + 2)
+            for y in range(col - 1, col + 2)
+            if 0 <= x < self.cell_height
+            if 0 <= y < self.cell_width
+            if (x, y) != (row, col)
+        ]
 
     def get_next_generation(self) -> Grid:
         """
