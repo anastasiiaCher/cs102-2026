@@ -9,15 +9,14 @@ def encrypt_vigenere(plaintext: str, keyword: str) -> str:
     'LXFOPVEFRNHR'
     """
     ciphertext = ""
-    # PUT YOUR CODE HERE
-    for i, ch in enumerate(plaintext):
+    for i, char in enumerate(plaintext):
         shift = ord(keyword[i % len(keyword)].upper()) - ord("A")
-        if "A" <= ch <= "Z":
-            ciphertext += chr((ord(ch) - ord("A") + shift) % 26 + ord("A"))
-        elif "a" <= ch <= "z":
-            ciphertext += chr((ord(ch) - ord("a") + shift) % 26 + ord("a"))
+        if "A" <= char <= "Z":
+            ciphertext += chr((ord(char) - ord("A") + shift) % 26 + ord("A"))
+        elif "a" <= char <= "z":
+            ciphertext += chr((ord(char) - ord("a") + shift) % 26 + ord("a"))
         else:
-            ciphertext += ch
+            ciphertext += char
     return ciphertext
 
 
@@ -32,13 +31,12 @@ def decrypt_vigenere(ciphertext: str, keyword: str) -> str:
     'ATTACKATDAWN'
     """
     plaintext = ""
-    # PUT YOUR CODE HERE
-    for i, ch in enumerate(ciphertext):
+    for i, char in enumerate(ciphertext):
         shift = ord(keyword[i % len(keyword)].upper()) - ord("A")
-        if "A" <= ch <= "Z":
-            plaintext += chr(shift + ord("A") - shift) % 26 + ord("A")
-        elif "a" <= ch <= "z":
-            plaintext += chr(shift + ord("a") - shift) % 26 + ord("a")
+        if "A" <= char <= "Z":
+            plaintext += chr((ord(char) - ord("A") - shift) % 26 + ord("A"))
+        elif "a" <= char <= "z":
+            plaintext += chr((ord(char) - ord("a") - shift) % 26 + ord("a"))
         else:
-            plaintext += ch
+            plaintext += char
     return plaintext

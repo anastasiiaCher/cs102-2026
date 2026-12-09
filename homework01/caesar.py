@@ -10,19 +10,14 @@ def encrypt_caesar(plaintext: str, shift: int = 3) -> str:
     >>> encrypt_caesar("")
     ''
     """
-    ciphertext =""
-    # PUT YOUR CODE HERE
-    for k in plaintext:
-        if k.isupper():
-            indx=(ord(k)-ord('A')+shift)%26
-            indx+=ord('A')
-            ciphertext+=chr(indx)
-        elif k.islower():
-            indx=(ord(k)-ord('a')+shift)%26
-            indx+=ord('a')
-            ciphertext+=chr(indx)
+    ciphertext = ""
+    for char in plaintext:
+        if "A" <= char <= "Z":
+            ciphertext += chr((ord(char) - ord("A") + shift) % 26 + ord("A"))
+        elif "a" <= char <= "z":
+            ciphertext += chr((ord(char) - ord("a") + shift) % 26 + ord("a"))
         else:
-            ciphertext+=k
+            ciphertext += char
     return ciphertext
 
 
@@ -38,17 +33,12 @@ def decrypt_caesar(ciphertext: str, shift: int = 3) -> str:
     >>> decrypt_caesar("")
     ''
     """
-    plaintext =""
-    # PUT YOUR CODE HERE
-    for k in ciphertext:
-        if k.isupper():
-            indx=(ord(k)-ord('A')+shift)%26
-            indx+=ord('A')
-            plaintext+=chr(indx)
-        elif k.islower():
-            indx=(ord(k)-ord('a')+shift)%26
-            indx+=ord('a')
-            plaintext+=chr(indx)
+    plaintext = ""
+    for char in ciphertext:
+        if "A" <= char <= "Z":
+            plaintext += chr((ord(char) - ord("A") - shift) % 26 + ord("A"))
+        elif "a" <= char <= "z":
+            plaintext += chr((ord(char) - ord("a") - shift) % 26 + ord("a"))
         else:
-            plaintext+=k
+            plaintext += char
     return plaintext
