@@ -86,3 +86,9 @@ class GUI(UI):
             clock.tick(10)  # Частота обновления игрового цикла
 
         pygame.quit()
+
+
+if __name__ == "__main__":
+    life = GameOfLife((40, 60), max_generations=1000)
+    gui = GUI(life)
+    gui.run()
