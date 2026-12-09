@@ -2,7 +2,11 @@
 
 # pylint: disable=no-member, line-too-long, too-many-instance-attributes
 import pygame
-from pygame.locals import K_SPACE, MOUSEBUTTONDOWN, QUIT  # pylint: disable=no-name-in-module
+from pygame.locals import (  # pylint: disable=no-name-in-module
+    K_SPACE,
+    MOUSEBUTTONDOWN,
+    QUIT,
+)
 
 from life import GameOfLife
 from ui import UI
