@@ -185,19 +185,10 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     random.shuffle(first_row)
     grid[0] = first_row
     solve(grid)
-<<<<<<< Updated upstream
-
-    n = max(0, min(N, 81))
-    positions = [(i, j) for i in range(9) for j in range(9)]
-    random.shuffle(positions)
-    to_remove = 81 - n
-    for i, j in positions[:to_remove]:
-=======
     n = max(0, min(N, 81))
     positions = [(i, j) for i in range(9) for j in range(9)]
     random.shuffle(positions)
     for i, j in positions[: 81 - n]:
->>>>>>> Stashed changes
         grid[i][j] = "."
     return grid
 
