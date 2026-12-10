@@ -1,7 +1,6 @@
 import pygame
-from pygame.locals import KEYDOWN, K_SPACE, MOUSEBUTTONDOWN, QUIT
-
 from life import GameOfLife
+from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
 from ui import UI
 
 
@@ -17,14 +16,14 @@ class GUI(UI):
         self.screen = pygame.display.set_mode((self.width, self.height))
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку. """
+        """Отрисовать сетку."""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
-        """ Отрисовать состояние клеток. """
+        """Отрисовать состояние клеток."""
         for row, line in enumerate(self.life.curr_generation):
             for col, cell in enumerate(line):
                 color = pygame.Color("green") if cell else pygame.Color("white")
@@ -32,7 +31,7 @@ class GUI(UI):
                 pygame.draw.rect(self.screen, color, rect)
 
     def toggle_cell(self, pos) -> None:
-        """ Изменить состояние клетки, по которой кликнули. """
+        """Изменить состояние клетки, по которой кликнули."""
         x, y = pos
         row, col = y // self.cell_size, x // self.cell_size
         if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
@@ -42,7 +41,7 @@ class GUI(UI):
             self.life.prev_generation = []
 
     def handle_event(self, event) -> bool:
-        """ Обработать событие. Вернуть False, если окно нужно закрыть. """
+        """Обработать событие. Вернуть False, если окно нужно закрыть."""
         if event.type == QUIT:
             return False
         if event.type == KEYDOWN and event.key == K_SPACE:
@@ -67,9 +66,7 @@ class GUI(UI):
                 status = "пауза"
             else:
                 status = "идёт"
-            pygame.display.set_caption(
-                f"Game of Life: поколение {self.life.generations}, {status} (пробел - пауза)"
-            )
+            pygame.display.set_caption(f"Game of Life: поколение {self.life.generations}, {status} (пробел - пауза)")
 
             self.draw_grid()
             self.draw_lines()

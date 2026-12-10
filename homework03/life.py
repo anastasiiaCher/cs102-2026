@@ -1,4 +1,3 @@
-
 import pathlib
 import random
 import typing as tp
@@ -48,11 +47,11 @@ class GameOfLife:
         for i in range(row - 1, row + 2):
             for j in range(col - 1, col + 2):
 
-                #не учитываем саму клетку
+                # не учитываем саму клетку
                 if i == row and j == col:
                     continue
 
-                #проверка что сосед находится внутри поля
+                # проверка что сосед находится внутри поля
                 if 0 <= i < self.rows and 0 <= j < self.cols:
                     neighbours.append(self.curr_generation[i][j])
 
@@ -79,9 +78,7 @@ class GameOfLife:
         return new_grid
 
     def step(self) -> None:
-        self.prev_generation = [
-            row.copy() for row in self.curr_generation
-        ]
+        self.prev_generation = [row.copy() for row in self.curr_generation]
 
         self.curr_generation = self.get_next_generation()
         self.generations += 1
@@ -99,11 +96,7 @@ class GameOfLife:
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
         with open(filename, "r") as file:
-            grid = [
-                [int(cell) for cell in line.strip()]
-                for line in file
-                if line.strip()
-            ]
+            grid = [[int(cell) for cell in line.strip()] for line in file if line.strip()]
 
         rows = len(grid)
         cols = len(grid[0])

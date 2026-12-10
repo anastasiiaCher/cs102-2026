@@ -9,7 +9,7 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку вокруг игрового поля. """
+        """Отобразить рамку вокруг игрового поля."""
         bottom, right = self.life.rows + 1, self.life.cols + 1
         try:
             screen.hline(0, 1, curses.ACS_HLINE, self.life.cols)
@@ -25,7 +25,7 @@ class Console(UI):
             pass
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         for row, line in enumerate(self.life.curr_generation):
             for col, cell in enumerate(line):
                 try:
