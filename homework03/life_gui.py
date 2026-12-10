@@ -30,20 +30,14 @@ class GUI(UI):
                 (x, self.height),
             )
         for y in range(self.hud_height, self.height, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (0, y), (self.width, y)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
         """same BUT adds hud height to the window height"""
 
         for row in range(self.life.rows):
             for col in range(self.life.cols):
-                color = (
-                    pygame.Color("green")
-                    if self.life.curr_generation[row][col] == 1
-                    else pygame.Color("white")
-                )
+                color = pygame.Color("green") if self.life.curr_generation[row][col] == 1 else pygame.Color("white")
                 pygame.draw.rect(
                     self.screen,
                     color,
@@ -106,11 +100,7 @@ class GUI(UI):
         pygame.draw.rect(self.screen, (0, 0, 0), (0, 0, self.width, self.hud_height))
         font = pygame.font.SysFont("fixedsys", 22)
 
-        max_gen = (
-            "inf"
-            if self.life.max_generations == float("inf")
-            else str(int(self.life.max_generations or 0))
-        )
+        max_gen = "inf" if self.life.max_generations == float("inf") else str(int(self.life.max_generations or 0))
         gen_text = f"{self.life.generations} / {max_gen}"
 
         items = [
@@ -183,33 +173,19 @@ class GUI(UI):
                 if event.type == pygame.QUIT:
                     running = False
                 elif state == "menu" and event.type == pygame.MOUSEBUTTONDOWN:
-                    if buttons.get("empty") and buttons["empty"].collidepoint(
-                        event.pos
-                    ):
-                        self.life.curr_generation = self.life.create_grid(
-                            randomize=False
-                        )
-                        self.life.prev_generation = self.life.create_grid(
-                            randomize=False
-                        )
+                    if buttons.get("empty") and buttons["empty"].collidepoint(event.pos):
+                        self.life.curr_generation = self.life.create_grid(randomize=False)
+                        self.life.prev_generation = self.life.create_grid(randomize=False)
                         self.life.generations = 1
                         paused = True
                         state = "game"
-                    elif buttons.get("random") and buttons["random"].collidepoint(
-                        event.pos
-                    ):
-                        self.life.curr_generation = self.life.create_grid(
-                            randomize=True
-                        )
-                        self.life.prev_generation = self.life.create_grid(
-                            randomize=False
-                        )
+                    elif buttons.get("random") and buttons["random"].collidepoint(event.pos):
+                        self.life.curr_generation = self.life.create_grid(randomize=True)
+                        self.life.prev_generation = self.life.create_grid(randomize=False)
                         self.life.generations = 1
                         paused = False
                         state = "game"
-                    elif buttons.get("quit") and buttons["quit"].collidepoint(
-                        event.pos
-                    ):
+                    elif buttons.get("quit") and buttons["quit"].collidepoint(event.pos):
                         running = False
                 elif state == "game":
                     if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
@@ -219,29 +195,17 @@ class GUI(UI):
                     elif event.type == pygame.MOUSEBUTTONDOWN:
                         x, y = event.pos
                         if y < self.hud_height:
-                            if hud_buttons.get("pause") and hud_buttons[
-                                "pause"
-                            ].collidepoint(event.pos):
+                            if hud_buttons.get("pause") and hud_buttons["pause"].collidepoint(event.pos):
                                 paused = not paused
-                            elif (
-                                paused
-                                and hud_buttons.get("next")
-                                and hud_buttons["next"].collidepoint(event.pos)
-                            ):
+                            elif paused and hud_buttons.get("next") and hud_buttons["next"].collidepoint(event.pos):
                                 self.life.step()
-                            elif hud_buttons.get("menu") and hud_buttons[
-                                "menu"
-                            ].collidepoint(event.pos):
+                            elif hud_buttons.get("menu") and hud_buttons["menu"].collidepoint(event.pos):
                                 state = "menu"
                         elif paused:
                             row = (y - self.hud_height) // self.cell_size
                             col = x // self.cell_size
-                            self.life.curr_generation[row][col] = (
-                                1 - self.life.curr_generation[row][col]
-                            )
-                            self.life.prev_generation = self.life.create_grid(
-                                randomize=False
-                            )
+                            self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
+                            self.life.prev_generation = self.life.create_grid(randomize=False)
 
             if state == "menu":
                 buttons = self.draw_menu()
@@ -250,10 +214,7 @@ class GUI(UI):
                 self.draw_lines()
                 hud_buttons = self.draw_hud(paused)
                 if not paused:
-                    if (
-                        self.life.is_changing
-                        and not self.life.is_max_generations_exceeded
-                    ):
+                    if self.life.is_changing and not self.life.is_max_generations_exceeded:
                         self.life.step()
                     else:
                         paused = True

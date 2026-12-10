@@ -47,10 +47,7 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-        grid = [
-            [random.randint(0, int(randomize)) for _ in range(self.cols)]
-            for _ in range(self.rows)
-        ]
+        grid = [[random.randint(0, int(randomize)) for _ in range(self.cols)] for _ in range(self.rows)]
         return grid
 
     def get_neighbours(self, cell: Cell) -> Cells:

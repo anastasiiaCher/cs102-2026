@@ -23,9 +23,7 @@ class Console(UI):
     def draw_grid(self, screen) -> None:
         """Отобразить состояние клеток."""
         for row in range(self.life.rows):
-            line = "".join(
-                "*" if cell == 1 else " " for cell in self.life.curr_generation[row]
-            )
+            line = "".join("*" if cell == 1 else " " for cell in self.life.curr_generation[row])
             screen.addstr(row + 1, 1, line)
 
     def run(self) -> None:
