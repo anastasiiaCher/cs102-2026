@@ -10,10 +10,8 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
-    ) -> None:
-        self.width = width 
+    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
+        self.width = width
         self.height = height
         self.cell_size = cell_size
 
@@ -30,41 +28,42 @@ class GameOfLife:
         self.speed = speed
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
         # PUT YOUR CODE HERE
-        
+
         running = True
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
-            
+
             # Рисуем сетку и состояние клеток
             self.draw_lines()
             self.draw_grid()
-            
+
             # Вычисляем следующее поколение и обновляем поле
             self.grid = self.get_next_generation()
-            
+
             # Обновляем экран и держим нужный FPS
             pygame.display.flip()
             clock.tick(self.speed)
-            
+
         pygame.quit()
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     game = GameOfLife(640, 480, 20, 5)
     game.run()
 
@@ -84,7 +83,7 @@ if __name__ == '__main__':
         Returns
         ----------
         out : Grid
-            Матрица клеток размером `cell_height` х `cell_width`. 
+            Матрица клеток размером `cell_height` х `cell_width`.
         """
         grid = []
         for _ in range(self.cell_height):
@@ -94,7 +93,6 @@ if __name__ == '__main__':
                 row.append(random.choice([0, 1]) if randomize else 0)
             grid.append(row)
         return grid
-    
 
     def draw_grid(self) -> None:
         """
@@ -105,14 +103,13 @@ if __name__ == '__main__':
                 # Переводим координаты клетки (строка, столбец) в пиксели (x, y)
                 x = c * self.cell_size
                 y = r * self.cell_size
-                
+
                 # Выбираем цвет: зеленый для живой (1), белый для мертвой (0)
                 color = pygame.Color("green") if self.grid[r][c] == 1 else pygame.Color("white")
-                
-                # Рисуем прямоугольник. self.cell_size - 1 делает сетку аккуратнее, 
+
+                # Рисуем прямоугольник. self.cell_size - 1 делает сетку аккуратнее,
                 # чтобы линии не перекрывались, но можно и просто self.cell_size
-                pygame.draw.rect(self.screen, color, (x, y, self.cell_size, self.cell_size))        
-        
+                pygame.draw.rect(self.screen, color, (x, y, self.cell_size, self.cell_size))
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -135,14 +132,14 @@ if __name__ == '__main__':
         row, col = cell
         neighbours = []
 
-        for i in range(row - 1, row + 2): # проходим по строкам вокруг клетки
-            for j in range(col - 1, col + 2): # и по столбцам вокруг клетки
+        for i in range(row - 1, row + 2):  # проходим по строкам вокруг клетки
+            for j in range(col - 1, col + 2):  # и по столбцам вокруг клетки
                 if (i, j) == cell:
-                    continue # исключаем саму клетку
-                
+                    continue  # исключаем саму клетку
+
                 # Проверяем границы поля(чтоб не заходило за границы поля)
                 if 0 <= i < len(self.grid) and 0 <= j < len(self.grid[0]):
-                    neighbours.append((i, j)) # добавляем координаты
+                    neighbours.append((i, j))  # добавляем координаты
 
         return neighbours
 
@@ -162,7 +159,7 @@ if __name__ == '__main__':
                 # Считаем количество живых соседей
                 neighbours = self.get_neighbours((r, c))
                 alive_neighbours = sum(self.grid[nr][nc] for nr, nc in neighbours)
-                
+
                 # Применяем правила игры
                 if self.grid[r][c] == 1:  # Клетка жива
                     if alive_neighbours in (2, 3):
