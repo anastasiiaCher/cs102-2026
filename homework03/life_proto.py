@@ -1,8 +1,7 @@
 import pygame
-from pygame.locals import *
-
 from life import GameOfLife as Life
 from life import Grid
+from pygame.locals import *
 
 
 class GameOfLife(Life):
