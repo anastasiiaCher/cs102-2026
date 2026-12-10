@@ -1,3 +1,5 @@
+"""Модуль для работы с судоку."""
+
 import pathlib
 import typing as tp
 
@@ -13,6 +15,7 @@ def read_sudoku(path: tp.Union[str, pathlib.Path]) -> tp.List[tp.List[str]]:
 
 
 def create_grid(puzzle: str) -> tp.List[tp.List[str]]:
+    """Создать сетку судоку из строки."""
     digits = [c for c in puzzle if c in "123456789."]
     grid = group(digits, 9)
     return grid
@@ -23,12 +26,7 @@ def display(grid: tp.List[tp.List[str]]) -> None:
     width = 2
     line = "+".join(["-" * (width * 3)] * 3)
     for row in range(9):
-        print(
-            "".join(
-                grid[row][col].center(width) + ("|" if str(col) in "25" else "")
-                for col in range(9)
-            )
-        )
+        print("".join(grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)))
         if str(row) in "25":
             print(line)
     print()
@@ -88,11 +86,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     start_row = (row // 3) * 3
     start_col = (col // 3) * 3
 
-    return [
-        grid[i][j]
-        for i in range(start_row, start_row + 3)
-        for j in range(start_col, start_col + 3)
-    ]
+    return [grid[i][j] for i in range(start_row, start_row + 3) for j in range(start_col, start_col + 3)]
 
 
 def find_empty_positions(
@@ -105,12 +99,7 @@ def find_empty_positions(
     (1, 1)
     >>> find_empty_positions([['1', '2', '3'], ['4', '5', '6'], ['.', '8', '9']])
     (2, 0)"""
-    positions = [
-        (i, j)
-        for i in range(len(grid))
-        for j in range(len(grid[i]))
-        if grid[i][j] == "."
-    ]
+    positions = [(i, j) for i in range(len(grid)) for j in range(len(grid[i])) if grid[i][j] == "."]
 
     if positions:
         return positions[0]
@@ -118,9 +107,7 @@ def find_empty_positions(
     return None
 
 
-def find_possible_values(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.Set[str]:
+def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.Set[str]:
     """Вернуть множество возможных значения для указанной позиции
     >>> grid = read_sudoku('puzzle1.txt')
     >>> values = find_possible_values(grid, (0,2))
@@ -179,7 +166,6 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
 
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
     """Если решение solution верно, то вернуть True, в противном случае False"""
-    # TODO: Add doctests with bad puzzles
 
     for i in range(9):
         if set(get_row(solution, (i, 0))) != set("123456789"):
