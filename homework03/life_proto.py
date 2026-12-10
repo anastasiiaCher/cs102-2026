@@ -5,9 +5,7 @@ from life import Grid
 
 
 class GameOfLife(Life):
-    def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
         # Вычисляем количество ячеек по вертикали и горизонтали
         self.cell_width = width // cell_size
         self.cell_height = height // cell_size
