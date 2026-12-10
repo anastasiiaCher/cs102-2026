@@ -45,19 +45,17 @@ class GameOfLife:
             for j in range(col - 1, col + 2):
                 if (i, j) == cell:
                     continue  # исключаем саму клетку, потому что нам нужны соседи
-                if (
-                    0 <= i < self.rows and 0 <= j < self.cols
-                ):  # проверяем границы поля(чтоб не заходило за границы поля)
+                if 0 <= i < self.rows and 0 <= j < self.cols:  # проверяем границы поля(чтоб не заходило за границы поля)
                     neighbours.append(self.curr_generation[i][j])  # добавляем в список значение клетки
         return neighbours
 
     def get_next_generation(self) -> Grid:
-        """
+        '''
         Правила:
         1) Живая клетка с двумя или тремя живыми соседями выживает.
         2) Если у живой клетки меньше двух или больше трёх живых соседей, она погибает.
         3) В пустой клетке с тремя живыми соседями рождается новая клетка.
-        """
+        '''
         new_grid = []
         for row in range(self.rows):  # проходим по каждой клетке
             new_row = []
@@ -93,7 +91,7 @@ class GameOfLife:
         """
         if self.max_generations is None:
             return False
-        return self.generations > self.max_generations
+        return self.generations >= self.max_generations  # ИСПРАВЛЕНО: было >
 
     @property
     def is_changing(self) -> bool:
