@@ -56,3 +56,9 @@ class Console(UI):
             curses.nocbreak()
             curses.echo()
             curses.endwin()
+
+
+if __name__ == "__main__":
+    life = GameOfLife((20, 40), max_generations=1000)
+    console = Console(life)
+    console.run()
