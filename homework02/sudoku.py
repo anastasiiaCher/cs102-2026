@@ -5,7 +5,7 @@ T = tp.TypeVar("T")
 
 
 def read_sudoku(path: tp.Union[str, pathlib.Path]) -> tp.List[tp.List[str]]:
-    """ Прочитать Судоку из указанного файла """
+    """Прочитать Судоку из указанного файла"""
     path = pathlib.Path(path)
     with path.open() as f:
         puzzle = f.read()
@@ -19,13 +19,14 @@ def create_grid(puzzle: str) -> tp.List[tp.List[str]]:
 
 
 def display(grid: tp.List[tp.List[str]]) -> None:
-    """Вывод Судоку """
+    """Вывод Судоку"""
     width = 2
     line = "+".join(["-" * (width * 3)] * 3)
     for row in range(9):
         print(
             "".join(
-                grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)
+                grid[row][col].center(width) + ("|" if str(col) in "25" else "")
+                for col in range(9)
             )
         )
         if str(row) in "25":
@@ -41,7 +42,7 @@ def group(values: tp.List[T], n: int) -> tp.List[tp.List[T]]:
     >>> group([1,2,3,4,5,6,7,8,9], 3)
     [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     """
-    result = [ values[i:i + n] for i in range(0, len(values), n)]
+    result = [values[i : i + n] for i in range(0, len(values), n)]
 
     return result
 
@@ -94,7 +95,9 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     ]
 
 
-def find_empty_positions(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.Tuple[int, int]]:
+def find_empty_positions(
+    grid: tp.List[tp.List[str]],
+) -> tp.Optional[tp.Tuple[int, int]]:
     """Найти первую свободную позицию в пазле
     >>> find_empty_positions([['1', '2', '.'], ['4', '5', '6'], ['7', '8', '9']])
     (0, 2)
@@ -106,7 +109,7 @@ def find_empty_positions(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.Tuple[in
         (i, j)
         for i in range(len(grid))
         for j in range(len(grid[i]))
-        if grid[i][j] == '.'
+        if grid[i][j] == "."
     ]
 
     if positions:
@@ -115,7 +118,9 @@ def find_empty_positions(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.Tuple[in
     return None
 
 
-def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.Set[str]:
+def find_possible_values(
+    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
+) -> tp.Set[str]:
     """Вернуть множество возможных значения для указанной позиции
     >>> grid = read_sudoku('puzzle1.txt')
     >>> values = find_possible_values(grid, (0,2))
@@ -131,11 +136,11 @@ def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -
 
     used = set(row + col + block)
 
-    return set('123456789') - used
+    return set("123456789") - used
 
 
 def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
-    """ Решение пазла, заданного в grid
+    """Решение пазла, заданного в grid
     Как решать Судоку?
         1. Найти свободную позицию
         2. Найти все возможные значения, которые могут находиться на этой позиции
@@ -167,28 +172,28 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
         if solution is not None:
             return solution
 
-        grid[row][col] = '.'
+        grid[row][col] = "."
 
     return None
 
+
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
-    """ Если решение solution верно, то вернуть True, в противном случае False """
+    """Если решение solution верно, то вернуть True, в противном случае False"""
     # TODO: Add doctests with bad puzzles
 
     for i in range(9):
-        if set(get_row(solution, (i, 0))) != set('123456789'):
+        if set(get_row(solution, (i, 0))) != set("123456789"):
             return False
 
-        if set(get_col(solution, (0, i))) != set('123456789'):
+        if set(get_col(solution, (0, i))) != set("123456789"):
             return False
 
     for row in range(0, 9, 3):
         for col in range(0, 9, 3):
-            if set(get_block(solution, (row, col))) != set('123456789'):
+            if set(get_block(solution, (row, col))) != set("123456789"):
                 return False
 
     return True
-
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
@@ -215,19 +220,16 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
 
     n = max(0, min(N, 81))
 
-    numbers = '123456789'
+    numbers = "123456789"
 
-    grid = [
-        [numbers[(i * 3 + i // 3 +j) % 9] for j in range(9) ]
-        for i in range(9)
-    ]
+    grid = [[numbers[(i * 3 + i // 3 + j) % 9] for j in range(9)] for i in range(9)]
 
     positions = [(i, j) for i in range(9) for j in range(9)]
 
     empty_positions = positions[n:]
 
     for i, j in empty_positions:
-        grid[i][j] = '.'
+        grid[i][j] = "."
 
     return grid
 
