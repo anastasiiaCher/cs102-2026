@@ -16,12 +16,11 @@ def is_prime(n: int) -> bool:
     if n < 2:
         return False
 
-    for divisor in range(2, int(n ** 0.5) + 1):
+    for divisor in range(2, int(n**0.5) + 1):
         if n % divisor == 0:
             return False
 
     return True
-
 
 
 def gcd(a: int, b: int) -> int:
@@ -73,7 +72,7 @@ def generate_keypair(p: int, q: int) -> tp.Tuple[tp.Tuple[int, int], tp.Tuple[in
     n = p * q
 
     # phi = (p-1)(q-1)
-    phi = ( p - 1) * ( q - 1 )
+    phi = (p - 1) * (q - 1)
 
     # Choose an integer e such that e and phi(n) are coprime
     e = random.randrange(1, phi)
@@ -106,7 +105,7 @@ def decrypt(pk: tp.Tuple[int, int], ciphertext: tp.List[int]) -> str:
     # Unpack the key into its components
     key, n = pk
     # Generate the plaintext based on the ciphertext and key using a^b mod m
-    plain = [chr((char ** key) % n) for char in ciphertext]
+    plain = [chr((char**key) % n) for char in ciphertext]
     # Return the array of bytes as a string
     return "".join(plain)
 
