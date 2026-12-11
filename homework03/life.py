@@ -46,10 +46,7 @@ class GameOfLife:
             Матрица клеток размером `cell_height` х `cell_width`.
         """
         if randomize:
-            return [
-                [random.randint(0, 1) for _ in range(self.rows)]
-                for _ in range(self.cols)
-            ]
+            return [[random.randint(0, 1) for _ in range(self.rows)] for _ in range(self.cols)]
         return [[0 for _ in range(self.rows)] for _ in range(self.cols)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
@@ -128,11 +125,7 @@ class GameOfLife:
         Прочитать состояние клеток из указанного файла.
         """
         with open(filename) as f:
-            grid = [
-                [int(c) for c in line.strip()]
-                for line in f
-                if line.strip()
-            ]
+            grid = [[int(c) for c in line.strip()] for line in f if line.strip()]
         life = GameOfLife((len(grid), len(grid[0])), randomize=False)
         life.curr_generation = grid
         return life

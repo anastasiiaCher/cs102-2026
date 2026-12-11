@@ -25,11 +25,7 @@ class Console(UI):
         win.nodelay(True)
         try:
             running = True
-            while (
-                running
-                and not self.life.is_max_generations_exceeded
-                and self.life.is_changing
-            ):
+            while running and not self.life.is_max_generations_exceeded and self.life.is_changing:
                 if win.getch() == ord("q"):
                     running = False
                 win.clear()
