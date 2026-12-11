@@ -1,3 +1,6 @@
+"""
+life_proto.py
+"""
 import random
 import typing as tp
 
