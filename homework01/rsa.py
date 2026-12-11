@@ -1,8 +1,5 @@
 import random
 import typing as tp
-
-
-import random
 from typing import Tuple
 
 
