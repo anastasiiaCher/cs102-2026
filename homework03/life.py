@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -30,60 +27,68 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         """
-           Создание списка клеток.
+        Создание списка клеток.
 
-           Клетка считается живой, если ее значение равно 1, в противном случае клетка
-           считается мертвой, то есть, ее значение равно 0.
+        Клетка считается живой, если ее значение равно 1,
+        в противном случае клетка считается мертвой, то есть,
+        ее значение равно 0.
 
-           Parameters
-           ----------
-           randomize : bool
-               Если значение истина, то создается матрица, где каждая клетка может
-               быть равновероятно живой или мертвой, иначе все клетки создаются мертвыми.
+        Parameters
+        ----------
+        randomize : bool
+            Если значение истина, то создается матрица, где каждая
+            клетка может быть равновероятно живой или мертвой,
+            иначе все клетки создаются мертвыми.
 
-           Returns
-           ----------
-           out : Grid
-               Матрица клеток размером `cell_height` х `cell_width`.
+        Returns
+        ----------
+        out : Grid
+            Матрица клеток размером `cell_height` х `cell_width`.
         """
         if randomize:
-            return [[random.randint(0, 1) for _ in range(self.rows)] for _ in range(self.cols)]
+            return [
+                [random.randint(0, 1) for _ in range(self.rows)]
+                for _ in range(self.cols)
+            ]
         return [[0 for _ in range(self.rows)] for _ in range(self.cols)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
         Вернуть список соседних клеток для клетки `cell`.
 
-           Соседними считаются клетки по горизонтали, вертикали и диагоналям,
-           то есть, во всех направлениях.
+        Соседними считаются клетки по горизонтали, вертикали и
+        диагоналям, то есть, во всех направлениях.
 
         Parameters
         ----------
-           cell : Cell
-               Клетка, для которой необходимо получить список соседей. Клетка
-               представлена кортежем, содержащим ее координаты на игровом поле.
-           Returns
-           ----------
-           out : Cells
-                Список соседних клеток.
-            """
+        cell : Cell
+            Клетка, для которой необходимо получить список соседей.
+            Клетка представлена кортежем, содержащим ее координаты
+            на игровом поле.
+
+        Returns
+        ----------
+        out : Cells
+            Список соседних клеток.
+        """
         out = []
         for i in range(cell[0] - 1, cell[0] + 2):
             for j in range(cell[1] - 1, cell[1] + 2):
                 if i == cell[0] and j == cell[1]:
                     continue
-                if i >= 0 and j >= 0 and i < self.cols and j < self.rows: out.append(self.curr_generation[i][j])
+                if 0 <= i < self.cols and 0 <= j < self.rows:
+                    out.append(self.curr_generation[i][j])
         return out
 
     def get_next_generation(self) -> Grid:
         """
-                Получить следующее поколение клеток.
+        Получить следующее поколение клеток.
 
-                Returns
-                ----------
-                out : Grid
-                    Новое поколение клеток.
-                """
+        Returns
+        ----------
+        out : Grid
+            Новое поколение клеток.
+        """
         grid1 = self.create_grid()
         for i in range(self.rows):
             for j in range(self.cols):
@@ -123,7 +128,11 @@ class GameOfLife:
         Прочитать состояние клеток из указанного файла.
         """
         with open(filename) as f:
-            grid = [[int(c) for c in line.strip()] for line in f if line.strip()]
+            grid = [
+                [int(c) for c in line.strip()]
+                for line in f
+                if line.strip()
+            ]
         life = GameOfLife((len(grid), len(grid[0])), randomize=False)
         life.curr_generation = grid
         return life

@@ -1,11 +1,17 @@
 import pygame
+from pygame.locals import QUIT
+
 from life import GameOfLife
-from pygame.locals import *
 from ui import UI
 
 
 class GUI(UI):
-    def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
+    def __init__(
+        self,
+        life: GameOfLife,
+        cell_size: int = 10,
+        speed: int = 10,
+    ) -> None:
         super().__init__(life)
 
     def draw_lines(self) -> None:
@@ -15,7 +21,7 @@ class GUI(UI):
         self.draw_grid()
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
