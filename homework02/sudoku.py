@@ -1,4 +1,5 @@
 import pathlib
+import random
 import typing as tp
 
 T = tp.TypeVar("T")
@@ -145,7 +146,16 @@ def check_solution(solution: tp.List[tp.List[str]]) -> bool:
     >>> check_solution([[str(v)] * 9 for v in range(1, 10)])
     False
     """
-    pass
+    digits = set("123456789")
+    for i in range(9):
+        block_pos = (i // 3 * 3, i % 3 * 3)
+        if set(get_row(solution, (i, 0))) != digits:
+            return False
+        if set(get_col(solution, (0, i))) != digits:
+            return False
+        if set(get_block(solution, block_pos)) != digits:
+            return False
+    return True
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
@@ -169,7 +179,18 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     >>> check_solution(solution)
     True
     """
-    pass
+    base = solve([["."] * 9 for _ in range(9)])
+    assert base is not None
+    digits = list("123456789")
+    random.shuffle(digits)
+    rename = dict(zip("123456789", digits))
+    grid = [[rename[value] for value in row] for row in base]
+
+    positions = [(row, col) for row in range(9) for col in range(9)]
+    random.shuffle(positions)
+    for row, col in positions[max(N, 0) :]:
+        grid[row][col] = "."
+    return grid
 
 
 if __name__ == "__main__":
@@ -181,3 +202,4 @@ if __name__ == "__main__":
             print(f"Puzzle {fname} can't be solved")
         else:
             display(solution)
+            print("Solution is correct" if check_solution(solution) else "Ooops")
