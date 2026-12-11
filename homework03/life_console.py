@@ -10,13 +10,29 @@ class Console(UI):
 
     def draw_borders(self, screen) -> None:
         """ Отобразить рамку. """
-        pass
+        screen.border()
 
     def draw_grid(self, screen) -> None:
         """ Отобразить состояние клеток. """
-        pass
+        for i, row in enumerate(self.life.curr_generation):
+            for j, cell in enumerate(row):
+                screen.addch(i + 1, j + 1, "*" if cell else " ")
 
     def run(self) -> None:
         screen = curses.initscr()
-        # PUT YOUR CODE HERE
-        curses.endwin()
+        curses.curs_set(0)
+        win = curses.newwin(self.life.rows + 2, self.life.cols + 2)
+        win.nodelay(True)
+        try:
+            running = True
+            while running and not self.life.is_max_generations_exceeded and self.life.is_changing:
+                if win.getch() == ord("q"):
+                    running = False
+                win.clear()
+                self.draw_borders(win)
+                self.draw_grid(win)
+                win.refresh()
+                self.life.step()
+                curses.napms(100)
+        finally:
+            curses.endwin()

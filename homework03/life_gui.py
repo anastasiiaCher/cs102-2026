@@ -9,13 +9,25 @@ class GUI(UI):
         super().__init__(life)
 
     def draw_lines(self) -> None:
-        # Copy from previous assignment
-        pass
+        self.draw_lines()
 
     def draw_grid(self) -> None:
-        # Copy from previous assignment
-        pass
+        self.draw_grid()
 
     def run(self) -> None:
-        # Copy from previous assignment
-        pass
+        """ Запустить игру """
+        pygame.init()
+        clock = pygame.time.Clock()
+        pygame.display.set_caption("Game of Life")
+        self.screen.fill(pygame.Color("white"))
+        # Создание списка клеток
+        self.grid = self.create_grid(randomize=True)
+        running = True
+        while running:
+            for event in pygame.event.get():
+                if event.type == QUIT:
+                    running = False
+            self.draw_grid()
+            self.draw_lines()
+            self.step()
+        pygame.quit()
