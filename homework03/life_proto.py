@@ -51,11 +51,12 @@ class GameOfLife:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
-            self.draw_lines()
+
 
             # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            self.draw_grid()
+            self.draw_lines()
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -140,3 +141,8 @@ class GameOfLife:
             Новое поколение клеток.
         """
         pass
+
+
+if __name__ == "__main__":
+    game = GameOfLife(640, 480, 20)
+    game.run()
