@@ -1,4 +1,4 @@
-from caesar import encrypt_caesar, decrypt_caesar
+from caesar import decrypt_caesar, encrypt_caesar
 
 
 def encrypt_vigenere(plaintext: str, keyword: str) -> str:
@@ -13,9 +13,10 @@ def encrypt_vigenere(plaintext: str, keyword: str) -> str:
     """
     ciphertext = ""
     for i, char in enumerate(plaintext):
-        shift = ord(keyword[i % len(keyword)].lower()) - ord('a')
+        shift = ord(keyword[i % len(keyword)].lower()) - ord("a")
         ciphertext += encrypt_caesar(char, shift)
     return ciphertext
+
 
 def decrypt_vigenere(ciphertext: str, keyword: str) -> str:
     """
@@ -29,6 +30,6 @@ def decrypt_vigenere(ciphertext: str, keyword: str) -> str:
     """
     plaintext = ""
     for i, char in enumerate(ciphertext):
-        shift = ord(keyword[i % len(keyword)].lower()) - ord('a')
+        shift = ord(keyword[i % len(keyword)].lower()) - ord("a")
         plaintext += decrypt_caesar(char, shift)
     return plaintext
