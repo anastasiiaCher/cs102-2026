@@ -10,7 +10,7 @@ class Console(UI):
 
     def draw_borders(self, screen) -> None:
         """Отобразить рамку."""
-        height = self.life.row + 2
+        height = self.life.rows + 2
         width = self.life.cols + 2
         for y in range(height):
             screen.addch(y, 0, "#")

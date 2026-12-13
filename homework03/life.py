@@ -53,7 +53,7 @@ class GameOfLife:
             for col in range(self.cols):
                 cell = (row, col)
                 alive_count = sum(self.get_neighbours(cell))
-                is_alive = self.grid[row][col] == 1
+                is_alive = self.curr_generation[row][col] == 1
                 if is_alive:
                     if alive_count in (2, 3):
                         new_grid[row][col] = 1
