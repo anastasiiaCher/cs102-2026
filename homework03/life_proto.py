@@ -1,8 +1,11 @@
+"""
+Быстрый прототип игры "Жизнь"
+"""
+
 import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -10,9 +13,11 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    """
+    Класс для создания игры
+    """
+
+    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -30,35 +35,37 @@ class GameOfLife:
         self.speed = speed
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
         # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.grid = self.create_grid(randomize=True)
 
         running = True
         while running:
             for event in pygame.event.get():
-                if event.type == QUIT:
+                if event.type == pygame.QUIT:
                     running = False
-            self.draw_lines()
 
             # Отрисовка списка клеток
+            self.draw_grid()  # закрашенные клетки
+            self.draw_lines()  # черные линии сетки
+
             # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            self.grid = self.get_next_generation()
 
             pygame.display.flip()
-            clock.tick(self.speed)
+            clock.tick(self.speed)  # ожидание между циклами
         pygame.quit()
 
     def create_grid(self, randomize: bool = False) -> Grid:
@@ -79,13 +86,24 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-        pass
+        if randomize:
+            return [[random.randint(0, 1) for _ in range(self.cell_width)] for _ in range(self.cell_height)]
+        return [[0 for _ in range(self.cell_width)] for _ in range(self.cell_height)]
 
     def draw_grid(self) -> None:
         """
         Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
         """
-        pass
+        for r in range(self.cell_height):  # идем по всем строкам
+            for c in range(self.cell_width):  # идем по всем колонкам
+                color = pygame.Color("green") if self.grid[r][c] == 1 else pygame.Color("white")
+                rect = (
+                    c * self.cell_size,  # x,
+                    r * self.cell_size,  # y
+                    self.cell_size,  # width
+                    self.cell_size,  # height
+                )
+                pygame.draw.rect(self.screen, color, rect)
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -105,7 +123,17 @@ class GameOfLife:
         out : Cells
             Список соседних клеток.
         """
-        pass
+        r, c = cell
+        neigh = []
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                if dr == 0 and dc == 0:
+                    continue  # саму клетку в соседей не включаем
+                nr, nc = r + dr, c + dc
+                # проверка, что не вышли за границы
+                if 0 <= nr < self.cell_height and 0 <= nc < self.cell_width:
+                    neigh.append(self.grid[nr][nc])
+        return neigh
 
     def get_next_generation(self) -> Grid:
         """
@@ -116,4 +144,19 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+        new_grid = self.create_grid(randomize=False)  # создаем новое пустое поле
+        for r in range(self.cell_height):
+            for c in range(self.cell_width):
+                live_neigh = sum(self.get_neighbours((r, c)))
+                if self.grid[r][c] == 1:
+                    if live_neigh in (2, 3):  # клетка живая, соседей 2 или 3
+                        new_grid[r][c] = 1  # клетка выживает
+                else:
+                    if live_neigh == 3:
+                        new_grid[r][c] = 1  # рождается новая клетка
+        return new_grid
+
+
+if __name__ == "__main__":
+    game = GameOfLife(640, 480, cell_size=20, speed=10)
+    game.run()
