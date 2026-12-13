@@ -40,7 +40,9 @@ class Console(UI):
                 screen.erase()
                 self.draw_borders(screen)
                 self.draw_grid(screen)
-                screen.addstr(self.life.rows + 2, 0, f"Generation: {self.life.generations}")
+                screen.addstr(
+                    self.life.rows + 2, 0, f"Generation: {self.life.generations}"
+                )
                 screen.refresh()
                 self.life.step()
                 key = screen.getch()
@@ -48,6 +50,8 @@ class Console(UI):
                     break
         finally:
             curses.endwin()
+
+
 if __name__ == "__main__":
     life = GameOfLife(size=(20, 40), randomize=True, max_generations=100)
     ui = Console(life)
