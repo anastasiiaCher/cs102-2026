@@ -1,9 +1,10 @@
+"""
+Бизнес-логика игры в жизнь.
+"""
+
 import pathlib
 import random
 import typing as tp
-
-import pygame
-from pygame.locals import *
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -11,11 +12,15 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
+    """
+    Класс для игры в жизнь
+    """
+
     def __init__(
         self,
         size: tp.Tuple[int, int],
         randomize: bool = True,
-        max_generations: tp.Optional[float] = float("inf"),
+        max_generations: tp.Optional[float | int] = float("inf"),
     ) -> None:
         # Размер клеточного поля
         self.rows, self.cols = size
@@ -26,12 +31,17 @@ class GameOfLife:
         # Максимальное число поколений
         self.max_generations = max_generations
         # Текущее число поколений
-        self.generations = 1
+        self.generations: int = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        return [[ 0 if not randomize else random.randint(0, 1) for _ in range(self.cols) ] for _ in range(self.rows)]
+        """Создать сетку"""
+        return [
+            [0 if not randomize else random.randint(0, 1) for _ in range(self.cols)]
+            for _ in range(self.rows)
+        ]
 
     def get_neighbours(self, cell: Cell) -> Cells:
+        """Получить соседей"""
         row, col = cell
         neighbours = []
         for r in range(row - 1, row + 2):
@@ -41,6 +51,7 @@ class GameOfLife:
         return neighbours
 
     def get_next_generation(self) -> Grid:
+        """Получить следующее поколение"""
         new_grid = self.create_grid(randomize=False)
         for row in range(self.rows):
             for col in range(self.cols):
@@ -64,7 +75,9 @@ class GameOfLife:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
-        return self.generations > self.max_generations
+        if self.max_generations is None:
+            return False
+        return self.generations >= self.max_generations
 
     @property
     def is_changing(self) -> bool:
@@ -80,9 +93,7 @@ class GameOfLife:
         """
         with open(filename, "r", encoding="utf-8") as file:
             grid = [
-                [int(char) for char in line.strip()]
-                for line in file
-                if line.strip()
+                [int(char) for char in line.strip()] for line in file if line.strip()
             ]
 
         rows = len(grid)
