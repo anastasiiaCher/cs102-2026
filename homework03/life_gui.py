@@ -67,3 +67,8 @@ class GUI(UI):
             clock.tick(self.speed)
 
         pygame.quit()
+
+if __name__ == '__main__':
+    life = GameOfLife(size=(40, 40), randomize=True, max_generations=None)
+    ui = GUI(life=life, cell_size=15, speed=10)
+    ui.run()
