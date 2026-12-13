@@ -1,0 +1,10 @@
+# Keep only the assignment files in this folder; everything else stays local.
+*
+!.gitignore
+!hard_puzzles.txt
+!puzzle1.txt
+!puzzle2.txt
+!puzzle3.txt
+!sudoku.py
+!task.md
+!test_sudoku.py
