@@ -97,7 +97,7 @@ class GameOfLife:
                     continue
                 new_row, new_col = row + i, col + j
                 if 0 <= new_row < self.cell_height and 0 <= new_col < self.cell_width:
-                    neighbours.append((new_row, new_col))
+                    neighbours.append(self.grid[new_row][new_col])
         return neighbours
         
 
@@ -108,11 +108,13 @@ class GameOfLife:
         new_grid = self.create_grid(randomize=False)
         for row in range(self.cell_height):
             for col in range(self.cell_width):
-                alive_count = sum(
-                    self.grid[nr][nc] 
-                    for nr, nc in self.get_neighbours((row, col))
-                )
+                cell = (row, col)
+                alive_count = sum(self.get_neighbours(cell))
                 is_alive = self.grid[row][col] == 1
-                if (is_alive and alive_count in (2, 3)) or (not is_alive and alive_count == 3):
-                    new_grid[row][col] = 1
+                if is_alive:
+                    if alive_count in (2, 3):
+                        new_grid[row][col] = 1
+                else:
+                    if alive_count == 3:
+                        new_grid[row][col] = 1
         return new_grid

@@ -45,7 +45,7 @@ class GameOfLife:
                 new_row = row + i
                 new_col = col + j
                 if 0 <= new_row < self.rows and 0 <= new_col < self.cols:
-                    neighbours.append((new_row, new_col))
+                    neighbours.append(self.curr_generation[new_row][new_col])
         return neighbours
 
     def get_next_generation(self) -> Grid:
@@ -53,20 +53,15 @@ class GameOfLife:
         for row in range(self.rows):
             for col in range(self.cols):
                 cell = (row, col)
-                neighbours = self.get_neighbours(cell)
-
-                alive_neighbours = sum(
-                    self.curr_generation[n_row][n_col]
-                    for n_row, n_col in neighbours
-                )
-                is_alive = self.curr_generation[row][col] == 1
-
+                alive_count = sum(self.get_neighbours(cell))
+                is_alive = self.grid[row][col] == 1
                 if is_alive:
-                    if alive_neighbours in (2, 3):
+                    if alive_count in (2, 3):
                         new_grid[row][col] = 1
                 else:
-                    if alive_neighbours == 3:
+                    if alive_count == 3:
                         new_grid[row][col] = 1
+                        
         return new_grid
 
     def step(self) -> None:
@@ -85,7 +80,7 @@ class GameOfLife:
         """
         if self.max_generations is None:
             return False
-        return self.generations > self.max_generations
+        return self.generations >= self.max_generations
 
     @property
     def is_changing(self) -> bool:
