@@ -34,6 +34,7 @@ class Console(UI):
             curses.cbreak()
             screen.keypad(True)
             curses.curs_set(0)
+            screen.timeout(100)
 
             while self.life.is_changing and not self.life.is_max_generations_exceeded:
                 screen.erase()
