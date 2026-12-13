@@ -117,8 +117,7 @@ def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -
 
 
 def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
-    """ Решение пазла, заданного в grid """
-    """ Как решать Судоку?
+    """Решение пазла, заданного в grid.
         1. Найти свободную позицию
         2. Найти все возможные значения, которые могут находиться на этой позиции
         3. Для каждого возможного значения:
@@ -128,13 +127,51 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
     >>> solve(grid)
     [['5', '3', '4', '6', '7', '8', '9', '1', '2'], ['6', '7', '2', '1', '9', '5', '3', '4', '8'], ['1', '9', '8', '3', '4', '2', '5', '6', '7'], ['8', '5', '9', '7', '6', '1', '4', '2', '3'], ['4', '2', '6', '8', '5', '3', '7', '9', '1'], ['7', '1', '3', '9', '2', '4', '8', '5', '6'], ['9', '6', '1', '5', '3', '7', '2', '8', '4'], ['2', '8', '7', '4', '1', '9', '6', '3', '5'], ['3', '4', '5', '2', '8', '6', '1', '7', '9']]
     """
-    pass
+    if len(grid) != 9 or any(len(row) != 9 for row in grid):
+        return None
+    board = [row[:] for row in grid]
+    empty = [(r, c) for r, line in enumerate(board) for c, digit in enumerate(line) if digit == "."]
+
+    def fill() -> bool:
+        if not empty:
+            return True
+
+        # Сначала пробуем клетку с наименьшим числом вариантов.
+        best = 0
+        options = find_possible_values(board, empty[0])
+        for index in range(1, len(empty)):
+            if len(options) <= 1:
+                break
+            values = find_possible_values(board, empty[index])
+            if len(values) < len(options):
+                best, options = index, values
+
+        row, col = empty.pop(best)
+        for digit in sorted(options):
+            board[row][col] = digit
+            if fill():
+                return True
+        board[row][col] = "."
+        empty.insert(best, (row, col))
+        return False
+
+    return board if fill() else None
 
 
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
     """ Если решение solution верно, то вернуть True, в противном случае False """
     # TODO: Add doctests with bad puzzles
-    pass
+    if len(solution) != 9 or any(len(row) != 9 for row in solution):
+        return False
+    digits = set("123456789")
+    for i in range(9):
+        if set(solution[i]) != digits or set(get_col(solution, (0, i))) != digits:
+            return False
+    for row in range(0, 9, 3):
+        for col in range(0, 9, 3):
+            if set(get_block(solution, (row, col))) != digits:
+                return False
+    return True
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
@@ -163,10 +200,11 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
 
 if __name__ == "__main__":
     for fname in ["puzzle1.txt", "puzzle2.txt", "puzzle3.txt"]:
-        grid = read_sudoku(fname)
-        display(grid)
-        solution = solve(grid)
-        if not solution:
+        puzzle_grid = read_sudoku(pathlib.Path(__file__).with_name(fname))
+        display(puzzle_grid)
+        result = solve(puzzle_grid)
+        if result is None:
             print(f"Puzzle {fname} can't be solved")
         else:
-            display(solution)
+            display(result)
+            print("Solution is correct" if check_solution(result) else "Ooops")
