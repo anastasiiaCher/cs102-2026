@@ -79,7 +79,20 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-        pass
+        grid = []
+
+        for i in range(self.cell_height):
+            row = []
+
+            for j in range(self.cell_width):
+                if randomize:
+                    row.append(random.randint(0, 1))
+                else:
+                    row.append(0)
+
+            grid.append(row)
+
+        return grid
 
     def draw_grid(self) -> None:
         """
