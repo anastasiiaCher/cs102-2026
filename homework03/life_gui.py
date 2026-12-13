@@ -22,23 +22,15 @@ class GUI(UI):
     def draw_lines(self) -> None:
         """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (0, y), (self.width, y)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
         """Отрисовка списка клеток с закрашиванием их в соответствующие цвета."""
         for row in range(self.life.rows):
             for col in range(self.life.cols):
-                color = (
-                    pygame.Color("green")
-                    if self.life.curr_generation[row][col] == 1
-                    else pygame.Color("white")
-                )
+                color = pygame.Color("green") if self.life.curr_generation[row][col] == 1 else pygame.Color("white")
                 rect = (
                     col * self.cell_size,
                     row * self.cell_size,
@@ -69,9 +61,7 @@ class GUI(UI):
                     x, y = event.pos  # координаты нажатия
                     col = x // self.cell_size
                     row = y // self.cell_size
-                    if (
-                        0 <= row < self.life.rows and 0 <= col < self.life.cols
-                    ):  # проверка, что нажатие внутри поля
+                    if 0 <= row < self.life.rows and 0 <= col < self.life.cols:  # проверка, что нажатие внутри поля
                         self.life.curr_generation[row][col] ^= 1
 
             self.draw_grid()

@@ -35,10 +35,7 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         """Создать сетку"""
-        return [
-            [0 if not randomize else random.randint(0, 1) for _ in range(self.cols)]
-            for _ in range(self.rows)
-        ]
+        return [[0 if not randomize else random.randint(0, 1) for _ in range(self.cols)] for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """Получить соседей"""
@@ -92,9 +89,7 @@ class GameOfLife:
         Прочитать состояние клеток из указанного файла.
         """
         with open(filename, "r", encoding="utf-8") as file:
-            grid = [
-                [int(char) for char in line.strip()] for line in file if line.strip()
-            ]
+            grid = [[int(char) for char in line.strip()] for line in file if line.strip()]
 
         rows = len(grid)
         cols = len(grid[0]) if rows > 0 else 0
