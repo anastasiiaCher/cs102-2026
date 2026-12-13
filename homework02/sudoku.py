@@ -160,8 +160,29 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
 
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
     """ Если решение solution верно, то вернуть True, в противном случае False """
-    # TODO: Add doctests with bad puzzles
-    pass
+    """Проверить, правильно ли заполнено судоку.
+
+    >>> check_solution([["."] * 9 for _ in range(9)])
+    False
+    >>> check_solution([list("123456789") for _ in range(9)])
+    False
+    """
+    digits = set("123456789")
+    if len(solution) != 9:
+        return False
+    for row in solution:
+        if len(row) != 9:
+            return False
+    for i in range(9):
+        if set(get_row(solution, (i, 0))) != digits:
+            return False
+        if set(get_col(solution, (0, i))) != digits:
+            return False
+    for row in range(0, 9, 3):
+        for col in range(0, 9, 3):
+            if set(get_block(solution, (row, col))) != digits:
+                return False
+    return True
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
@@ -197,3 +218,7 @@ if __name__ == "__main__":
             print(f"Puzzle {fname} can't be solved")
         else:
             display(solution)
+            if check_solution(solution):
+                print("Solution is correct")
+            else:
+                print("Ooops")
