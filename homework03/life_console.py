@@ -48,7 +48,7 @@ class Console(UI):
                     break
         finally:
             curses.endwin()
-if __name__ == '__main__':
+if __name__ == "__main__":
     life = GameOfLife(size=(20, 40), randomize=True, max_generations=100)
     ui = Console(life)
     ui.run()
