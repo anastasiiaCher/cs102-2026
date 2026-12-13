@@ -43,19 +43,17 @@ class GameOfLife:
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
-        # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.grid = self.create_grid(randomize=True)
 
         running = True
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
+            self.grid = self.get_next_generation()
+            self.screen.fill(pygame.Color("white"))
+            self.draw_grid()
             self.draw_lines()
-
-            # Отрисовка списка клеток
-            # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -64,56 +62,57 @@ class GameOfLife:
     def create_grid(self, randomize: bool = False) -> Grid:
         """
         Создание списка клеток.
-
-        Клетка считается живой, если ее значение равно 1, в противном случае клетка
-        считается мертвой, то есть, ее значение равно 0.
-
-        Parameters
-        ----------
-        randomize : bool
-            Если значение истина, то создается матрица, где каждая клетка может
-            быть равновероятно живой или мертвой, иначе все клетки создаются мертвыми.
-
-        Returns
-        ----------
-        out : Grid
-            Матрица клеток размером `cell_height` х `cell_width`.
         """
-        pass
+        if randomize:
+            return [[random.randint(0, 1) for _ in range(self.cell_width)] 
+                    for _ in range(self.cell_height)]
+        else:
+            return [[0 for _ in range(self.cell_width)] 
+                for _ in range(self.cell_height)]
+
+
+        
 
     def draw_grid(self) -> None:
         """
         Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
         """
-        pass
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                x = col * self.cell_size
+                y = row * self.cell_size
+                color = pygame.Color('green') if self.grid[row][col] == 1 else pygame.Color('white')
+                rect = pygame.Rect(x, y, self.cell_size, self.cell_size)
+                pygame.draw.rect(self.screen, color, rect)
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
         Вернуть список соседних клеток для клетки `cell`.
-
-        Соседними считаются клетки по горизонтали, вертикали и диагоналям,
-        то есть, во всех направлениях.
-
-        Parameters
-        ----------
-        cell : Cell
-            Клетка, для которой необходимо получить список соседей. Клетка
-            представлена кортежем, содержащим ее координаты на игровом поле.
-
-        Returns
-        ----------
-        out : Cells
-            Список соседних клеток.
         """
-        pass
+        row, col = cell
+        neighbours = []
+        for i in range(-1, 2):
+            for j in range(-1, 2):
+                if i == 0 and j == 0:
+                    continue
+                new_row, new_col = row + i, col + j
+                if 0 <= new_row < self.cell_height and 0 <= new_col < self.cell_width:
+                    neighbours.append((new_row, new_col))
+        return neighbours
+        
 
     def get_next_generation(self) -> Grid:
         """
         Получить следующее поколение клеток.
-
-        Returns
-        ----------
-        out : Grid
-            Новое поколение клеток.
         """
-        pass
+        new_grid = self.create_grid(randomize=False)
+        for row in range(self.cell_height):
+            for col in range(self.cell_width):
+                alive_count = sum(
+                    self.grid[nr][nc] 
+                    for nr, nc in self.get_neighbours((row, col))
+                )
+                is_alive = self.grid[row][col] == 1
+                if (is_alive and alive_count in (2, 3)) or (not is_alive and alive_count == 3):
+                    new_grid[row][col] = 1
+        return new_grid
