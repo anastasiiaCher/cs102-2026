@@ -1,13 +1,14 @@
 import pathlib
+import random
 import typing as tp
 
 T = tp.TypeVar("T")
 
 
 def read_sudoku(path: tp.Union[str, pathlib.Path]) -> tp.List[tp.List[str]]:
-    """ Прочитать Судоку из указанного файла """
+    """Прочитать Судоку из указанного файла"""
     path = pathlib.Path(path)
-    with path.open() as f:
+    with path.open(encoding="utf-8") as f:
         puzzle = f.read()
     return create_grid(puzzle)
 
@@ -19,15 +20,11 @@ def create_grid(puzzle: str) -> tp.List[tp.List[str]]:
 
 
 def display(grid: tp.List[tp.List[str]]) -> None:
-    """Вывод Судоку """
+    """Вывод Судоку"""
     width = 2
     line = "+".join(["-" * (width * 3)] * 3)
     for row in range(9):
-        print(
-            "".join(
-                grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)
-            )
-        )
+        print("".join(grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)))
         if str(row) in "25":
             print(line)
     print()
@@ -124,8 +121,13 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
             3.1. Поместить это значение на эту позицию
             3.2. Продолжить решать оставшуюся часть пазла
     >>> grid = read_sudoku('puzzle1.txt')
-    >>> solve(grid)
-    [['5', '3', '4', '6', '7', '8', '9', '1', '2'], ['6', '7', '2', '1', '9', '5', '3', '4', '8'], ['1', '9', '8', '3', '4', '2', '5', '6', '7'], ['8', '5', '9', '7', '6', '1', '4', '2', '3'], ['4', '2', '6', '8', '5', '3', '7', '9', '1'], ['7', '1', '3', '9', '2', '4', '8', '5', '6'], ['9', '6', '1', '5', '3', '7', '2', '8', '4'], ['2', '8', '7', '4', '1', '9', '6', '3', '5'], ['3', '4', '5', '2', '8', '6', '1', '7', '9']]
+    >>> solution = solve(grid)
+    >>> solution[0]
+    ['5', '3', '4', '6', '7', '8', '9', '1', '2']
+    >>> check_solution(solution)
+    True
+    >>> solve(create_grid("12345678." + "........9" + "." * 63)) is None
+    True
     """
     if len(grid) != 9 or any(len(row) != 9 for row in grid):
         return None
@@ -159,8 +161,14 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
 
 
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
-    """ Если решение solution верно, то вернуть True, в противном случае False """
-    # TODO: Add doctests with bad puzzles
+    """Проверить строки, столбцы и блоки заполненного поля.
+    >>> check_solution(read_sudoku("puzzle1.txt"))
+    False
+    >>> check_solution([list("123456789") for _ in range(9)])
+    False
+    >>> check_solution([])
+    False
+    """
     if len(solution) != 9 or any(len(row) != 9 for row in solution):
         return False
     digits = set("123456789")
@@ -195,7 +203,16 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     >>> check_solution(solution)
     True
     """
-    pass
+    first_row = random.sample("123456789", 9)
+    grid = solve([first_row] + [["."] * 9 for _ in range(8)])
+    if grid is None:
+        raise RuntimeError("Не удалось заполнить поле")
+
+    count = max(0, min(N, 81))
+    for index in random.sample(range(81), 81 - count):
+        row, col = divmod(index, 9)
+        grid[row][col] = "."
+    return grid
 
 
 if __name__ == "__main__":
