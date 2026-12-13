@@ -1,5 +1,6 @@
 import pathlib
 import typing as tp
+import random
 
 T = tp.TypeVar("T")
 
@@ -206,7 +207,18 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     >>> check_solution(solution)
     True
     """
-    pass
+    filled_count = max(0, min(N, 81))
+    grid = [["."] * 9 for _ in range(9)]
+    solve(grid)
+
+    empty_count = 81 - filled_count
+    positions = random.sample(range(81), empty_count)
+
+    for position in positions:
+        row, col = divmod(position, 9)
+        grid[row][col] = "."
+
+    return grid
 
 
 if __name__ == "__main__":
