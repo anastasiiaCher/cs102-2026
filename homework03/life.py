@@ -29,16 +29,45 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        # Copy from previous assignment
-        pass
+        if randomize:
+            return [[random.randint(0,1) for _ in range(self.cols)] for _ in range(self.rows)]
+        else:
+            return [[0 for _ in range(self.cols)] for _ in range(self.rows)]
+    
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        # Copy from previous assignment
-        pass
+        row, col = cell
+        neighbours = []
+        for i in range(-1, 2):
+            for j in range(-1, 2):
+                if i == 0 and j == 0:
+                    continue
+                new_row = row + i
+                new_col = col + j
+                if 0 <= new_row < self.rows and 0 <= new_col < self.cols:
+                    neighbours.append((new_row, new_col))
+        return neighbours
 
     def get_next_generation(self) -> Grid:
-        # Copy from previous assignment
-        pass
+        new_grid = self.create_grid()
+        for row in range(self.rows):
+            for col in range(self.cols):
+                cell = (row, col)
+                neighbours = self.get_neighbours(cell)
+
+                alive_neighbours = sum(
+                    self.curr_generation[n_row][n_col]
+                    for n_row, n_col in neighbours
+                )
+                is_alive = self.curr_generation[row][col] == 1
+
+                if is_alive:
+                    if alive_neighbours in (2, 3):
+                        new_grid[row][col] = 1
+                else:
+                    if alive_neighbours == 3:
+                        new_grid[row][col] = 1
+        return new_grid
 
     def step(self) -> None:
         """
