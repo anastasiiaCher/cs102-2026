@@ -30,10 +30,12 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         if randomize:
-            return [[random.randint(0,1) for _ in range(self.cols)] for _ in range(self.rows)]
+            return [
+                [random.randint(0, 1) for _ in range(self.cols)]
+                for _ in range(self.rows)
+            ]
         else:
             return [[0 for _ in range(self.cols)] for _ in range(self.rows)]
-    
 
     def get_neighbours(self, cell: Cell) -> Cells:
         row, col = cell
@@ -61,7 +63,7 @@ class GameOfLife:
                 else:
                     if alive_count == 3:
                         new_grid[row][col] = 1
-                        
+
         return new_grid
 
     def step(self) -> None:
@@ -71,7 +73,6 @@ class GameOfLife:
         self.prev_generation = [row[:] for row in self.curr_generation]
         self.curr_generation = self.get_next_generation()
         self.generations += 1
-        
 
     @property
     def is_max_generations_exceeded(self) -> bool:
@@ -94,8 +95,8 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        with open(filename, 'r') as f:
-            lines = f.read().strip().split('\n')
+        with open(filename, "r") as f:
+            lines = f.read().strip().split("\n")
         rows = len(lines)
         cols = len(lines[0]) if lines else 0
         life = GameOfLife((rows, cols), randomize=False)
@@ -110,6 +111,6 @@ class GameOfLife:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        with open(filename, 'w') as f:
+        with open(filename, "w") as f:
             for row in self.curr_generation:
-                f.write(''.join(str(sell) for sell in row) + '\n')
+                f.write("".join(str(sell) for sell in row) + "\n")

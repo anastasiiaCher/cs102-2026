@@ -109,7 +109,7 @@ class GameOfLife:
         for row in range(self.cell_height):
             for col in range(self.cell_width):
                 cell = (row, col)
-                alive_count = sum(self.get_neighbours(cell))
+                alive_count = sum(self.get_neighbours(cell)) 
                 is_alive = self.grid[row][col] == 1
                 if is_alive:
                     if alive_count in (2, 3):
