@@ -39,9 +39,7 @@ class Console(UI):
                 screen.erase()
                 self.draw_borders(screen)
                 self.draw_grid(screen)
-                screen.addstr(
-                    self.life.row + 2, 0, f"Generation: {self.life.generations}"
-                )
+                screen.addstr(self.life.row + 2, 0, f"Generation: {self.life.generations}")
                 screen.refresh()
                 self.life.step()
                 key = screen.getch()
