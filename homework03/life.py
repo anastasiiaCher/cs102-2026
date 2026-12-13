@@ -73,31 +73,48 @@ class GameOfLife:
         """
         Выполнить один шаг игры.
         """
-        pass
+        self.prev_generation = [row[:] for row in self.curr_generation]
+        self.curr_generation = self.get_next_generation()
+        self.generations += 1
+        
 
     @property
     def is_max_generations_exceeded(self) -> bool:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
-        pass
+        if self.max_generations is None:
+            return False
+        return self.generations > self.max_generations
 
     @property
     def is_changing(self) -> bool:
         """
         Изменилось ли состояние клеток с предыдущего шага.
         """
-        pass
+        return self.prev_generation != self.curr_generation
 
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
         """
         Прочитать состояние клеток из указанного файла.
         """
-        pass
+        with open(filename, 'r') as f:
+            lines = f.read().strip().split('\n')
+        rows = len(lines)
+        cols = len(lines[0]) if lines else 0
+        life = GameOfLife((rows, cols), randomize=False)
+
+        for i, line in enumerate(lines):
+            for j, char in enumerate(line.strip()):
+                life.curr_generation[i][j] = int(char)
+        life.prev_generation = life.create_grid()
+        return life
 
     def save(self, filename: pathlib.Path) -> None:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        pass
+        with open(filename, 'w') as f:
+            for row in self.curr_generation:
+                f.write(''.join(str(sell) for sell in row) + '\n')
