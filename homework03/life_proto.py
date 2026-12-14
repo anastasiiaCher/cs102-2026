@@ -155,7 +155,34 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+        new_grid = self.create_grid()
+
+        # Перебираем все клетки
+        for i in range(self.cell_height):
+            for j in range(self.cell_width):
+
+                # Получаем список соседей
+                neighbours = self.get_neighbours((i, j))
+
+                # Считаем количество живых соседей
+                count = sum(neighbours)
+
+                # Если клетка живая
+                if self.grid[i][j] == 1:
+
+                    # Проверяем условие выживания
+                    if count == 2 or count ==3:
+                        new_grid[i][j] = 1
+
+                # Если клетка мёртвая
+                else:
+
+                    # Проверяем условие рождения
+                    if count == 3:
+                        new_grid[i][j] = 1
+
+        # Возвращаем новое поколение
+        return new_grid
 
 
 if __name__ == "__main__":
