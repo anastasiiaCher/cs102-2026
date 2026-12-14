@@ -83,20 +83,18 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        grid = []
-        with open(filename, encoding="utf-8") as file:
-            for line in file:
-                if line == "":
-                    continue
-                row = []
-                for char in line:
-                    row.append(int(char))
-                grid.append(row)
-
-        rows, cols = len(grid), len(grid[0])
-        game = GameOfLife((rows, cols), randomize=False)
-        game.curr_generation = grid
-        return game
+        with pathlib.Path(filename).open(encoding="utf-8") as file:
+            lines = [line.strip() for line in file if line.strip()]
+        if not lines:
+            raise ValueError("Файл поля пуст")
+        for line in lines:
+            if len(line) != len(lines[0]):
+                raise ValueError("Поле должно быть прямоугольным")
+            if set(line) - {"0", "1"}:
+                raise ValueError("Поле должно содержать только 0 и 1")
+        life = GameOfLife((len(lines), len(lines[0])), randomize=False)
+        life.curr_generation = [[int(char) for char in line] for line in lines]
+        return life
 
     def save(self, filename: pathlib.Path) -> None:
         """
