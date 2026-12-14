@@ -30,21 +30,82 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         # Copy from previous assignment
-        pass
+        grid = []
+
+        for i in range(self.rows):
+            row = []
+
+            for j in range(self.cols):
+                if randomize:
+                    row.append(random.randint(0, 1))
+                else:
+                    row.append(0)
+
+            grid.append(row)
+
+        return grid
 
     def get_neighbours(self, cell: Cell) -> Cells:
         # Copy from previous assignment
-        pass
+        row, col = cell
+        neighbours = []
+
+        for i in range(row - 1, row + 2):
+            for j in range(col - 1, col + 2):
+
+                # Исключаем саму клетку
+                if (i, j) == cell:
+                    continue
+
+                # Проверяем границы игрового поля
+                if 0 <= i < self.rows and 0 <= j < self.cols:
+                    # Добавляем значение соседней клетки
+                    neighbours.append(self.curr_generation[i][j])
+
+        return neighbours
 
     def get_next_generation(self) -> Grid:
         # Copy from previous assignment
-        pass
+        new_grid = self.create_grid()
+
+        # Перебираем все клетки
+        for i in range(self.rows):
+            for j in range(self.cols):
+
+                # Получаем список соседей
+                neighbours = self.get_neighbours((i, j))
+
+                # Считаем количество живых соседей
+                count = sum(neighbours)
+
+                # Если клетка живая
+                if self.curr_generation[i][j] == 1:
+
+                    # Проверяем условие выживания
+                    if count == 2 or count == 3:
+                        new_grid[i][j] = 1
+
+                # Если клетка мёртвая
+                else:
+
+                    # Проверяем условие рождения
+                    if count == 3:
+                        new_grid[i][j] = 1
+
+        return new_grid
 
     def step(self) -> None:
         """
         Выполнить один шаг игры.
         """
-        pass
+        # Сохраняем текущее поколение как предыдущее
+        self.prev_generation = self.curr_generation
+
+        # Получаем новое поколение
+        self.curr_generation = self.get_next_generation()
+
+        # Увеличиваем счётчик поколений
+        self.generations += 1
 
     @property
     def is_max_generations_exceeded(self) -> bool:
