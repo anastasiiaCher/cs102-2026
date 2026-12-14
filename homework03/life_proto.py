@@ -129,7 +129,22 @@ class GameOfLife:
         out : Cells
             Список соседних клеток.
         """
-        pass
+        row, col = cell
+        neighbours = []
+
+        for i in range(row - 1, row +2):
+            for j in range(col - 1, col + 2):
+
+                # Исключаем саму клетку
+                if (i, j) == cell:
+                    continue
+
+                # Проверяем границы игрового поля
+                if 0 <= i < self.cell_height and 0 <= j < self.cell_width:
+                    # Добавляем значение соседней клетки
+                    neighbours.append(self.grid[i][j])
+
+        return neighbours
 
     def get_next_generation(self) -> Grid:
         """
