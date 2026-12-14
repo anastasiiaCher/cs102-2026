@@ -14,13 +14,22 @@ class Console(UI):
 
     def draw_grid(self, screen) -> None:
         """Отобразить состояние клеток."""
+        height, width = screen.getmaxyx()
+
+        
+        if height < self.life.rows + 2 or width < self.life.cols + 2:
+            message = f"Size: {height}x{width}. Need: 12x17"
+            screen.addnstr(0, 0, message, width - 1)
+            return
+
+    
+
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 if self.life.curr_generation[row][col] == 1:
                     screen.addstr(row + 1, col + 1, "O")
                 else:
                     screen.addstr(row + 1, col + 1, " ")
-
     def run(self) -> None:
         screen = curses.initscr()
 
@@ -50,6 +59,6 @@ class Console(UI):
 
 
 if __name__ == "__main__":
-    life = GameOfLife((10, 15))
+    life = GameOfLife((8, 15))
     game = Console(life)
     game.run()
