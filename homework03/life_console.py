@@ -36,6 +36,7 @@ class Console(UI):
         screen.keypad(True)
         curses.curs_set(0)
         screen.nodelay(True)
+
         try:
             while self.life.is_changing and not self.life.is_max_generations_exceeded:
                 key = screen.getch()
@@ -44,7 +45,14 @@ class Console(UI):
                 screen.clear()
                 self.draw_borders(screen)
                 self.draw_grid(screen)
+                screen.refresh()
+
                 self.life.step()
                 curses.napms(100)
         finally:
             curses.endwin()
+
+if __name__ == "__main__":
+    life = GameOfLife(size=(10, 40), randomize=True, max_generations=None)
+    ui = Console(life)
+    ui.run()
