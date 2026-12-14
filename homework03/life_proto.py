@@ -58,6 +58,8 @@ class GameOfLife:
             self.draw_grid()
             self.draw_lines()
 
+            self.grid = self.get_next_generation()
+
             pygame.display.flip()
             clock.tick(self.speed)
         pygame.quit()
