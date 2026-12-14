@@ -52,6 +52,7 @@ class Console(UI):
         finally:
             curses.endwin()
 
+
 if __name__ == "__main__":
     life = GameOfLife(size=(10, 40), randomize=True, max_generations=None)
     ui = Console(life)

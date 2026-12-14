@@ -142,6 +142,7 @@ class GameOfLife:
                     new_grid[row][col] = 1 if alive_neighbours == 3 else 0
         return new_grid
 
+
 if __name__ == "__main__":
     game = GameOfLife(width=640, height=480, cell_size=10, speed=10)
     game.run()
