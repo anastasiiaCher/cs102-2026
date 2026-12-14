@@ -38,11 +38,7 @@ def group(values: tp.List[T], n: int) -> tp.List[tp.List[T]]:
     >>> group([1,2,3,4,5,6,7,8,9], 3)
     [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     """
-    groups = []
-    for start in range(0, len(values), n):
-        row = values[start : start + n]
-        groups.append(row)
-    return groups
+    return [values[start : start + n] for start in range(0, len(values), n)]
 
 
 def get_row(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
@@ -67,11 +63,7 @@ def get_col(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str
     >>> get_col([['1', '2', '3'], ['4', '5', '6'], ['.', '8', '9']], (0, 2))
     ['3', '6', '9']
     """
-    col = pos[1]
-    column = []
-    for row in grid:
-        column.append(row[col])
-    return column
+    return [row[pos[1]] for row in grid]
 
 
 def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
@@ -87,11 +79,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     row, col = pos
     start_row = (row // 3) * 3
     start_col = (col // 3) * 3
-    block = []
-    for r in range(start_row, start_row + 3):
-        for c in range(start_col, start_col + 3):
-            block.append(grid[r][c])
-    return block
+    return [grid[r][c] for r in range(start_row, start_row + 3) for c in range(start_col, start_col + 3)]
 
 
 def find_empty_positions(
@@ -109,6 +97,7 @@ def find_empty_positions(
         for col_index, value in enumerate(row):
             if value == ".":
                 return row_index, col_index
+
     return None
 
 
@@ -126,7 +115,9 @@ def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -
     used = set(get_row(grid, pos))
     used.update(get_col(grid, pos))
     used.update(get_block(grid, pos))
-    return digits - used
+    possible = [digit for digit in "123456789" if digit not in used]
+
+    return set(possible)
 
 
 def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
@@ -166,20 +157,15 @@ def check_solution(solution: tp.List[tp.List[str]]) -> bool:
     digits = set("123456789")
     if len(solution) != 9:
         return False
-    for row in solution:
-        if len(row) != 9:
-            return False
-    for i in range(9):
-        if set(get_row(solution, (i, 0))) != digits:
-            return False
-        if set(get_col(solution, (0, i))) != digits:
-            return False
-    for row_index in range(0, 9, 3):
-        for col_index in range(0, 9, 3):
-            if set(get_block(solution, (row_index, col_index))) != digits:
-                return False
+    if not all(len(row) == 9 for row in solution):
+        return False
+    rows = [set(get_row(solution, (i, 0))) == digits for i in range(9)]
 
-    return True
+    columns = [set(get_col(solution, (0, i))) == digits for i in range(9)]
+
+    blocks = [set(get_block(solution, (i, j))) == digits for i in range(0, 9, 3) for j in range(0, 9, 3)]
+
+    return all(rows) and all(columns) and all(blocks)
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
