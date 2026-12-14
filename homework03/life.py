@@ -51,9 +51,7 @@ class GameOfLife:
                 neighbour_col = col + dc
 
                 if 0 <= neighbour_row < self.rows and 0 <= neighbour_col < self.cols:
-                    neighbours.append(
-                        self.curr_generation[neighbour_row][neighbour_col]
-                    )
+                    neighbours.append(self.curr_generation[neighbour_row][neighbour_col])
 
         return neighbours
 

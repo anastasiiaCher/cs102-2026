@@ -14,13 +14,9 @@ class GUI(UI):
     def draw_lines(self) -> None:
         # Copy from previous assignment
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("white"), (x, 0), (x, self.height)
-            )
+            pygame.draw.line(self.screen, pygame.Color("white"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("white"), (0, y), (self.width, y)
-            )
+            pygame.draw.line(self.screen, pygame.Color("white"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
         # Copy from previous assignment
@@ -60,11 +56,7 @@ class GUI(UI):
                         pygame.display.set_caption("Игра «Жизнь» — пауза")
                     else:
                         pygame.display.set_caption("Игра «Жизнь»")
-                if (
-                    paused
-                    and event.type == pygame.MOUSEBUTTONDOWN
-                    and event.button == 1
-                ):
+                if paused and event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                     x, y = event.pos
 
                     if 0 <= x < self.width and 0 <= y < self.height:
@@ -81,11 +73,7 @@ class GUI(UI):
             # PUT YOUR CODE HERE
 
             pygame.display.flip()
-            if (
-                not paused
-                and self.life.is_changing
-                and not self.life.is_max_generations_exceeded
-            ):
+            if not paused and self.life.is_changing and not self.life.is_max_generations_exceeded:
                 self.life.step()
             clock.tick(self.speed)
         pygame.quit()
