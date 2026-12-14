@@ -32,7 +32,6 @@ class GameOfLife:
         return [[0] * self.cols for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        # Copy from previous assignment
         row, col = cell
         height = len(self.curr_generation)
         width = len(self.curr_generation[0])
@@ -46,7 +45,6 @@ class GameOfLife:
         return neighbours
 
     def get_next_generation(self) -> Grid:
-        # Copy from previous assignment
         new_grid = []
         for i, row in enumerate(self.curr_generation):
             new_row = []

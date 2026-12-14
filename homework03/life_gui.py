@@ -1,6 +1,7 @@
 import pygame
-from life import GameOfLife
 from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
+
+from life import GameOfLife
 from ui import UI
 
 
@@ -22,7 +23,6 @@ class GUI(UI):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
-        # Copy from previous assignment
         for y, row in enumerate(self.life.curr_generation):
             for x, cell in enumerate(row):
                 if cell == 1:
@@ -41,7 +41,6 @@ class GUI(UI):
                 )
 
     def run(self) -> None:
-        # Copy from previous assignment
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life (пробел - пауза)")
