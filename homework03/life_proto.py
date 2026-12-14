@@ -110,3 +110,8 @@ class GameOfLife:
                     if alive_count == 3:
                         new_grid[row][col] = 1
         return new_grid
+
+if __name__ == '__main__':
+    game = GameOfLife(width=640, height=480, cell_size=10, speed=15)
+    game.run()
+
