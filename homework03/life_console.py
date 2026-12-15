@@ -6,9 +6,6 @@ from ui import UI
 
 
 class Console(UI):
-    def __init__(self, life: GameOfLife) -> None:
-        super().__init__(life)
-
     def draw_borders(self, screen: tp.Any) -> None:
         """Рисует рамку терминала и подсказку для выхода."""
         screen.border()
@@ -22,7 +19,8 @@ class Console(UI):
         height, width = screen.getmaxyx()
         for row in range(min(self.life.rows, max(0, height - 2))):
             for col in range(min(self.life.cols, max(0, width - 2))):
-                screen.addch(row + 1, col + 1, "O" if self.life.curr_generation[row][col] else " ")
+                char = "O" if self.life.curr_generation[row][col] else " "
+                screen.addch(row + 1, col + 1, char)
 
     def _run(self, screen: tp.Any) -> None:
         """Обновляет поле до остановки игры или нажатия Q/Esc."""

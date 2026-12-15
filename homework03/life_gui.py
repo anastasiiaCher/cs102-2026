@@ -12,6 +12,7 @@ class GUI(UI):
         self.speed = speed
         self.width = life.cols * cell_size
         self.height = life.rows * cell_size
+        pygame.display.init()
         self.screen = pygame.display.set_mode((self.width, self.height))
         self.paused = False
 
@@ -24,9 +25,9 @@ class GUI(UI):
 
     def draw_grid(self) -> None:
         """Закрашивает живые клетки зелёным, мёртвые — белым."""
-        for row in range(self.life.rows):
-            for col in range(self.life.cols):
-                color = "green" if self.life.curr_generation[row][col] else "white"
+        for row, cells in enumerate(self.life.curr_generation):
+            for col, alive in enumerate(cells):
+                color = "green" if alive else "white"
                 rect = (col * self.cell_size, row * self.cell_size, self.cell_size, self.cell_size)
                 pygame.draw.rect(self.screen, pygame.Color(color), rect)
 
@@ -48,17 +49,12 @@ class GUI(UI):
 
     def run(self) -> None:
         """Запускает игру; пробел — пауза, щелчок на паузе — изменить клетку."""
-        pygame.init()
-        clock = pygame.time.Clock()
-        running = True
         try:
-            while running:
+            clock = pygame.time.Clock()
+            while True:
                 for event in pygame.event.get():
                     if not self.handle_event(event):
-                        running = False
-                        break
-                if not running:
-                    break
+                        return
                 if self.life.is_max_generations_exceeded:
                     self.paused = True
                 state = "paused" if self.paused else "running"

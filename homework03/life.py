@@ -28,12 +28,10 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        # Copy from previous assignment
         """Создаёт независимые строки поля из нулей или случайных 0 и 1."""
         return [[random.randint(0, 1) if randomize else 0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        # Copy from previous assignment
         """Возвращает состояния соседей в пределах поля, не включая саму клетку."""
         row, col = cell
         return [
@@ -44,7 +42,6 @@ class GameOfLife:
         ]
 
     def get_next_generation(self) -> Grid:
-        # Copy from previous assignment
         """Считает новое поле по старому, не изменяя текущего поколения."""
         next_generation = self.create_grid()
         for row in range(self.rows):
@@ -84,11 +81,15 @@ class GameOfLife:
         """
         with pathlib.Path(filename).open(encoding="utf-8") as file:
             lines = [line.strip() for line in file if line.strip()]
-        if not lines or not lines[0]:
+        if not lines:
             raise ValueError("Файл поля пуст")
-        if any(len(line) != len(lines[0]) or any(char not in "01" for char in line) for line in lines):
-            raise ValueError("Поле должно быть прямоугольным и содержать только 0 и 1")
-        life = GameOfLife((len(lines), len(lines[0])), randomize=False)
+        width = len(lines[0])
+        for line in lines:
+            if len(line) != width:
+                raise ValueError("Поле должно быть прямоугольным")
+            if set(line) - {"0", "1"}:
+                raise ValueError("Поле должно содержать только 0 и 1")
+        life = GameOfLife((len(lines), width), randomize=False)
         life.curr_generation = [[int(char) for char in line] for line in lines]
         return life
 
@@ -98,4 +99,5 @@ class GameOfLife:
         """
         with pathlib.Path(filename).open("w", encoding="utf-8") as file:
             for row in self.curr_generation:
-                file.write("".join(str(value) for value in row) + "\n")
+                line = "".join(map(str, row))
+                file.write(f"{line}\n")
