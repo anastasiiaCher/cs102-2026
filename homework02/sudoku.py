@@ -1,5 +1,8 @@
 """Чтение, решение, проверка и генерация головоломок Судоку."""
 
+# Black в CI настроен на длину строки 120 символов.
+# pylint: disable=line-too-long
+
 import pathlib
 import random
 import typing as tp
@@ -27,11 +30,7 @@ def display(grid: tp.List[tp.List[str]]) -> None:
     width = 2
     line = "+".join(["-" * (width * 3)] * 3)
     for row in range(9):
-        print(
-            "".join(
-                grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)
-            )
-        )
+        print("".join(grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)))
         if str(row) in "25":
             print(line)
     print()
@@ -87,9 +86,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     row, col = pos
     block_row = 3 * (row // 3)
     block_col = 3 * (col // 3)
-    return [
-        grid[r][c] for r in range(block_row, block_row + 3) for c in range(block_col, block_col + 3)
-    ]
+    return [grid[r][c] for r in range(block_row, block_row + 3) for c in range(block_col, block_col + 3)]
 
 
 def find_empty_positions(
