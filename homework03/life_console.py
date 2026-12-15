@@ -23,7 +23,10 @@ class Console(UI):
         try:
             max_y, max_x = screen.getmaxyx()
             if self.life.rows + 2 > max_y or self.life.cols + 2 > max_x:
-                raise ValueError(f"Поле {self.life.rows}x{self.life.cols} не помещается " f"в терминал {max_y}x{max_x}")
+                raise ValueError(
+                    f"Поле {self.life.rows}x{self.life.cols} не помещается "
+                    f"в терминал {max_y}x{max_x}"
+                )
             curses.noecho()
             curses.cbreak()
             curses.curs_set(0)
@@ -43,7 +46,10 @@ class Console(UI):
                     paused = not paused
                 if not paused:
                     self.life.step()
-                    if self.life.is_max_generations_exceeded or not self.life.is_changing:
+                    if (
+                        self.life.is_max_generations_exceeded
+                        or not self.life.is_changing
+                    ):
                         win.timeout(-1)
                         win.getch()
                         running = False
