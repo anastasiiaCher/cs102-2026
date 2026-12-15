@@ -1,3 +1,5 @@
+"""Чтение, решение, проверка и генерация головоломок Судоку."""
+
 import pathlib
 import random
 import typing as tp
@@ -27,8 +29,7 @@ def display(grid: tp.List[tp.List[str]]) -> None:
     for row in range(9):
         print(
             "".join(
-                grid[row][col].center(width) + ("|" if str(col) in "25" else "")
-                for col in range(9)
+                grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)
             )
         )
         if str(row) in "25":
@@ -87,9 +88,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     block_row = 3 * (row // 3)
     block_col = 3 * (col // 3)
     return [
-        grid[r][c]
-        for r in range(block_row, block_row + 3)
-        for c in range(block_col, block_col + 3)
+        grid[r][c] for r in range(block_row, block_row + 3) for c in range(block_col, block_col + 3)
     ]
 
 
@@ -111,9 +110,7 @@ def find_empty_positions(
     return None
 
 
-def find_possible_values(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.Set[str]:
+def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.Set[str]:
     """Вернуть множество возможных значения для указанной позиции
     >>> grid = read_sudoku('puzzle1.txt')
     >>> values = find_possible_values(grid, (0,2))
@@ -123,9 +120,7 @@ def find_possible_values(
     >>> values == {'2', '5', '9'}
     True
     """
-    used_values = (
-        set(get_row(grid, pos)) | set(get_col(grid, pos)) | set(get_block(grid, pos))
-    )
+    used_values = set(get_row(grid, pos)) | set(get_col(grid, pos)) | set(get_block(grid, pos))
     return set("123456789") - used_values
 
 
