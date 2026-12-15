@@ -1,6 +1,6 @@
 import pygame
 from life import GameOfLife
-from pygame.locals import *
+from pygame.locals import KEYDOWN, MOUSEBUTTONDOWN, QUIT, K_SPACE
 from ui import UI
 
 
