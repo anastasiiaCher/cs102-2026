@@ -1,5 +1,6 @@
 import random
 import typing as tp
+import copy
 
 import pygame
 from pygame.locals import *
@@ -44,7 +45,7 @@ class GameOfLife:
         self.screen.fill(pygame.Color("white"))
 
         # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.grid = self.create_grid(randomize=True)
 
         running = True
         while running:
@@ -52,68 +53,73 @@ class GameOfLife:
                 if event.type == QUIT:
                     running = False
             self.draw_lines()
-
             # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
             # PUT YOUR CODE HERE
-
+            self.draw_grid()
+            self.grid = self.get_next_generation()
             pygame.display.flip()
             clock.tick(self.speed)
         pygame.quit()
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        """
-        Создание списка клеток.
-
-        Клетка считается живой, если ее значение равно 1, в противном случае клетка
-        считается мертвой, то есть, ее значение равно 0.
-
-        Parameters
-        ----------
-        randomize : bool
-            Если значение истина, то создается матрица, где каждая клетка может
-            быть равновероятно живой или мертвой, иначе все клетки создаются мертвыми.
-
-        Returns
-        ----------
-        out : Grid
-            Матрица клеток размером `cell_height` х `cell_width`.
-        """
-        pass
+        matrix = [[random.randint(0, randomize) for _ in range(0, self.cell_width)] for _ in range(0, self.cell_height)]
+        return matrix
 
     def draw_grid(self) -> None:
-        """
-        Отрисовка списка клеток с закрашиванием их в соответствующе цвета.
-        """
-        pass
+        colors = {1: "green", 0: "white"}
+        for i in range(self.cell_height):
+            for j in range(self.cell_width):
+                pygame.draw.rect(
+                    self.screen,
+                    pygame.Color(colors[self.grid[i][j]]),
+                    (
+                        j * self.cell_size,
+                        i * self.cell_size,
+                        self.cell_size,
+                        self.cell_size
+                    )
+                )
+                pygame.draw.rect(
+                    self.screen,
+                    pygame.Color("black"),
+                    (
+                        j * self.cell_size,
+                        i * self.cell_size,
+                        self.cell_size,
+                        self.cell_size
+                    ), 1
+                )
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        """
-        Вернуть список соседних клеток для клетки `cell`.
-
-        Соседними считаются клетки по горизонтали, вертикали и диагоналям,
-        то есть, во всех направлениях.
-
-        Parameters
-        ----------
-        cell : Cell
-            Клетка, для которой необходимо получить список соседей. Клетка
-            представлена кортежем, содержащим ее координаты на игровом поле.
-
-        Returns
-        ----------
-        out : Cells
-            Список соседних клеток.
-        """
-        pass
+        neighbors = []
+        directions = [
+        (-1, -1), (-1, 0), (-1, 1),
+        (0, -1),           (0, 1),
+        (1, -1),  (1, 0),  (1, 1)]    
+        for x, y in directions:
+            nx, ny = cell[0] + x, cell[1] + y
+            if 0 <= nx < self.cell_width and 0 <= ny < self.cell_height:
+                neighbors.append(self.grid[ny][nx])
+                
+        return neighbors
 
     def get_next_generation(self) -> Grid:
-        """
-        Получить следующее поколение клеток.
+        old_grid = self.grid
+        new_grid = copy.deepcopy(old_grid)
 
-        Returns
-        ----------
-        out : Grid
-            Новое поколение клеток.
-        """
-        pass
+        for i in range(self.cell_height):
+            for j in range(self.cell_width):
+                nbhd = self.get_neighbours((j, i))
+                cnt = sum(nbhd)
+
+                if old_grid[i][j] == 0:
+                    if cnt == 3:
+                        new_grid[i][j] = 1
+                else:
+                    if 2 <= cnt <= 3:
+                        new_grid[i][j] = 1
+                    else:
+                        new_grid[i][j] = 0
+
+        return new_grid

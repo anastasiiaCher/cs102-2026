@@ -1,7 +1,7 @@
 import pathlib
-import random
 import typing as tp
-
+import random
+import copy
 import pygame
 from pygame.locals import *
 
@@ -29,46 +29,67 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        # Copy from previous assignment
-        pass
+        matrix = [[random.randint(0, randomize) for _ in range(0, self.cols)] for _ in range(0, self.rows)]
+        return matrix
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        # Copy from previous assignment
-        pass
+        neighbors = []
+        directions = [
+            (-1, -1), (-1, 0), (-1, 1),
+            (0, -1), (0, 1),
+            (1, -1), (1, 0), (1, 1)]
+        for x, y in directions:
+            nx, ny = cell[0] + x, cell[1] + y
+            if 0 <= nx < self.cols and 0 <= ny < self.rows:
+                neighbors.append(self.curr_generation[ny][nx])
+
+        return neighbors
 
     def get_next_generation(self) -> Grid:
-        # Copy from previous assignment
-        pass
+        old_grid = self.curr_generation
+        new_grid = copy.deepcopy(old_grid)
+
+        for i in range(self.rows):
+            for j in range(self.cols):
+                nbhd = self.get_neighbours((j, i))
+                cnt = sum(nbhd)
+
+                if old_grid[i][j] == 0:
+                    if cnt == 3:
+                        new_grid[i][j] = 1
+                else:
+                    if 2 <= cnt <= 3:
+                        new_grid[i][j] = 1
+                    else:
+                        new_grid[i][j] = 0
+        return new_grid
 
     def step(self) -> None:
-        """
-        Выполнить один шаг игры.
-        """
-        pass
+        self.prev_generation = self.curr_generation
+        self.curr_generation = self.get_next_generation()
+        self.generations += 1
+
 
     @property
     def is_max_generations_exceeded(self) -> bool:
-        """
-        Не превысило ли текущее число поколений максимально допустимое.
-        """
-        pass
+        return self.generations > self.max_generations
 
     @property
     def is_changing(self) -> bool:
-        """
-        Изменилось ли состояние клеток с предыдущего шага.
-        """
-        pass
+        return self.curr_generation != self.prev_generation
 
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
-        """
-        Прочитать состояние клеток из указанного файла.
-        """
-        pass
+        with open(filename, "r") as file:
+            grid = []
+            for line in file:
+                grid.append(list(map(int, line.strip())))
+        game = GameOfLife((len(grid), len(grid[0])), randomize=False)
+        game.curr_generation = grid
+        game.prev_generation = copy.deepcopy(grid)
+        return game
 
     def save(self, filename: pathlib.Path) -> None:
-        """
-        Сохранить текущее состояние клеток в указанный файл.
-        """
-        pass
+        with open(filename, "w") as file:
+            for row in self.curr_generation:
+                file.write("".join(map(str, row)) + "\n")
