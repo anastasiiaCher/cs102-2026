@@ -27,30 +27,20 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        matrix = [
-            [random.randint(0, randomize) for _ in range(0, self.cols)]
-            for _ in range(0, self.rows)
-        ]
+        matrix = [[random.randint(0, randomize) for _ in range(0, self.cols)] for _ in range(0, self.rows)]
         return matrix
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        neighbors = []
-        directions = [
-            (-1, -1),
-            (-1, 0),
-            (-1, 1),
-            (0, -1),
-            (0, 1),
-            (1, -1),
-            (1, 0),
-            (1, 1),
-        ]
-        for x, y in directions:
-            nx, ny = cell[0] + x, cell[1] + y
-            if 0 <= nx < self.cols and 0 <= ny < self.rows:
-                neighbors.append(self.curr_generation[ny][nx])
-
-        return neighbors
+        row, col = cell
+        neighbours = []
+        for dr in (-1, 0, 1):
+            for dc in (-1, 0, 1):
+                if dr == 0 and dc == 0:
+                    continue
+                r, c = row + dr, col + dc
+                if 0 <= r < self.rows and 0 <= c < self.cols:
+                    neighbours.append(self.curr_generation[r][c])
+        return neighbours
 
     def get_next_generation(self) -> Grid:
         old_grid = self.curr_generation
@@ -58,7 +48,7 @@ class GameOfLife:
 
         for i in range(self.rows):
             for j in range(self.cols):
-                nbhd = self.get_neighbours((j, i))
+                nbhd = self.get_neighbours((i, j))
                 cnt = sum(nbhd)
 
                 if old_grid[i][j] == 0:
@@ -80,7 +70,7 @@ class GameOfLife:
     def is_max_generations_exceeded(self) -> bool:
         if self.max_generations is None:
             return False
-        return self.generations > self.max_generations
+        return self.generations >= self.max_generations
 
     @property
     def is_changing(self) -> bool:
