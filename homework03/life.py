@@ -30,10 +30,7 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        matrix = [
-            [random.randint(0, randomize) for _ in range(0, self.cols)]
-            for _ in range(0, self.rows)
-        ]
+        matrix = [[random.randint(0, randomize) for _ in range(0, self.cols)] for _ in range(0, self.rows)]
         return matrix
 
     def get_neighbours(self, cell: Cell) -> Cells:
