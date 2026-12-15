@@ -1,6 +1,6 @@
+import copy
 import random
 import typing as tp
-import copy
 
 import pygame
 from pygame.locals import *
@@ -31,14 +31,18 @@ class GameOfLife:
         self.speed = speed
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
+            )
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (0, y), (self.width, y)
+            )
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
@@ -63,7 +67,10 @@ class GameOfLife:
         pygame.quit()
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        matrix = [[random.randint(0, randomize) for _ in range(0, self.cell_width)] for _ in range(0, self.cell_height)]
+        matrix = [
+            [random.randint(0, randomize) for _ in range(0, self.cell_width)]
+            for _ in range(0, self.cell_height)
+        ]
         return matrix
 
     def draw_grid(self) -> None:
@@ -77,8 +84,8 @@ class GameOfLife:
                         j * self.cell_size,
                         i * self.cell_size,
                         self.cell_size,
-                        self.cell_size
-                    )
+                        self.cell_size,
+                    ),
                 )
                 pygame.draw.rect(
                     self.screen,
@@ -87,21 +94,28 @@ class GameOfLife:
                         j * self.cell_size,
                         i * self.cell_size,
                         self.cell_size,
-                        self.cell_size
-                    ), 1
+                        self.cell_size,
+                    ),
+                    1,
                 )
 
     def get_neighbours(self, cell: Cell) -> Cells:
         neighbors = []
         directions = [
-        (-1, -1), (-1, 0), (-1, 1),
-        (0, -1),           (0, 1),
-        (1, -1),  (1, 0),  (1, 1)]    
+            (-1, -1),
+            (-1, 0),
+            (-1, 1),
+            (0, -1),
+            (0, 1),
+            (1, -1),
+            (1, 0),
+            (1, 1),
+        ]
         for x, y in directions:
             nx, ny = cell[0] + x, cell[1] + y
             if 0 <= nx < self.cell_width and 0 <= ny < self.cell_height:
                 neighbors.append(self.grid[ny][nx])
-                
+
         return neighbors
 
     def get_next_generation(self) -> Grid:

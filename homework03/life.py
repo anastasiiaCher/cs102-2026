@@ -1,7 +1,8 @@
-import pathlib
-import typing as tp
-import random
 import copy
+import pathlib
+import random
+import typing as tp
+
 import pygame
 from pygame.locals import *
 
@@ -29,15 +30,24 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        matrix = [[random.randint(0, randomize) for _ in range(0, self.cols)] for _ in range(0, self.rows)]
+        matrix = [
+            [random.randint(0, randomize) for _ in range(0, self.cols)]
+            for _ in range(0, self.rows)
+        ]
         return matrix
 
     def get_neighbours(self, cell: Cell) -> Cells:
         neighbors = []
         directions = [
-            (-1, -1), (-1, 0), (-1, 1),
-            (0, -1), (0, 1),
-            (1, -1), (1, 0), (1, 1)]
+            (-1, -1),
+            (-1, 0),
+            (-1, 1),
+            (0, -1),
+            (0, 1),
+            (1, -1),
+            (1, 0),
+            (1, 1),
+        ]
         for x, y in directions:
             nx, ny = cell[0] + x, cell[1] + y
             if 0 <= nx < self.cols and 0 <= ny < self.rows:
@@ -68,7 +78,6 @@ class GameOfLife:
         self.prev_generation = self.curr_generation
         self.curr_generation = self.get_next_generation()
         self.generations += 1
-
 
     @property
     def is_max_generations_exceeded(self) -> bool:

@@ -9,11 +9,11 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         screen.box()
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         for i, row in enumerate(self.life.curr_generation):
             for j, cell in enumerate(row):
                 screen.addch(i + 1, j + 1, "*" if cell else " ")
@@ -46,7 +46,10 @@ class Console(UI):
                     paused = not paused
                 if not paused:
                     self.life.step()
-                    if self.life.is_max_generations_exceeded or not self.life.is_changing:
+                    if (
+                        self.life.is_max_generations_exceeded
+                        or not self.life.is_changing
+                    ):
                         win.timeout(-1)
                         win.getch()
                         running = False
