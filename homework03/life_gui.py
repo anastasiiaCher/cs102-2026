@@ -35,7 +35,18 @@ class GUI(UI):
 
     def draw_grid(self) -> None:
         # Copy from previous assignment
-        pass
+        for i in range(self.life.rows):
+            for j in range(self.life.cols):
+
+                if self.life.curr_generation[i][j] == 1:
+                    color = pygame.Color("green")
+                else:
+                    color = pygame.Color("white")
+
+                x = j * self.cell_size
+                y = i * self.cell_size
+                pygame.draw.rect(self.screen, color, (x, y, self.cell_size, self.cell_size))
+
 
     def run(self) -> None:
         # Copy from previous assignment
