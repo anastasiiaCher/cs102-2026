@@ -66,6 +66,15 @@ class GUI(UI):
                 elif event.type == KEYDOWN and event.key == K_SPACE:
                     paused = not paused
 
+                elif event.type == MOUSEBUTTONDOWN and paused and event.button == 1:
+
+                    x, y = event.pos
+
+                    i = y // self.cell_size
+                    j = x // self.cell_size
+
+                    self.life.curr_generation[i][j] = 1 - self.life.curr_generation[i][j]
+
             self.draw_grid()
             self.draw_lines()
 
