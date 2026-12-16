@@ -10,11 +10,19 @@ class Console(UI):
 
     def draw_borders(self, screen) -> None:
         """ Отобразить рамку. """
-        pass
+        screen.border()
 
     def draw_grid(self, screen) -> None:
         """ Отобразить состояние клеток. """
-        pass
+        for i in range(self.life.rows):
+            for j in range(self.life.cols):
+
+                if self.life.curr_generation[i][j] == 1:
+                    symbol = "#"
+                else:
+                    symbol = " "
+
+                screen.addstr(i + 1, j + 1, symbol)
 
     def run(self) -> None:
         screen = curses.initscr()
