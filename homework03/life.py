@@ -126,7 +126,35 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        pass
+        # Открываем файл и читаем строки
+        with open(filename, "r") as file:
+            lines = file.readlines()
+
+        # Создаём пустую матрицу
+        grid = []
+
+        # Перебираем строки файла
+        for line in lines:
+            if line.strip() == "":
+                continue
+            row = []
+
+            # Перебираем символы строки
+            for char in line.strip():
+                # Преобразуем символ в число
+                row.append(int(char))
+
+            # Добавляем готовую строку в матрицу
+            grid.append(row)
+
+        rows = len(grid)
+        cols = len(grid[0])
+
+        game = GameOfLife((rows, cols), randomize=False)
+
+        game.curr_generation = grid
+
+        return game
 
     def save(self, filename: pathlib.Path) -> None:
         """
