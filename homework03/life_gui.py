@@ -50,4 +50,28 @@ class GUI(UI):
 
     def run(self) -> None:
         # Copy from previous assignment
-        pass
+        pygame.init()
+        clock = pygame.time.Clock()
+        pygame.display.set_caption("Game of Life")
+        self.screen.fill(pygame.Color("white"))
+
+        running = True
+
+        while running:
+            for event in pygame.event.get():
+                if event.type == QUIT:
+                    running = False
+
+            self.draw_grid()
+            self.draw_lines()
+
+            pygame.display.flip()
+
+            # Проверяем условия смены поколений
+            if self.life.is_changing and not self.life.is_max_generations_exceeded:
+                self.life.step()
+
+            # Ограничиваем частоту кадров
+            clock.tick(self.speed)
+
+        pygame.quit()
