@@ -26,5 +26,44 @@ class Console(UI):
 
     def run(self) -> None:
         screen = curses.initscr()
-        # PUT YOUR CODE HERE
-        curses.endwin()
+
+        try:
+            curses.noecho()
+            curses.cbreak()
+            screen.timeout(200)
+
+            while True:
+                # Очищаем экран
+                screen.clear()
+
+                # Отрисовываем рамку
+                self.draw_borders(screen)
+
+                # Отрисовываем клетки
+                self.draw_grid(screen)
+
+                # Обновляем экран
+                screen.refresh()
+
+                # Получаем нажатую клавишу
+                key = screen.getch()
+
+                # Завершаем игру при нажатии q
+                if key == ord("q"):
+                    break
+
+                # Проверяем условия завершения игры
+                if not self.life.is_changing or self.life.is_max_generations_exceeded:
+                    break
+
+                # Переходим к следующему поколению
+                self.life.step()
+
+        finally:
+            curses.endwin()
+
+
+if __name__ == "__main__":
+    game = GameOfLife((15, 40), max_generations=100)
+    console = Console(game)
+    console.run()
