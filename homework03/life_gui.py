@@ -56,11 +56,15 @@ class GUI(UI):
         self.screen.fill(pygame.Color("white"))
 
         running = True
+        paused = False
 
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
+
+                elif event.type == KEYDOWN and event.key == K_SPACE:
+                    paused = not paused
 
             self.draw_grid()
             self.draw_lines()
@@ -68,10 +72,16 @@ class GUI(UI):
             pygame.display.flip()
 
             # Проверяем условия смены поколений
-            if self.life.is_changing and not self.life.is_max_generations_exceeded:
+            if not paused and self.life.is_changing and not self.life.is_max_generations_exceeded:
                 self.life.step()
 
             # Ограничиваем частоту кадров
             clock.tick(self.speed)
 
         pygame.quit()
+
+
+if __name__ == "__main__":
+    game = GameOfLife((24, 32))
+    gui = GUI(game, cell_size=20, speed=5)
+    gui.run()
