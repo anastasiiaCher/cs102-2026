@@ -55,3 +55,6 @@ class Console(UI):
                 self.life.step()
         finally:
             curses.endwin()
+if __name__ == "__main__":
+    life = GameOfLife((20, 60), randomize=True, max_generations=50)
+    Console(life).run()
