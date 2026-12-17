@@ -1,15 +1,19 @@
 import pathlib
 import random
-from typing import List, Optional, Tuple
+import typing as tp
 
-Grid = List[List[int]]
-Cell = Tuple[int, int]
-Cells = List[int]
+Cell = tp.Tuple[int, int]
+Cells = tp.List[int]
+Grid = tp.List[Cells]
 
 
 class GameOfLife:
-
-    def __init__(self, size: Tuple[int, int], randomize: bool = True, max_generations: Optional[int] = None) -> None:
+    def __init__(
+        self,
+        size: tp.Tuple[int, int],
+        randomize: bool = True,
+        max_generations: tp.Optional[float] = float("inf"),
+    ) -> None:
         self.rows, self.cols = size
         self.prev_generation = self.create_grid()
         self.curr_generation = self.create_grid(randomize=randomize)
@@ -56,13 +60,13 @@ class GameOfLife:
 
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
-        with open(filename) as f:
+        with open(filename, encoding="utf-8") as f:
             grid = [[int(ch) for ch in line.strip()] for line in f if line.strip()]
         life = GameOfLife((len(grid), len(grid[0])), randomize=False)
         life.curr_generation = grid
         return life
 
     def save(self, filename: pathlib.Path) -> None:
-        with open(filename, "w") as f:
+        with open(filename, "w", encoding="utf-8") as f:
             for row in self.curr_generation:
                 f.write("".join(str(cell) for cell in row) + "\n")

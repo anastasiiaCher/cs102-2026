@@ -5,8 +5,11 @@ from ui import UI
 
 
 class Console(UI):
+    def __init__(self, life: GameOfLife) -> None:
+        super().__init__(life)
 
     def draw_borders(self, screen) -> None:
+        """Отобразить рамку."""
         line = "+" + "-" * self.life.cols + "+"
         screen.addstr(0, 0, line)
         for row in range(self.life.rows):
@@ -15,6 +18,7 @@ class Console(UI):
         screen.addstr(self.life.rows + 1, 0, line)
 
     def draw_grid(self, screen) -> None:
+        """Отобразить состояние клеток."""
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 char = "*" if self.life.curr_generation[row][col] == 1 else " "
@@ -24,7 +28,7 @@ class Console(UI):
         screen = curses.initscr()
         curses.noecho()
         curses.cbreak()
-        screen.timeout(200)  # ждём клавишу 200 мс, это и скорость игры
+        screen.timeout(200)
         try:
             while True:
                 screen.erase()
@@ -44,6 +48,5 @@ class Console(UI):
 
 
 if __name__ == "__main__":
-    life = GameOfLife((20, 60), max_generations=50)
-    ui = Console(life)
+    ui = Console(GameOfLife((20, 60), max_generations=50))
     ui.run()

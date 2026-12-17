@@ -5,7 +5,6 @@ from ui import UI
 
 
 class GUI(UI):
-
     def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
         super().__init__(life)
         self.cell_size = cell_size
@@ -23,17 +22,16 @@ class GUI(UI):
     def draw_grid(self) -> None:
         for row in range(self.life.rows):
             for col in range(self.life.cols):
-                alive = self.life.curr_generation[row][col] == 1
-                color = pygame.Color("green" if alive else "white")
+                color = pygame.Color("green" if self.life.curr_generation[row][col] == 1 else "white")
                 rect = (col * self.cell_size, row * self.cell_size, self.cell_size, self.cell_size)
                 pygame.draw.rect(self.screen, color, rect)
 
-    def toggle_cell(self, pos) -> None:
+    def toggle_cell(self, pos: tuple) -> None:
         x, y = pos
         col = x // self.cell_size
         row = y // self.cell_size
         self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
-        # чтобы после правки игра снова считалась меняющейся
+        # после правки игра снова считается меняющейся
         self.life.prev_generation = self.life.create_grid()
 
     def run(self) -> None:
@@ -62,6 +60,5 @@ class GUI(UI):
 
 
 if __name__ == "__main__":
-    life = GameOfLife((24, 32))
-    ui = GUI(life, cell_size=20)
+    ui = GUI(GameOfLife((24, 32)), cell_size=20)
     ui.run()
