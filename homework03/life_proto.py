@@ -6,7 +6,7 @@ from pygame.locals import *
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[Cell]
-Grid = tp.List[Cells]
+Grid = tp.List[tp.List[int]]
 
 
 class GameOfLife:
