@@ -29,20 +29,22 @@ class Console(UI):
         screen.keypad(True)  # Включить спецклавиши
 
         try:
-            while self.life.is_changing and not self.life.is_max_generations_exceeded:
+            while True:
                 screen.clear()
                 self.draw_borders(screen)
                 self.draw_grid(screen)
                 screen.refresh()
 
+                # Проверяем условия завершения игры после отрисовки
+                if not self.life.is_changing or self.life.is_max_generations_exceeded:
+                    break
+
                 # Проверяем, нажата ли клавиша
                 key = screen.getch()
-                if key == ord("q") or key == ord("Q") or key == 27:  # 27 - это ESC
+                if key == ord("q") or key == ord("Q") or key == 27:  # 27 — это ESC
                     break  # Выходим из цикла
 
                 self.life.step()
                 curses.napms(200)  # Пауза 200 мс
         finally:
             curses.endwin()  # Возвращаем терминал в нормальное состояние
-
-

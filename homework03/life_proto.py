@@ -49,10 +49,9 @@ class GameOfLife:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
-            self.draw_lines()
 
             self.draw_grid()
-
+            self.draw_lines()
 
             # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
@@ -179,5 +178,6 @@ class GameOfLife:
             new_grid.append(new_row)
         return new_grid
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     GameOfLife().run()

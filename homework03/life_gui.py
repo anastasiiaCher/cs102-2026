@@ -1,6 +1,7 @@
 import pygame
-from life import GameOfLife
 from pygame.locals import K_SPACE, KEYDOWN, MOUSEBUTTONDOWN, QUIT
+
+from life import GameOfLife
 from ui import UI
 
 # pylint: disable=no-member, no-name-in-module
@@ -76,7 +77,7 @@ class GUI(UI):
                             self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
 
             # Логика игры (только если не на паузе)
-            if not self.paused:
+            if not self.paused and self.life.is_changing and not self.life.is_max_generations_exceeded:
                 self.life.step()
 
             # Отрисовка
