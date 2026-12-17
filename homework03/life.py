@@ -126,7 +126,7 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        grid = []
+        grid: Grid = []
 
         with open(filename, "r") as file:
             for line in file:
