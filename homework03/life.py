@@ -72,6 +72,8 @@ class GameOfLife:
         """
         lines = pathlib.Path(filename).read_text(encoding="utf-8").strip().splitlines()
         grid = [[int(cell) for cell in line] for line in lines]
+        if not grid:
+            raise ValueError("Файл пуст")
         life = GameOfLife((len(grid), len(grid[0])), randomize=False)
         life.curr_generation = grid
         return life
