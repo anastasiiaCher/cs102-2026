@@ -126,32 +126,41 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        # Открываем файл и читаем строки
-        with open(filename, "r") as file:
-            lines = file.readlines()
-
-        # Создаём пустую матрицу
         grid = []
 
-        # Перебираем строки файла
-        for line in lines:
-            if line.strip() == "":
-                continue
-            row = []
+        with open(filename, "r") as file:
+            for line in file:
+                row = []
 
-            # Перебираем символы строки
-            for char in line.strip():
-                # Преобразуем символ в число
-                row.append(int(char))
+                for char in line:
+                    # Пропускаем пробельные символы
+                    if char.isspace():
+                        continue
 
-            # Добавляем готовую строку в матрицу
-            grid.append(row)
+                    # Проверяем допустимые значения клеток
+                    if char not in "01":
+                        raise ValueError("Допустимы только 0 и 1")
+
+                    row.append(int(char))
+
+                # Пропускаем пустые строки
+                if not row:
+                    continue
+
+                # Проверяем длину строки
+                if grid and len(row) != len(grid[0]):
+                    raise ValueError("Все строки должны быть одинаковой длины")
+
+                grid.append(row)
+
+        # Проверяем, не пустой ли файл
+        if not grid:
+            raise ValueError("В файле нет клеток")
 
         rows = len(grid)
         cols = len(grid[0])
 
         game = GameOfLife((rows, cols), randomize=False)
-
         game.curr_generation = grid
 
         return game
