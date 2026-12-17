@@ -44,3 +44,5 @@ class Console(UI):
                 curses.napms(200)  # Пауза 200 мс
         finally:
             curses.endwin()  # Возвращаем терминал в нормальное состояние
+
+

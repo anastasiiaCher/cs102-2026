@@ -17,7 +17,6 @@ class GUI(UI):
         self.height = self.life.rows * self.cell_size
         self.screen = pygame.display.set_mode((self.width, self.height))
 
-        # ВОТ ЭТА СТРОКА НУЖНА:
         self.paused = False
 
     def draw_lines(self) -> None:

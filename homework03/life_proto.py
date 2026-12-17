@@ -42,8 +42,7 @@ class GameOfLife:
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
 
-        # Создание списка клеток
-        # PUT YOUR CODE HERE
+        self.grid = self.create_grid(randomize=True)
 
         running = True
         while running:
@@ -53,9 +52,11 @@ class GameOfLife:
             self.draw_lines()
 
             self.draw_grid()
+
+
             # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
-            # PUT YOUR CODE HERE
+            self.grid = self.get_next_generation()
 
             pygame.display.flip()
             clock.tick(self.speed)
@@ -177,3 +178,6 @@ class GameOfLife:
                         new_row.append(0)
             new_grid.append(new_row)
         return new_grid
+
+if __name__ == '__main__':
+    GameOfLife().run()
