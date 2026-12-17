@@ -1,4 +1,3 @@
-
 import curses
 
 from life import GameOfLife
@@ -40,10 +39,7 @@ class Console(UI):
             screen.keypad(True)
             screen.timeout(300)
 
-            while (
-                not self.life.is_max_generations_exceeded
-                and self.life.is_changing
-            ):
+            while not self.life.is_max_generations_exceeded and self.life.is_changing:
                 screen.erase()
 
                 self.draw_borders(screen)

@@ -1,4 +1,3 @@
-
 import pathlib
 import random
 import typing as tp
@@ -89,9 +88,7 @@ class GameOfLife:
 
     def step(self) -> None:
         """Выполнить один шаг игры."""
-        self.prev_generation = [
-            row[:] for row in self.curr_generation
-        ]
+        self.prev_generation = [row[:] for row in self.curr_generation]
 
         self.curr_generation = self.get_next_generation()
         self.generations += 1
@@ -99,10 +96,7 @@ class GameOfLife:
     @property
     def is_max_generations_exceeded(self) -> bool:
         """Проверить, достигнуто ли максимальное число поколений."""
-        return (
-            self.max_generations is not None
-            and self.generations >= self.max_generations
-        )
+        return self.max_generations is not None and self.generations >= self.max_generations
 
     @property
     def is_changing(self) -> bool:
@@ -113,11 +107,7 @@ class GameOfLife:
     def from_file(filename: pathlib.Path) -> "GameOfLife":
         """Прочитать состояние клеток из файла."""
         with pathlib.Path(filename).open("r", encoding="utf-8") as file:
-            grid = [
-                [int(cell) for cell in line.strip()]
-                for line in file
-                if line.strip()
-            ]
+            grid = [[int(cell) for cell in line.strip()] for line in file if line.strip()]
 
         if not grid or not grid[0]:
             raise ValueError("Файл не содержит игрового поля")
@@ -125,10 +115,7 @@ class GameOfLife:
         if any(len(row) != len(grid[0]) for row in grid):
             raise ValueError("Строки игрового поля имеют разную длину")
 
-        game = GameOfLife(
-            (len(grid), len(grid[0])),
-            randomize=False
-        )
+        game = GameOfLife((len(grid), len(grid[0])), randomize=False)
 
         game.curr_generation = grid
         return game

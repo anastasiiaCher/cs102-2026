@@ -4,9 +4,7 @@ from ui import UI
 
 
 class GUI(UI):
-    def __init__(
-        self, life: GameOfLife, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
         super().__init__(life)
         self.cell_size = cell_size
         self.speed = speed
@@ -59,9 +57,7 @@ class GUI(UI):
         """Запустить графическую версию игры."""
         pygame.init()
 
-        self.screen = pygame.display.set_mode(
-            (self.width, self.height)
-        )
+        self.screen = pygame.display.set_mode((self.width, self.height))
         pygame.display.set_caption("Game of Life")
 
         clock = pygame.time.Clock()
@@ -79,37 +75,22 @@ class GUI(UI):
                     elif event.key == pygame.K_SPACE:
                         self.paused = not self.paused
 
-                elif (
-                    event.type == pygame.MOUSEBUTTONDOWN
-                    and event.button == 1
-                    and self.paused
-                ):
+                elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1 and self.paused:
                     x, y = event.pos
 
                     col = x // self.cell_size
                     row = y // self.cell_size
 
-                    if (
-                        row < self.life.rows
-                        and col < self.life.cols
-                    ):
-                        self.life.curr_generation[row][col] = (
-                            1 - self.life.curr_generation[row][col]
-                        )
+                    if row < self.life.rows and col < self.life.cols:
+                        self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
 
-            if (
-                not self.paused
-                and not self.life.is_max_generations_exceeded
-                and self.life.is_changing
-            ):
+            if not self.paused and not self.life.is_max_generations_exceeded and self.life.is_changing:
                 self.life.step()
 
             self.draw_grid()
 
             if self.paused:
-                pygame.display.set_caption(
-                    "Game of Life - Paused"
-                )
+                pygame.display.set_caption("Game of Life - Paused")
             else:
                 pygame.display.set_caption("Game of Life")
 
