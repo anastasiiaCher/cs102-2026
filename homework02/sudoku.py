@@ -1,5 +1,8 @@
 import pathlib
 import typing as tp
+import random
+
+
 
 T = tp.TypeVar("T")
 
@@ -148,13 +151,46 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
     >>> solve(grid)
     [['5', '3', '4', '6', '7', '8', '9', '1', '2'], ['6', '7', '2', '1', '9', '5', '3', '4', '8'], ['1', '9', '8', '3', '4', '2', '5', '6', '7'], ['8', '5', '9', '7', '6', '1', '4', '2', '3'], ['4', '2', '6', '8', '5', '3', '7', '9', '1'], ['7', '1', '3', '9', '2', '4', '8', '5', '6'], ['9', '6', '1', '5', '3', '7', '2', '8', '4'], ['2', '8', '7', '4', '1', '9', '6', '3', '5'], ['3', '4', '5', '2', '8', '6', '1', '7', '9']]
     """
-    pass
+    pos = find_empty_positions(grid)
+
+    if pos is None:
+        return grid
+
+    row, col = pos
+
+    values = find_possible_values(grid, pos)
+
+    for value in values:
+        grid[row][col] = value
+
+        result = solve(grid)
+
+        if result is not None:
+            return result
+
+        grid[row][col] = "."
+
+    return None
 
 
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
     """ Если решение solution верно, то вернуть True, в противном случае False """
     # TODO: Add doctests with bad puzzles
-    pass
+    values = set("123456789")
+
+    for i in range(9):
+        if set(get_row(solution, (i, 0))) != values:
+            return False
+
+        if set(get_col(solution, (0, i))) != values:
+            return False
+
+    for i in range(0, 9, 3):
+        for j in range(0, 9, 3):
+            if set(get_block(solution, (i, j))) != values:
+                return False
+
+    return True
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
@@ -178,7 +214,23 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     >>> check_solution(solution)
     True
     """
-    pass
+    grid = []
+
+    for i in range(9):
+        grid.append(["."] * 9)
+
+    grid = solve(grid)
+
+    N = max(0, min(N, 81))
+
+    positions = random.sample(range(81), 81 - N)
+
+    for pos in positions:
+        row = pos // 9
+        col = pos % 9
+        grid[row][col] = "."
+
+    return grid
 
 
 if __name__ == "__main__":
