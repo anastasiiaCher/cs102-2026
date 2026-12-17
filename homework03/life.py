@@ -1,0 +1,68 @@
+import pathlib
+import random
+from typing import List, Optional, Tuple
+
+Grid = List[List[int]]
+Cell = Tuple[int, int]
+Cells = List[int]
+
+
+class GameOfLife:
+
+    def __init__(self, size: Tuple[int, int], randomize: bool = True, max_generations: Optional[int] = None) -> None:
+        self.rows, self.cols = size
+        self.prev_generation = self.create_grid()
+        self.curr_generation = self.create_grid(randomize=randomize)
+        self.max_generations = max_generations
+        self.generations = 1
+
+    def create_grid(self, randomize: bool = False) -> Grid:
+        return [[random.randint(0, 1) if randomize else 0 for _ in range(self.cols)] for _ in range(self.rows)]
+
+    def get_neighbours(self, cell: Cell) -> Cells:
+        row, col = cell
+        neighbours = []
+        for i in range(row - 1, row + 2):
+            for j in range(col - 1, col + 2):
+                if (i, j) == (row, col):
+                    continue
+                if 0 <= i < self.rows and 0 <= j < self.cols:
+                    neighbours.append(self.curr_generation[i][j])
+        return neighbours
+
+    def get_next_generation(self) -> Grid:
+        new_grid = self.create_grid()
+        for row in range(self.rows):
+            for col in range(self.cols):
+                alive = sum(self.get_neighbours((row, col)))
+                if alive == 3 or (alive == 2 and self.curr_generation[row][col] == 1):
+                    new_grid[row][col] = 1
+        return new_grid
+
+    def step(self) -> None:
+        self.prev_generation = self.curr_generation
+        self.curr_generation = self.get_next_generation()
+        self.generations += 1
+
+    @property
+    def is_max_generations_exceeded(self) -> bool:
+        if self.max_generations is None:
+            return False
+        return self.generations >= self.max_generations
+
+    @property
+    def is_changing(self) -> bool:
+        return self.prev_generation != self.curr_generation
+
+    @staticmethod
+    def from_file(filename: pathlib.Path) -> "GameOfLife":
+        with open(filename) as f:
+            grid = [[int(ch) for ch in line.strip()] for line in f if line.strip()]
+        life = GameOfLife((len(grid), len(grid[0])), randomize=False)
+        life.curr_generation = grid
+        return life
+
+    def save(self, filename: pathlib.Path) -> None:
+        with open(filename, "w") as f:
+            for row in self.curr_generation:
+                f.write("".join(str(cell) for cell in row) + "\n")
