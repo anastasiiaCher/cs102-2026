@@ -2,7 +2,7 @@ import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
+from pygame.locals import QUIT
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -10,7 +10,13 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
+    def __init__(
+        self,
+        width: int = 640,
+        height: int = 480,
+        cell_size: int = 10,
+        speed: int = 10,
+    ) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -26,13 +32,24 @@ class GameOfLife:
 
         # Скорость протекания игры
         self.speed = speed
+        self.grid: Grid = self.create_grid()
 
     def draw_lines(self) -> None:
         """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
+            pygame.draw.line(
+                self.screen,
+                pygame.Color("black"),
+                (x, 0),
+                (x, self.height),
+            )
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
+            pygame.draw.line(
+                self.screen,
+                pygame.Color("black"),
+                (0, y),
+                (self.width, y),
+            )
 
     def run(self) -> None:
         """Запустить игру"""
@@ -78,9 +95,12 @@ class GameOfLife:
             Матрица клеток размером `cell_height` х `cell_width`.
         """
         if randomize:
-            grid = [[random.randint(0, 1) for j in range(self.cell_width)] for i in range(self.cell_height)]
+            grid = [
+                [random.randint(0, 1) for _ in range(self.cell_width)]
+                for _ in range(self.cell_height)
+            ]
         else:
-            grid = [[0 for j in range(self.cell_width)] for i in range(self.cell_height)]
+            grid = [[0] * self.cell_width for _ in range(self.cell_height)]
         return grid
 
     def draw_grid(self) -> None:
@@ -95,7 +115,11 @@ class GameOfLife:
                     color = pygame.Color("green")
                 else:
                     color = pygame.Color("white")
-                pygame.draw.rect(self.screen, color, (x, y, self.cell_size, self.cell_size))
+                pygame.draw.rect(
+                    self.screen,
+                    color,
+                    (x, y, self.cell_size, self.cell_size),
+                )
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -124,9 +148,11 @@ class GameOfLife:
                     continue
                 new_i = i + i_shift
                 new_j = j + j_shift
-
-                if 0 <= new_i < self.cell_height and 0 <= new_j < self.cell_width:
-                    found_neighbours.append(self.grid[new_i][new_j])
+                if not (0 <= new_i < self.cell_height):
+                    continue
+                if not (0 <= new_j < self.cell_width):
+                    continue
+                found_neighbours.append(self.grid[new_i][new_j])
         return found_neighbours
 
     def get_next_generation(self) -> Grid:

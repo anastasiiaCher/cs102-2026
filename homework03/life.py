@@ -26,15 +26,16 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-
         if randomize:
-            grid = [[random.randint(0, 1) for j in range(self.cols)] for i in range(self.rows)]
+            grid = [
+                [random.randint(0, 1) for _ in range(self.cols)]
+                for _ in range(self.rows)
+            ]
         else:
-            grid = [[0 for j in range(self.cols)] for i in range(self.rows)]
+            grid = [[0 for _ in range(self.cols)] for _ in range(self.rows)]
         return grid
 
     def get_neighbours(self, cell: Cell) -> Cells:
-
         i, j = cell
         found_neighbours = []
 
@@ -50,7 +51,6 @@ class GameOfLife:
         return found_neighbours
 
     def get_next_generation(self) -> Grid:
-
         new_grid = self.create_grid()
 
         for i in range(self.rows):
@@ -79,7 +79,10 @@ class GameOfLife:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
-        return self.max_generations is not None and self.generations >= self.max_generations
+        return (
+            self.max_generations is not None
+            and self.generations >= self.max_generations
+        )
 
     @property
     def is_changing(self) -> bool:
@@ -93,14 +96,12 @@ class GameOfLife:
         """
         Прочитать состояние клеток из указанного файла.
         """
-        with open(filename, "r") as f:
+        with open(filename, "r", encoding="utf-8") as f:
             grid_parts = f.readlines()
-
             grid = []
 
             for line in grid_parts:
                 line = line.strip()
-
                 if not line:
                     continue
 
@@ -117,7 +118,7 @@ class GameOfLife:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        with open(filename, "w") as f:
+        with open(filename, "w", encoding="utf-8") as f:
             for row in self.curr_generation:
                 gen_part = "".join(map(str, row))
                 f.write(gen_part + "\n")
