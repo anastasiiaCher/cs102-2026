@@ -95,10 +95,10 @@ class GameOfLife:
             Матрица клеток размером `cell_height` х `cell_width`.
         """
         if randomize:
-            grid = [
-                [random.randint(0, 1) for _ in range(self.cell_width)]
-                for _ in range(self.cell_height)
-            ]
+            grid = []
+            for _ in range(self.cell_height):
+                row = [random.randint(0, 1) for _ in range(self.cell_width)]
+                grid.append(row)
         else:
             grid = [[0] * self.cell_width for _ in range(self.cell_height)]
         return grid

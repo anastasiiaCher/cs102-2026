@@ -27,10 +27,10 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         if randomize:
-            grid = [
-                [random.randint(0, 1) for _ in range(self.cols)]
-                for _ in range(self.rows)
-            ]
+            grid = []
+            for _ in range(self.rows):
+                row = [random.randint(0, 1) for _ in range(self.cols)]
+                grid.append(row)
         else:
             grid = [[0 for _ in range(self.cols)] for _ in range(self.rows)]
         return grid
@@ -79,10 +79,10 @@ class GameOfLife:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
-        return (
-            self.max_generations is not None
-            and self.generations >= self.max_generations
-        )
+        if self.max_generations is None:
+            return False
+
+        return self.generations >= self.max_generations
 
     @property
     def is_changing(self) -> bool:
