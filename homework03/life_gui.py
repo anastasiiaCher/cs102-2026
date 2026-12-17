@@ -24,14 +24,12 @@ class GUI(UI):
         # Создаём окно
         self.screen = pygame.display.set_mode(self.screen_size)
 
-
     def draw_lines(self) -> None:
         # Copy from previous assignment
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
-
 
     def draw_grid(self) -> None:
         # Copy from previous assignment
@@ -46,7 +44,6 @@ class GUI(UI):
                 x = j * self.cell_size
                 y = i * self.cell_size
                 pygame.draw.rect(self.screen, color, (x, y, self.cell_size, self.cell_size))
-
 
     def run(self) -> None:
         # Copy from previous assignment
