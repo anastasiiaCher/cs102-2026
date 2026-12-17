@@ -74,7 +74,10 @@ class Console(UI):
 
                 if not paused:
                     self.life.step()
-                    if self.life.is_max_generations_exceeded or not self.life.is_changing:
+                    if (
+                        self.life.is_max_generations_exceeded
+                        or not self.life.is_changing
+                    ):
                         break
         finally:
             curses.curs_set(1)
