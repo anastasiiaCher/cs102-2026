@@ -10,9 +10,7 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -35,13 +33,9 @@ class GameOfLife:
     def draw_lines(self) -> None:
         """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (0, y), (self.width, y)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def run(self) -> None:
         """Запустить игру"""
@@ -79,11 +73,7 @@ class GameOfLife:
         """Отрисовка списка клеток с закрашиванием их в соответствующе цвета"""
         for row in range(self.cell_height):
             for col in range(self.cell_width):
-                color = (
-                    pygame.Color("green")
-                    if self.grid[row][col]
-                    else pygame.Color("white")
-                )
+                color = pygame.Color("green") if self.grid[row][col] else pygame.Color("white")
                 rect = pygame.Rect(
                     col * self.cell_size,
                     row * self.cell_size,
@@ -110,9 +100,7 @@ class GameOfLife:
         new_grid = [[0] * self.cell_width for _ in range(self.cell_height)]
         for row in range(self.cell_height):
             for col in range(self.cell_width):
-                alive_neighbours = sum(
-                    self.grid[r][c] for r, c in self.get_neighbours((row, col))
-                )
+                alive_neighbours = sum(self.grid[r][c] for r, c in self.get_neighbours((row, col)))
                 if self.grid[row][col] == 1:
                     new_grid[row][col] = 1 if alive_neighbours in (2, 3) else 0
                 else:

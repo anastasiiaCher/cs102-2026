@@ -60,10 +60,7 @@ class GameOfLife:
 
         for row in range(self.rows):
             for col in range(self.cols):
-                alive_neighbours = sum(
-                    self.curr_generation[r][c]
-                    for r, c in self.get_neighbours((row, col))
-                )
+                alive_neighbours = sum(self.curr_generation[r][c] for r, c in self.get_neighbours((row, col)))
 
                 if self.curr_generation[row][col] == 1:
                     new_grid[row][col] = 1 if alive_neighbours in (2, 3) else 0

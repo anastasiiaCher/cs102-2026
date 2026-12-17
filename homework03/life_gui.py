@@ -23,9 +23,7 @@ class GUI(UI):
         self.paused = False
         self._last_painted_cell: tp.Optional[tp.Tuple[int, int]] = None
 
-    def _cell_from_pos(
-        self, pos: tp.Tuple[int, int]
-    ) -> tp.Optional[tp.Tuple[int, int]]:
+    def _cell_from_pos(self, pos: tp.Tuple[int, int]) -> tp.Optional[tp.Tuple[int, int]]:
         """Вернуть (row, col) по координатам мыши или None."""
         x, y = pos
         col = x // self.cell_size
@@ -47,23 +45,15 @@ class GUI(UI):
 
     def draw_lines(self) -> None:
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
 
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(
-                self.screen, pygame.Color("black"), (0, y), (self.width, y)
-            )
+            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
         for row in range(self.life.rows):
             for col in range(self.life.cols):
-                color = (
-                    pygame.Color("green")
-                    if self.life.curr_generation[row][col]
-                    else pygame.Color("white")
-                )
+                color = pygame.Color("green") if self.life.curr_generation[row][col] else pygame.Color("white")
 
                 rect = pygame.Rect(
                     col * self.cell_size,
