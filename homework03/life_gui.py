@@ -12,7 +12,7 @@ class GUI(UI):
         self.width = self.life.cols * self.cell_size
         self.height = self.life.rows * self.cell_size
 
-        self.screen = None
+        self.screen = pygame.Surface((self.width, self.height))
         self.paused = False
 
     def draw_lines(self) -> None:
