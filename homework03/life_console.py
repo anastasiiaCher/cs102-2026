@@ -9,14 +9,14 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку """
+        """Отобразить рамку"""
         try:
             screen.border()
         except curses.error:
             pass
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток """
+        """Отобразить состояние клеток"""
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 char = "#" if self.life.curr_generation[row][col] else " "
@@ -31,7 +31,7 @@ class Console(UI):
         curses.cbreak()
         screen.keypad(True)
         screen.timeout(100)
-        
+
         try:
             curses.curs_set(0)
         except curses.error:
@@ -55,6 +55,8 @@ class Console(UI):
                 self.life.step()
         finally:
             curses.endwin()
+
+
 if __name__ == "__main__":
     life = GameOfLife((20, 60), randomize=True, max_generations=50)
     Console(life).run()

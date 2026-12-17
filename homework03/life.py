@@ -109,10 +109,7 @@ class GameOfLife:
 
         size = (len(lines), len(lines[0]))
         life = GameOfLife(size, randomize=False)
-        life.curr_generation = [
-            [int(char) for char in line]
-            for line in lines
-        ]
+        life.curr_generation = [[int(char) for char in line] for line in lines]
         return life
 
     def save(self, filename: pathlib.Path) -> None:
