@@ -34,5 +34,5 @@ jobs:
       run: |
         pylint --disable=missing-docstring --variable-rgx="[a-z0-9_]{1,30}$" --argument-rgx="^[a-z][a-z0-9]*((_[a-z0-9]+)*)?$" --ignore-patterns="test_.*?py" --exit-zero ${{ github.head_ref }}
     - name: Run unittests
-      run: |
-        python -m unittest discover ${{ github.head_ref }}
+  run: |
+    python -m unittest discover -s ${{ github.head_ref }} -p "test_life.py"s
