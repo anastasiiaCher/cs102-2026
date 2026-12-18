@@ -38,12 +38,7 @@ def group(values: tp.List[T], n: int) -> tp.List[tp.List[T]]:
     >>> group([1,2,3,4,5,6,7,8,9], 3)
     [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     """
-    result = []
-
-    for i in range(0, len(values), n):
-        result.append(values[i : i + n])
-
-    return result
+    return [values[i : i + n] for i in range(0, len(values), n)]
 
 
 def get_row(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
@@ -67,12 +62,7 @@ def get_col(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str
     >>> get_col([['1', '2', '3'], ['4', '5', '6'], ['.', '8', '9']], (0, 2))
     ['3', '6', '9']
     """
-    result = []
-
-    for row in grid:
-        result.append(row[pos[1]])
-
-    return result
+    return [row[pos[1]] for row in grid]
 
 
 def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
@@ -85,16 +75,10 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     >>> get_block(grid, (8, 8))
     ['2', '8', '.', '.', '.', '5', '.', '7', '9']
     """
-    result = []
-
     row = pos[0] // 3 * 3
     col = pos[1] // 3 * 3
 
-    for i in range(row, row + 3):
-        for j in range(col, col + 3):
-            result.append(grid[i][j])
-
-    return result
+    return [grid[i][j] for i in range(row, row + 3) for j in range(col, col + 3)]
 
 
 def find_empty_positions(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.Tuple[int, int]]:
@@ -208,10 +192,8 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     >>> check_solution(solution)
     True
     """
-    grid = []
 
-    for i in range(9):
-        grid.append(["."] * 9)
+    grid = [["."] * 9 for _ in range(9)]
 
     solved = solve(grid)
 
