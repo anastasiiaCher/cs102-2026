@@ -23,11 +23,7 @@ class GUI(UI):
     def draw_grid(self) -> None:
         for row in range(self.life.rows):
             for col in range(self.life.cols):
-                color = (
-                    pygame.Color("green")
-                    if self.life.curr_generation[row][col] == 1
-                    else pygame.Color("white")
-                )
+                color = pygame.Color("green") if self.life.curr_generation[row][col] == 1 else pygame.Color("white")
                 rect = (
                     col * self.cell_size,
                     row * self.cell_size,
