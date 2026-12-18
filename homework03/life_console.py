@@ -24,9 +24,7 @@ class Console(UI):
         curses.cbreak()
         try:
             height, width = screen.getmaxyx()
-            screen = curses.newwin(
-                min(self.life.rows + 2, height), min(self.life.cols + 2, width), 0, 0
-            )
+            screen = curses.newwin(min(self.life.rows + 2, height), min(self.life.cols + 2, width), 0, 0)
             screen.timeout(200)
             while True:
                 screen.erase()
