@@ -1,8 +1,14 @@
-"""Запуск тестов из homework02 без конфликта имен."""
+"""Запуск тестов из папки homework02."""
+
 import pathlib
 import unittest
 
-def load_tests(loader, tests, pattern):
-    root = str(pathlib.Path(__file__).resolve().parent.parent)
-    start = str(pathlib.Path(root) / "homework02")
-    return loader.discover(start_dir=start, top_level_dir=root)
+
+def load_tests(
+    loader: unittest.TestLoader,
+    standard_tests: unittest.TestSuite,
+    pattern: str,
+) -> unittest.TestSuite:
+    """Загрузить тесты из homework02."""
+    start_dir = str(pathlib.Path(__file__).resolve().parent.parent / "homework02")
+    return loader.discover(start_dir, top_level_dir=start_dir)
