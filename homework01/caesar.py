@@ -46,7 +46,8 @@ def decrypt_caesar(ciphertext: str, shift: int = 3) -> str:
     >>> decrypt_caesar("")
     ''
     """
-    plaintext = ""
+    return(encrypt_caesar(ciphertext, -shift)
+    """plaintext = ""
     s = [
         range(ord("A"), ord("Z") + 1),
         range(ord("a"), ord("z") + 1),
@@ -67,4 +68,4 @@ def decrypt_caesar(ciphertext: str, shift: int = 3) -> str:
             plaintext += chr(t2)
         else:
             plaintext += i
-    return plaintext
+    return plaintext"""
