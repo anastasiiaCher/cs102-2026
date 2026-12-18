@@ -58,7 +58,10 @@ class GameOfLife:
 
     @property
     def is_max_generations_exceeded(self) -> bool:
-        return self.max_generations is not None and self.generations >= self.max_generations
+        return (
+            self.max_generations is not None
+            and self.generations >= self.max_generations
+        )
 
     @property
     def is_changing(self) -> bool:
