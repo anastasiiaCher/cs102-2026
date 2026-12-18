@@ -1,4 +1,4 @@
-iimport pygame
+import pygame
 from life import GameOfLife
 from pygame.locals import *
 from ui import UI
