@@ -44,3 +44,4 @@ def decrypt_caesar(ciphertext: str, shift: int = 3) -> str:
         else:
             plaintext += ch
     return plaintext
+result = encrypt_caesar("Polina")
