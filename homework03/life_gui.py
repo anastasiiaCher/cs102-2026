@@ -1,6 +1,7 @@
 import pygame
-from life import GameOfLife
 from pygame.locals import *
+
+from life import GameOfLife
 from ui import UI
 
 
@@ -16,14 +17,14 @@ class GUI(UI):
         self.screen = pygame.display.set_mode((self.width, self.height))
 
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
 
     def draw_grid(self) -> None:
-        """ Отрисовка клеток: живые зелёным, мёртвые белым """
+        """Отрисовка клеток: живые зелёным, мёртвые белым"""
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 if self.life.curr_generation[row][col] == 1:
@@ -35,7 +36,7 @@ class GUI(UI):
                 pygame.draw.rect(self.screen, colour, [x, y, self.cell_size, self.cell_size])
 
     def run(self) -> None:
-        """ Запустить игру """
+        """Запустить игру"""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")

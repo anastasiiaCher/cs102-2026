@@ -9,7 +9,7 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         # Рамка вокруг поля: по одной клетке сверху, снизу, слева и справа
         height = self.life.rows + 2
         width = self.life.cols + 2
@@ -25,7 +25,7 @@ class Console(UI):
         screen.addch(height - 1, width - 1, "+")
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 if self.life.curr_generation[row][col] == 1:

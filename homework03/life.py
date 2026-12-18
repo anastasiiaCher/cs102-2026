@@ -30,22 +30,22 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         """
-            Создание списка клеток.
+        Создание списка клеток.
 
-            Клетка считается живой, если ее значение равно 1, в противном случае клетка
-            считается мертвой, то есть, ее значение равно 0.
+        Клетка считается живой, если ее значение равно 1, в противном случае клетка
+        считается мертвой, то есть, ее значение равно 0.
 
-            Parameters
-            ----------
-            randomize : bool
-                Если значение истина, то создается матрица, где каждая клетка может
-                быть равновероятно живой или мертвой, иначе все клетки создаются мертвыми.
+        Parameters
+        ----------
+        randomize : bool
+            Если значение истина, то создается матрица, где каждая клетка может
+            быть равновероятно живой или мертвой, иначе все клетки создаются мертвыми.
 
-            Returns
-            ----------
-            out : Grid
-                Матрица клеток размером `cell_height` х `cell_width`.
-            """
+        Returns
+        ----------
+        out : Grid
+            Матрица клеток размером `cell_height` х `cell_width`.
+        """
         grid = []
         for i in range(self.rows):
             row = []
@@ -58,25 +58,24 @@ class GameOfLife:
             grid.append(row)
         return grid
 
-
     def get_neighbours(self, cell: Cell) -> Cells:
         """
-            Вернуть список соседних клеток для клетки `cell`.
+        Вернуть список соседних клеток для клетки `cell`.
 
-            Соседними считаются клетки по горизонтали, вертикали и диагоналям,
-            то есть, во всех направлениях.
+        Соседними считаются клетки по горизонтали, вертикали и диагоналям,
+        то есть, во всех направлениях.
 
-            Parameters
-            ----------
-            cell : Cell
-                Клетка, для которой необходимо получить список соседей. Клетка
-                представлена кортежем, содержащим ее координаты на игровом поле.
+        Parameters
+        ----------
+        cell : Cell
+            Клетка, для которой необходимо получить список соседей. Клетка
+            представлена кортежем, содержащим ее координаты на игровом поле.
 
-            Returns
-            ----------
-            out : Cells
-                Список соседних клеток.
-            """
+        Returns
+        ----------
+        out : Cells
+            Список соседних клеток.
+        """
         neighbours = []
 
         for i in range(-1, 2):
@@ -87,7 +86,6 @@ class GameOfLife:
                     neighbours.append(self.curr_generation[cell[0] + i][cell[1] + j])
         return neighbours
 
-
     def get_next_generation(self) -> Grid:
         newgrid = self.create_grid()
         for row in range(self.rows):
@@ -95,12 +93,12 @@ class GameOfLife:
                 state = self.curr_generation[row][col]
                 aliveneighbours = sum(self.get_neighbours((row, col)))  # внутренние () создают кортеж
                 if (state == 1 and (aliveneighbours == 2 or aliveneighbours == 3)) or (
-                        state == 0 and aliveneighbours == 3):
+                    state == 0 and aliveneighbours == 3
+                ):
                     newgrid[row][col] = 1
                 else:
                     newgrid[row][col] = 0
         return newgrid
-
 
     def step(self) -> None:
         """
@@ -110,12 +108,13 @@ class GameOfLife:
         self.curr_generation = self.get_next_generation()
         self.generations += 1
 
-
     @property
     def is_max_generations_exceeded(self) -> bool:
         """
         Не превысило ли текущее число поколений максимально допустимое.
         """
+        if self.max_generations is None:
+            return False
         if self.generations >= self.max_generations:
             return True
         return False
@@ -129,21 +128,22 @@ class GameOfLife:
             return True
         return False
 
-
     @staticmethod
     def from_file(filename: pathlib.Path) -> "GameOfLife":
         """
         Прочитать состояние клеток из указанного файла.
         """
         textlines = filename.read_text().split()
-        celllist = []
+        celllist: Grid = []
         for lines in textlines:
-            numlist = []
+            numlist: Cells = []
             for i in lines:
-                i = int(i)
-                numlist.append(i)
+                num = int(i)
+                numlist.append(num)
             celllist.append(numlist)
 
+        # Размер поля: строк столько, сколько строк в файле,
+        # столбцов столько, сколько символов в одной строке
         rows = len(celllist)
         cols = len(celllist[0])
         # Создаём игру нужного размера и заменяем её случайное поле полем из файла
