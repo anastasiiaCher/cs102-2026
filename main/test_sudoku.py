@@ -13,4 +13,4 @@ def load_tests(
     start_dir = str(
         pathlib.Path(__file__).resolve().parent.parent / "homework02"
     )
-    return loader.discover(start_dir)
+    return loader.discover(start_dir, top_level_dir=start_dir)
