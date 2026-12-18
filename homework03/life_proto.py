@@ -19,7 +19,7 @@ class GameOfLife:
         self.cell_width = self.width // self.cell_size
         self.cell_height = self.height // self.cell_size
         self.speed = speed
-        self.curr_generation = self.create_grid()
+        self.grid = self.create_grid()
 
     def draw_lines(self) -> None:
         for x in range(0, self.width, self.cell_size):
@@ -35,7 +35,7 @@ class GameOfLife:
     def draw_grid(self) -> None:
         for r in range(self.cell_height):
             for c in range(self.cell_width):
-                color = pygame.Color("green") if self.curr_generation[r][c] else pygame.Color("white")
+                color = pygame.Color("green") if self.grid[r][c] else pygame.Color("white")
                 pygame.draw.rect(
                     self.screen,
                     color,
@@ -56,7 +56,7 @@ class GameOfLife:
                     continue
                 nr, nc = r + dr, c + dc
                 if 0 <= nr < self.cell_height and 0 <= nc < self.cell_width:
-                    neighbours.append(self.curr_generation[nr][nc])
+                    neighbours.append(self.grid[nr][nc])
         return neighbours
 
     def get_next_generation(self) -> Grid:
@@ -64,7 +64,7 @@ class GameOfLife:
         for r in range(self.cell_height):
             for c in range(self.cell_width):
                 n = sum(self.get_neighbours((r, c)))
-                if self.curr_generation[r][c] == 1:
+                if self.grid[r][c] == 1:
                     new_grid[r][c] = 1 if n in (2, 3) else 0
                 else:
                     new_grid[r][c] = 1 if n == 3 else 0
@@ -75,7 +75,7 @@ class GameOfLife:
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
 
-        self.curr_generation = self.create_grid(randomize=True)
+        self.grid = self.create_grid(randomize=True)
 
         running = True
         while running:
@@ -87,7 +87,7 @@ class GameOfLife:
             self.draw_grid()
             self.draw_lines()
 
-            self.curr_generation = self.get_next_generation()
+            self.grid = self.get_next_generation()
 
             pygame.display.flip()
             clock.tick(self.speed)
