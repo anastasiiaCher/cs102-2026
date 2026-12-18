@@ -6,7 +6,7 @@ T = tp.TypeVar("T")
 
 
 def read_sudoku(path: tp.Union[str, pathlib.Path]) -> tp.List[tp.List[str]]:
-    """ Прочитать Судоку из указанного файла """
+    """Прочитать Судоку из указанного файла"""
     path = pathlib.Path(path)
     with path.open() as f:
         puzzle = f.read()
@@ -20,16 +20,11 @@ def create_grid(puzzle: str) -> tp.List[tp.List[str]]:
 
 
 def display(grid: tp.List[tp.List[str]]) -> None:
-    """Вывод Судоку """
+    """Вывод Судоку"""
     width = 2
     line = "+".join(["-" * (width * 3)] * 3)
     for row in range(9):
-        print(
-            "".join(
-                grid[row][col].center(width) + ("|" if str(col) in "25" else "")
-                for col in range(9)
-            )
-        )
+        print("".join(grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)))
         if str(row) in "25":
             print(line)
     print()
@@ -44,35 +39,31 @@ def group(values: tp.List[T], n: int) -> tp.List[tp.List[T]]:
     >>> group([1,2,3,4,5,6,7,8,9], 3)
     [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
     """
-    return [values[i:i + n] for i in range(0, len(values), n)]
+    return [values[i : i + n] for i in range(0, len(values), n)]
 
 
 def get_row(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
-    """ Возвращает все значения для номера строки, указанной в pos """
+    """Возвращает все значения для номера строки, указанной в pos"""
     return grid[pos[0]]
 
 
 def get_col(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
-    """ Возвращает все значения для номера столбца, указанного в pos """
+    """Возвращает все значения для номера столбца, указанного в pos"""
     return [row[pos[1]] for row in grid]
 
 
 def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
-    """ Возвращает все значения из квадрата, в который попадает позиция pos """
+    """Возвращает все значения из квадрата, в который попадает позиция pos"""
     row, col = pos
     start_row = row // 3 * 3
     start_col = col // 3 * 3
-    return [
-        grid[i][j]
-        for i in range(start_row, start_row + 3)
-        for j in range(start_col, start_col + 3)
-    ]
+    return [grid[i][j] for i in range(start_row, start_row + 3) for j in range(start_col, start_col + 3)]
 
 
 def find_empty_positions(
     grid: tp.List[tp.List[str]],
 ) -> tp.Optional[tp.Tuple[int, int]]:
-    """ Найти первую свободную позицию в пазле """
+    """Найти первую свободную позицию в пазле"""
     for i in range(len(grid)):
         for j in range(len(grid[i])):
             if grid[i][j] == ".":
@@ -80,17 +71,15 @@ def find_empty_positions(
     return None
 
 
-def find_possible_values(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.Set[str]:
-    """ Вернуть множество всех возможных значения для указанной позиции """
+def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.Set[str]:
+    """Вернуть множество всех возможных значения для указанной позиции"""
     all_values = set("123456789")
     used = set(get_row(grid, pos)) | set(get_col(grid, pos)) | set(get_block(grid, pos))
     return all_values - used
 
 
 def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
-    """ Поиск решения для указанного пазла """
+    """Поиск решения для указанного пазла"""
     pos = find_empty_positions(grid)
     if pos is None:
         return grid
@@ -105,7 +94,7 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
 
 
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
-    """ Если решение solution верно, то вернуть True, в противном случае False """
+    """Если решение solution верно, то вернуть True, в противном случае False"""
     digits = set("123456789")
     for i in range(9):
         if set(get_row(solution, (i, 0))) != digits:
@@ -120,7 +109,7 @@ def check_solution(solution: tp.List[tp.List[str]]) -> bool:
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
-    """ Генерация судоку заполненного на N элементов """
+    """Генерация судоку заполненного на N элементов"""
     grid = [["."] * 9 for _ in range(9)]
     first_row = list("123456789")
     random.shuffle(first_row)
