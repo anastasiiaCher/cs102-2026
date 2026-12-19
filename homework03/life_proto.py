@@ -10,7 +10,13 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
+    def __init__(
+        self,
+        width: int = 640,
+        height: int = 480,
+        cell_size: int = 10,
+        speed: int = 10,
+    ) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -30,9 +36,13 @@ class GameOfLife:
     def draw_lines(self) -> None:
         """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
+            )
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
+            pygame.draw.line(
+                self.screen, pygame.Color("black"), (0, y), (self.width, y)
+            )
 
     def run(self) -> None:
         """Запустить игру"""
@@ -42,7 +52,6 @@ class GameOfLife:
         self.screen.fill(pygame.Color("white"))
 
         # Создание списка клеток
-        # Создание списка клеток
         self.grid = self.create_grid(randomize=True)
 
         running = True
@@ -50,10 +59,10 @@ class GameOfLife:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
+            # Отрисовка списка клеток
             self.draw_grid()
             self.draw_lines()
 
-            # Отрисовка списка клеток
             # Выполнение одного шага игры (обновление состояния ячеек)
             self.grid = self.get_next_generation()
 
@@ -102,7 +111,11 @@ class GameOfLife:
                     color = pygame.Color("white")
                 x = j * self.cell_size
                 y = i * self.cell_size
-                pygame.draw.rect(self.screen, color, (x, y, self.cell_size, self.cell_size))
+                pygame.draw.rect(
+                    self.screen,
+                    color,
+                    (x, y, self.cell_size, self.cell_size),
+                )
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """

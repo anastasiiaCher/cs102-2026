@@ -37,7 +37,9 @@ class Console(UI):
         if max_y < self.life.rows + 3 or max_x < self.life.cols + 2:
             curses.endwin()
             print(
-                f"Терминал слишком маленький: нужно хотя бы {self.life.rows + 3} строк и {self.life.cols + 2} символов"
+                "Терминал слишком маленький: нужно хотя бы "
+                f"{self.life.rows + 3} строк и "
+                f"{self.life.cols + 2} символов"
             )
             return
         try:
@@ -46,12 +48,19 @@ class Console(UI):
                 screen.clear()
                 self.draw_borders(screen)
                 self.draw_grid(screen)
-                screen.addstr(self.life.rows + 2, 0, f"Generation: {self.life.generations}. Press q to quit")
+                screen.addstr(
+                    self.life.rows + 2,
+                    0,
+                    f"Generation: {self.life.generations}. Press q to quit",
+                )
                 screen.refresh()
                 key = screen.getch()
                 if key == ord("q"):
                     running = False
-                elif self.life.is_changing and not self.life.is_max_generations_exceeded:
+                elif (
+                    self.life.is_changing
+                    and not self.life.is_max_generations_exceeded
+                ):
                     self.life.step()
         finally:
             curses.endwin()
