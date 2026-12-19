@@ -114,7 +114,7 @@ class GameOfLife:
         """Прочитать состояние клеток из файла."""
         grid = []
 
-        with open(filename, "r", encoding="utf-8") as file:
+        with open(filename, encoding="utf-8") as file:
             for line in file:
                 row = [int(cell) for cell in line.strip()]
                 grid.append(row)
