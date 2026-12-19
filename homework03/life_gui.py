@@ -5,9 +5,7 @@ from ui import UI
 
 
 class GUI(UI):
-    def __init__(
-        self, life: GameOfLife, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
         super().__init__(life)
         self.cell_size = cell_size
         self.speed = speed
@@ -77,14 +75,9 @@ class GUI(UI):
                         col = x // self.cell_size
                         row = y // self.cell_size
 
-                        if (
-                            0 <= row < self.life.rows
-                            and 0 <= col < self.life.cols
-                        ):
+                        if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
                             current_value = self.life.curr_generation[row][col]
-                            self.life.curr_generation[row][col] = (
-                                1 - current_value
-                            )
+                            self.life.curr_generation[row][col] = 1 - current_value
 
             self.screen.fill(pygame.Color("white"))
 
