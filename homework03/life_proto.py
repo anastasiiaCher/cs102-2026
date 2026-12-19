@@ -37,11 +37,17 @@ class GameOfLife:
         """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(
-                self.screen, pygame.Color("black"), (x, 0), (x, self.height)
+                self.screen,
+                pygame.Color("black"),
+                (x, 0),
+                (x, self.height),
             )
         for y in range(0, self.height, self.cell_size):
             pygame.draw.line(
-                self.screen, pygame.Color("black"), (0, y), (self.width, y)
+                self.screen,
+                pygame.Color("black"),
+                (0, y),
+                (self.width, y),
             )
 
     def run(self) -> None:

@@ -55,12 +55,10 @@ class Console(UI):
                 )
                 screen.refresh()
                 key = screen.getch()
+                exceeded = self.life.is_max_generations_exceeded
                 if key == ord("q"):
                     running = False
-                elif (
-                    self.life.is_changing
-                    and not self.life.is_max_generations_exceeded
-                ):
+                elif self.life.is_changing and not exceeded:
                     self.life.step()
         finally:
             curses.endwin()
