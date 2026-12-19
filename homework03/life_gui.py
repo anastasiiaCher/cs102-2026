@@ -25,16 +25,13 @@ class GUI(UI):
         for row, cells in enumerate(self.life.curr_generation):
             for col, cell in enumerate(cells):
                 color = "green" if cell else "white"
-                rectangle = (col * self.cell_size, row * self.cell_size,
-                             self.cell_size, self.cell_size)
+                rectangle = (col * self.cell_size, row * self.cell_size, self.cell_size, self.cell_size)
                 pygame.draw.rect(self.screen, pygame.Color(color), rectangle)
 
     def run(self) -> None:
         # Copy from previous assignment
         pygame.init()
-        self.screen = pygame.display.set_mode(
-            (self.life.cols * self.cell_size, self.life.rows * self.cell_size)
-        )
+        self.screen = pygame.display.set_mode((self.life.cols * self.cell_size, self.life.rows * self.cell_size))
         pygame.display.set_caption("Game of Life")
         clock = pygame.time.Clock()
         paused = False

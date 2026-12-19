@@ -9,14 +9,14 @@ class Console(UI):
         super().__init__(life)
 
     def draw_borders(self, screen) -> None:
-        """ Отобразить рамку. """
+        """Отобразить рамку."""
         screen.border()
 
     def draw_grid(self, screen) -> None:
-        """ Отобразить состояние клеток. """
+        """Отобразить состояние клеток."""
         height, width = screen.getmaxyx()
-        for row, cells in enumerate(self.life.curr_generation[:height - 2]):
-            line = "".join("#" if cell else " " for cell in cells[:width - 2])
+        for row, cells in enumerate(self.life.curr_generation[: height - 2]):
+            line = "".join("#" if cell else " " for cell in cells[: width - 2])
             if line:
                 screen.addstr(row + 1, 1, line)
 
