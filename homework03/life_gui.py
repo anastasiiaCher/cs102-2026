@@ -1,7 +1,6 @@
 """Графическая версия с паузой и редактированием поля."""
 
 import pygame
-
 from life import GameOfLife
 from ui import UI
 
