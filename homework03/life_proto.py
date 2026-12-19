@@ -1,9 +1,8 @@
 import random
 import typing as tp
 
-from life import GameOfLife as LifeModel
-
 import pygame
+from life import GameOfLife as LifeModel
 from pygame.locals import *
 
 Cell = tp.Tuple[int, int]
