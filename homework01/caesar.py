@@ -14,15 +14,15 @@ def encrypt_caesar(plaintext: str, shift: int = 3) -> str:
     ## ord() - код символа. ord('A') -> 65, ord('Z') -> 90
     ## z - 25, счет с 0, всего 26
     for letter in plaintext:
-        if 'A' <= letter <= 'Z':
-            base = ord('A')
-        elif 'a' <= letter <= 'z':
-            base=ord('a')
+        if "A" <= letter <= "Z":
+            base = ord("A")
+        elif "a" <= letter <= "z":
+            base = ord("a")
         else:
             ciphertext += letter
             continue
-        pos = (ord(letter) - base + shift) %26
-        ciphertext += chr(base+pos)
+        pos = (ord(letter) - base + shift) % 26
+        ciphertext += chr(base + pos)
     return ciphertext
 
 
