@@ -132,7 +132,7 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
     pos = find_empty_positions(grid)
 
     if pos is None:
-        return grid if check_solution(grid) else None
+        return grid
 
     row, col = pos
 
