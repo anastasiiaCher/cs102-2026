@@ -2,15 +2,21 @@ import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
+from pygame.locals import QUIT  # pylint: disable=no-name-in-module
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
 
 
-class GameOfLife:
-    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
+class GameOfLife:  # pylint: disable=too-many-instance-attributes
+    def __init__(
+        self,
+        width: int = 640,
+        height: int = 480,
+        cell_size: int = 10,
+        speed: int = 10,
+    ) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -26,6 +32,8 @@ class GameOfLife:
 
         # Скорость протекания игры
         self.speed = speed
+        # Матрица клеток, заполняется случайно при запуске игры
+        self.grid = self.create_grid()
 
     def draw_lines(self) -> None:
         """Отрисовать сетку"""
@@ -36,7 +44,7 @@ class GameOfLife:
 
     def run(self) -> None:
         """Запустить игру"""
-        pygame.init()
+        pygame.init()  # pylint: disable=no-member
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
@@ -61,7 +69,7 @@ class GameOfLife:
 
             pygame.display.flip()
             clock.tick(self.speed)
-        pygame.quit()
+        pygame.quit()  # pylint: disable=no-member
 
     def create_grid(self, randomize: bool = False) -> Grid:
         """
@@ -82,7 +90,9 @@ class GameOfLife:
             Матрица клеток размером `cell_height` х `cell_width`.
         """
         return [
-            [random.randint(0, 1) if randomize else 0 for _ in range(self.cell_width)] for _ in range(self.cell_height)
+            [random.randint(0, 1) if randomize else 0 for _ in range(self.cell_width)]
+            # по одной такой строке на каждую строку поял (исправления под built)
+            for _ in range(self.cell_height)
         ]
 
     def draw_grid(self) -> None:
@@ -144,6 +154,6 @@ class GameOfLife:
         return new_grid
 
 
-if __name__=="__main__":
-    game =  GameOfLife(speed=5)
+if __name__ == "__main__":
+    game = GameOfLife(speed=5)
     game.run()

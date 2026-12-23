@@ -1,6 +1,11 @@
 import pygame
 from life import GameOfLife
-from pygame.locals import *
+from pygame.locals import (  # pylint: disable=no-name-in-module
+    K_SPACE,
+    KEYDOWN,
+    MOUSEBUTTONDOWN,
+    QUIT,
+)
 from ui import UI
 
 
@@ -30,14 +35,15 @@ class GUI(UI):
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 # Живая клетка зелёная, мёртвая белая
-                color = pygame.Color("green") if self.life.curr_generation[row][col] else pygame.Color("white")
+                alive = self.life.curr_generation[row][col]
+                color = pygame.Color("green") if alive else pygame.Color("white")
                 # первым идёт x (тсолбец), вторым y (строка)
                 rect = (col * self.cell_size, row * self.cell_size, self.cell_size, self.cell_size)
                 pygame.draw.rect(self.screen, color, rect)
 
     def run(self) -> None:
         # Copy from previous assignment
-        pygame.init()
+        pygame.init()  # pylint: disable=no-member
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
@@ -72,8 +78,9 @@ class GUI(UI):
                 if not self.life.is_changing or self.life.is_max_generations_exceeded:
                     running = False
             clock.tick(self.speed)
-        pygame.quit()
+        pygame.quit()  # pylint: disable=no-member
 
-if __name__=="__main__":
-    game =  GUI(GameOfLife((24, 32)), cell_size=20)
+
+if __name__ == "__main__":
+    game = GUI(GameOfLife((24, 32)), cell_size=20)
     game.run()
