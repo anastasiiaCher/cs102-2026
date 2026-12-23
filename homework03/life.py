@@ -29,22 +29,41 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        # Copy from previous assignment
-        pass
+        return [
+            [random.randint(0, 1) if randomize else 0 for _ in range(self.cols)]
+            for _ in range(self.rows)
+        ]
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        # Copy from previous assignment
-        pass
+        row, col = cell
+        return [
+            self.curr_generation[row + dr][col + dc]
+            for dr in (-1, 0, 1)
+            for dc in (-1, 0, 1)
+            if (dr, dc) != (0, 0)
+            and 0 <= row + dr < self.rows
+            and 0 <= col + dc < self.cols
+        ]
 
     def get_next_generation(self) -> Grid:
-        # Copy from previous assignment
-        pass
+        new_grid = self.create_grid()
+        for row_index, row in enumerate(self.curr_generation):
+            for col_index, cell in enumerate(row):
+                neighbours = self.get_neighbours((row_index, col_index))
+                alive = sum(neighbours)
+
+                if alive == 3 or (cell == 1 and alive == 2):
+                    new_grid[row_index][col_index] = 1
+
+        return new_grid
 
     def step(self) -> None:
         """
         Выполнить один шаг игры.
         """
-        pass
+        self.prev_generation = self.curr_generation
+        self.curr_generation = self.get_next_generation()
+        self.generations += 1
 
     @property
     def is_max_generations_exceeded(self) -> bool:
