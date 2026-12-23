@@ -1,5 +1,4 @@
 import pygame
-
 from life import GameOfLife as Life
 from life import Grid
 
