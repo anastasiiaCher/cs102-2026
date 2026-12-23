@@ -2,7 +2,7 @@ import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
+from pygame.locals import QUIT
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -79,7 +79,10 @@ class GameOfLife:
         out : Grid
             Матрица клеток размером `cell_height` х `cell_width`.
         """
-        pass
+        return [
+            [random.randint(0, 1) if randomize else 0 for _ in range(self.cell_width)]
+            for _ in range(self.cell_height)
+        ]
 
     def draw_grid(self) -> None:
         """
@@ -116,4 +119,6 @@ class GameOfLife:
         out : Grid
             Новое поколение клеток.
         """
-        pass
+if __name__ == "__main__":
+    game = GameOfLife(320, 240, 20)
+    game.run()
