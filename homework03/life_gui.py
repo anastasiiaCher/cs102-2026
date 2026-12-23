@@ -73,3 +73,7 @@ class GUI(UI):
                     running = False
             clock.tick(self.speed)
         pygame.quit()
+
+if __name__=="__main__":
+    game =  GUI(GameOfLife((24, 32)), cell_size=20)
+    game.run()

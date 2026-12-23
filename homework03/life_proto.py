@@ -142,3 +142,8 @@ class GameOfLife:
                 else:
                     new_grid[row][col] = 1 if alive == 3 else 0
         return new_grid
+
+
+if __name__=="__main__":
+    game =  GameOfLife(speed=5)
+    game.run()
