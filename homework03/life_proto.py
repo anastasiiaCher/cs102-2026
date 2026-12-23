@@ -116,7 +116,14 @@ class GameOfLife:
         out : Cells
             Список соседних клеток.
         """
-        pass
+        row, col = cell
+
+        return [
+            self.grid[row + dr][col + dc]
+            for dr in (-1, 0, 1)
+            for dc in (-1, 0, 1)
+            if (dr, dc) != (0, 0) and 0 <= row + dr < self.cell_height and 0 <= col + dc < self.cell_width
+        ]
 
     def get_next_generation(self) -> Grid:
         """
