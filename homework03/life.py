@@ -46,8 +46,8 @@ class GameOfLife:
             Матрица клеток размером `cell_height` х `cell_width`.
         """
         if randomize:
-            return [[random.randint(0, 1) for _ in range(self.rows)] for _ in range(self.cols)]
-        return [[0 for _ in range(self.rows)] for _ in range(self.cols)]
+            return [[random.randint(0, 1) for _ in range(self.cols)] for _ in range(self.rows)]
+        return [[0 for _ in range(self.cols)] for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
         """
@@ -73,7 +73,7 @@ class GameOfLife:
             for j in range(cell[1] - 1, cell[1] + 2):
                 if i == cell[0] and j == cell[1]:
                     continue
-                if 0 <= i < self.cols and 0 <= j < self.rows:
+                if 0 <= i < self.rows and 0 <= j < self.cols:
                     out.append(self.curr_generation[i][j])
         return out
 

@@ -50,7 +50,7 @@ class GameOfLife:
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
         # Создание списка клеток
-        self.grid = self.create_grid(randomize=True)
+        clock = pygame.time.Clock()
         running = True
         while running:
             for event in pygame.event.get():
@@ -58,6 +58,9 @@ class GameOfLife:
                     running = False
             self.draw_grid()
             self.draw_lines()
+            self.grid = self.get_next_generation()
+            pygame.display.flip()
+            clock.tick(self.speed)
             # Выполнение одного шага игры (обновление состояния ячеек)
         pygame.quit()
 
@@ -96,12 +99,7 @@ class GameOfLife:
                 pygame.draw.rect(
                     self.screen,
                     (pygame.Color("green") if self.grid[i][j] else pygame.Color("white")),
-                    (
-                        i * self.cell_size,
-                        j * self.cell_size,
-                        self.cell_size,
-                        self.cell_size,
-                    ),
+                    (j * self.cell_size, i * self.cell_size, self.cell_size, self.cell_size),
                 )
 
     def get_neighbours(self, cell: Cell) -> Cells:
