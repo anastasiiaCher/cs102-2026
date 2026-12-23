@@ -50,6 +50,7 @@ class GameOfLife:
         pygame.display.set_caption("Game of Life")
         self.screen.fill(pygame.Color("white"))
         # Создание списка клеток
+        self.grid = self.create_grid(randomize=True)
         clock = pygame.time.Clock()
         running = True
         while running:
