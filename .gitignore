@@ -10,3 +10,6 @@ coverage.xml
 # Mypy cache
 .mypy_cache/
 .idea/
+
+venv/
+venv-py314/
