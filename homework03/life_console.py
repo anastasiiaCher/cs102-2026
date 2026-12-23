@@ -28,10 +28,8 @@ class Console(UI):
             screen.refresh()
             if screen.getch() in (ord("q"), ord("Q"), 27):
                 return
-            if (
-                self.life.is_max_generations_exceeded
-                or not self.life.is_changing
-            ):
+            limit_reached = self.life.is_max_generations_exceeded
+            if limit_reached or not self.life.is_changing:
                 return
             self.life.step()
 

@@ -1,5 +1,4 @@
 import pygame
-
 from life import GameOfLife
 from ui import UI
 
@@ -45,7 +44,7 @@ class GUI(UI):
         """Запустить графический цикл игры."""
         pygame.init()
         pygame.display.set_caption(
-            "Игра «Жизнь» — пробел: пауза, левая кнопка: изменить клетку"
+            "Игра «Жизнь» — пробел: пауза, левая кнопка: изменить клетку",
         )
         clock = pygame.time.Clock()
         paused = False
@@ -54,32 +53,24 @@ class GUI(UI):
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         return
-                    if (
-                        event.type == pygame.KEYDOWN
-                        and event.key == pygame.K_SPACE
-                    ):
+                    is_keydown = event.type == pygame.KEYDOWN
+                    if is_keydown and event.key == pygame.K_SPACE:
                         paused = not paused
-                    if (
-                        paused
-                        and event.type == pygame.MOUSEBUTTONDOWN
-                        and event.button == 1
-                    ):
+                    is_click = event.type == pygame.MOUSEBUTTONDOWN
+                    if paused and is_click and event.button == 1:
                         x, y = event.pos
                         if 0 <= x < self.width and 0 <= y < self.height:
                             row, col = y // self.cell_size, x // self.cell_size
-                            self.life.curr_generation[row][col] = (
-                                1 - self.life.curr_generation[row][col]
-                            )
+                            cells = self.life.curr_generation[row]
+                            cells[col] = 1 - cells[col]
 
                 self.draw_grid()
                 self.draw_lines()
                 pygame.display.flip()
                 clock.tick(self.speed)
                 if not paused:
-                    if (
-                        self.life.is_max_generations_exceeded
-                        or not self.life.is_changing
-                    ):
+                    limit_reached = self.life.is_max_generations_exceeded
+                    if limit_reached or not self.life.is_changing:
                         return
                     self.life.step()
         finally:

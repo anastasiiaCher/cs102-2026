@@ -25,10 +25,9 @@ class GameOfLife:
     def create_grid(self, randomize: bool = False) -> Grid:
         """Создать случайное или пустое поле."""
         if randomize:
-            return [
-                [random.randint(0, 1) for _ in range(self.cols)]
-                for _ in range(self.rows)
-            ]
+            columns = range(self.cols)
+            rows = range(self.rows)
+            return [[random.randint(0, 1) for _ in columns] for _ in rows]
         return [[0] * self.cols for _ in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
@@ -47,9 +46,8 @@ class GameOfLife:
         for row in range(self.rows):
             for col in range(self.cols):
                 count = sum(self.get_neighbours((row, col)))
-                if count == 3 or (
-                    count == 2 and self.curr_generation[row][col] == 1
-                ):
+                alive = self.curr_generation[row][col] == 1
+                if count == 3 or (count == 2 and alive):
                     grid[row][col] = 1
         return grid
 
@@ -62,10 +60,8 @@ class GameOfLife:
     @property
     def is_max_generations_exceeded(self) -> bool:
         """Проверить достижение предела поколений."""
-        return (
-            self.max_generations is not None
-            and self.generations >= self.max_generations
-        )
+        limit = self.max_generations
+        return limit is not None and self.generations >= limit
 
     @property
     def is_changing(self) -> bool:
@@ -76,12 +72,12 @@ class GameOfLife:
     def from_file(filename: str | Path) -> "GameOfLife":
         """Загрузить игровое поле из файла."""
         lines = Path(filename).read_text(encoding="utf-8").strip().splitlines()
-        if not lines or any(
-            len(line) != len(lines[0]) or set(line) - {"0", "1"}
-            for line in lines
-        ):
+        width = len(lines[0]) if lines else 0
+        invalid_size = any(len(line) != width for line in lines)
+        invalid_cells = any(set(line) - {"0", "1"} for line in lines)
+        if not lines or invalid_size or invalid_cells:
             raise ValueError(
-                "В файле должно быть прямоугольное поле из нулей и единиц."
+                "В файле должно быть прямоугольное поле из нулей и единиц.",
             )
         life = GameOfLife((len(lines), len(lines[0])), randomize=False)
         life.curr_generation = [[int(cell) for cell in line] for line in lines]
