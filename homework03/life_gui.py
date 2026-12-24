@@ -38,26 +38,22 @@ class GUI(UI):
         self.screen.fill(pygame.Color("white"))
 
         running = True
-        paused = False
         while running:
             for event in pygame.event.get():
                 if event.type == QUIT:
                     running = False
-                elif event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
-                    paused = not paused
-                elif event.type == pygame.MOUSEBUTTONDOWN and paused:
-                    x, y = event.pos
-                    row = y // self.cell_size
-                    col = x // self.cell_size
-                    if 0 <= row < self.life.rows and 0 <= col < self.life.cols:
-                        self.life.curr_generation[row][col] = 1 - self.life.curr_generation[row][col]
 
-            self.draw_grid()
-            self.draw_lines()
+                self.draw_grid()
+                self.draw_lines()
 
-            if not paused and self.life.is_changing and not self.life.is_max_generations_exceeded:
-                self.life.step()
-
-            pygame.display.flip()
-            clock.tick(self.speed)
+                if self.life.is_changing and not self.life.is_max_generations_exceeded:
+                    self.life.step()
+                else:
+                    running = False
+                pygame.display.flip()
+                clock.tick(self.speed)
         pygame.quit()
+if __name__ == "__main__":
+    life = GameOfLife((24, 32), max_generations=50)
+    gui = GUI(life, cell_size=20, speed=10)
+    gui.run()
