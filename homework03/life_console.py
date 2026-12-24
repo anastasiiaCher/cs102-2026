@@ -36,6 +36,8 @@ class Console(UI):
                 curses.napms(100)
         finally:
             curses.endwin()
+
+
 if __name__ == "__main__":
     life = GameOfLife((24, 80))
     console = Console(life)
