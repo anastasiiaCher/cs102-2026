@@ -2,7 +2,7 @@ import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
+from pygame.locals import QUIT
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -146,12 +146,8 @@ class GameOfLife:
         for row in range(self.cell_height):
             for col in range(self.cell_width):
                 alive = sum(self.get_neighbours((row, col)))
-                if self.grid[row][col] == 1:
-                    if alive == 2 or alive == 3:
-                        new_grid[row][col] = 1
-                else:
-                    if alive == 3:
-                        new_grid[row][col] = 1
+                if alive == 3 or (alive == 2 and self.grid[row][col] == 1):
+                    new_grid[row][col] = 1
         return new_grid
 
 

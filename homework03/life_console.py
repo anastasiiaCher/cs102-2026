@@ -8,21 +8,21 @@ class Console(UI):
     def __init__(self, life: GameOfLife) -> None:
         super().__init__(life)
 
-    def draw_borders(self, screen) -> None:
+    def draw_borders(self, window) -> None:
         """Отобразить рамку."""
-        screen.border("|", "|", "-", "-", "+", "+", "+", "+")
+        window.border("|", "|", "-", "-", "+", "+", "+", "+")
 
-    def draw_grid(self, screen) -> None:
+    def draw_grid(self, window) -> None:
         """Отобразить состояние клеток."""
         for row in range(self.life.rows):
             for col in range(self.life.cols):
                 if self.life.curr_generation[row][col] == 1:
-                    screen.addch(row + 1, col + 1, "*")
+                    window.addch(row + 1, col + 1, "*")
                 else:
-                    screen.addch(row + 1, col + 1, " ")
+                    window.addch(row + 1, col + 1, " ")
 
     def run(self) -> None:
-        screen = curses.initscr()
+        curses.initscr()
         curses.noecho()
         curses.curs_set(0)
         window = curses.newwin(self.life.rows + 2, self.life.cols + 2, 0, 0)

@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -29,18 +26,15 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        grid = []
-        for row in range(self.rows):
-            line = []
-            for col in range(self.cols):
-                if randomize:
-                    line.append(random.randint(0, 1))
-                else:
-                    line.append(0)
-            grid.append(line)
-        return grid
+        """
+        Создать поле: случайное, если randomize=True, иначе из мёртвых клеток.
+        """
+        return [[random.randint(0, 1) if randomize else 0 for col in range(self.cols)] for row in range(self.rows)]
 
     def get_neighbours(self, cell: Cell) -> Cells:
+        """
+        Вернуть список значений соседних клеток для клетки cell.
+        """
         row, col = cell
         neighbours = []
         for dr in [-1, 0, 1]:
@@ -54,16 +48,15 @@ class GameOfLife:
         return neighbours
 
     def get_next_generation(self) -> Grid:
+        """
+        Вернуть следующее поколение клеток.
+        """
         new_grid = self.create_grid(randomize=False)
         for row in range(self.rows):
             for col in range(self.cols):
                 alive = sum(self.get_neighbours((row, col)))
-                if self.curr_generation[row][col] == 1:
-                    if alive == 2 or alive == 3:
-                        new_grid[row][col] = 1
-                else:
-                    if alive == 3:
-                        new_grid[row][col] = 1
+                if alive == 3 or (alive == 2 and self.curr_generation[row][col] == 1):
+                    new_grid[row][col] = 1
         return new_grid
 
     def step(self) -> None:
@@ -96,7 +89,7 @@ class GameOfLife:
         Прочитать состояние клеток из указанного файла.
         """
         grid = []
-        with open(filename) as f:
+        with open(filename, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if line:
@@ -109,6 +102,6 @@ class GameOfLife:
         """
         Сохранить текущее состояние клеток в указанный файл.
         """
-        with open(filename, "w") as f:
+        with open(filename, "w", encoding="utf-8") as f:
             for row in self.curr_generation:
                 f.write("".join(str(cell) for cell in row) + "\n")
