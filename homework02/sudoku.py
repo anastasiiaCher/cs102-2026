@@ -87,9 +87,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     start_row = (row // block_size) * block_size
     start_col = (col // block_size) * block_size
     return [
-        grid[r][c]
-        for r in range(start_row, start_row + block_size)
-        for c in range(start_col, start_col + block_size)
+        grid[r][c] for r in range(start_row, start_row + block_size) for c in range(start_col, start_col + block_size)
     ]
 
 
