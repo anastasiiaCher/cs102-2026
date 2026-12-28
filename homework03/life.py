@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -30,7 +27,6 @@ class GameOfLife:
 
     def create_grid(self, randomize: bool = False) -> Grid:
         return [[random.randint(0, 1) if randomize else 0 for _ in range(self.cols)] for _ in range(self.rows)]
-
 
     def get_neighbours(self, cell: Cell) -> Cells:
         row, col = cell

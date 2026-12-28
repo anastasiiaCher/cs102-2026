@@ -17,7 +17,7 @@ class Console(UI):
                 if cell == 1:
                     screen.addstr(i + 1, j + 1, "#")
                 else:
-                    screen.addstr(i + 1, j + 1, " ")       
+                    screen.addstr(i + 1, j + 1, " ")
 
     def run(self) -> None:
         screen = curses.initscr()
@@ -38,6 +38,7 @@ class Console(UI):
 
             self.life.step()
         curses.endwin()
+
 
 if __name__ == "__main__":
     life = GameOfLife((18, 50), max_generations=100)

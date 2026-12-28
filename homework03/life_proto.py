@@ -2,7 +2,6 @@ import random
 import typing as tp
 
 import pygame
-from pygame.locals import *
 
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
@@ -10,9 +9,7 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(
-        self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10
-    ) -> None:
+    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -29,9 +26,8 @@ class GameOfLife:
         # Скорость протекания игры
         self.speed = speed
 
-
     def draw_lines(self) -> None:
-        """ Отрисовать сетку """
+        """Отрисовать сетку"""
         for x in range(0, self.width, self.cell_size):
             pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
         for y in range(0, self.height, self.cell_size):
@@ -50,7 +46,7 @@ class GameOfLife:
         running = True
         while running:
             for event in pygame.event.get():
-                if event.type == QUIT:
+                if event.type == pygame.QUIT:
                     running = False
 
             self.draw_lines()
@@ -77,7 +73,6 @@ class GameOfLife:
                 if alive:
                     pygame.draw.rect(self.screen, "green", (j * size, i * size, size, size))
 
-
     def get_neighbours(self, cell: Cell) -> Cells:
         row, col = cell
         return [
@@ -94,6 +89,7 @@ class GameOfLife:
                 count = sum(self.get_neighbours((i, j)))
                 result[i][j] = int(count == 3 or (count == 2 and alive == 1))
         return result
+
 
 if __name__ == "__main__":
     GameOfLife().run()

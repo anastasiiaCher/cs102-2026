@@ -1,6 +1,7 @@
 import pygame
-from life import GameOfLife
 from pygame.locals import *
+
+from life import GameOfLife
 from ui import UI
 
 
@@ -61,6 +62,7 @@ class GUI(UI):
                     edited = False
         finally:
             pygame.quit()
+
 
 if __name__ == "__main__":
     GUI(GameOfLife((30, 45)), cell_size=20).run()
