@@ -123,54 +123,31 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
     """
     if len(grid) != 9 or any(len(row) != 9 for row in grid):
         return None
-    board = [row.copy() for row in grid]
-    rows = [DIGITS.copy() for _ in range(9)]
-    cols = [DIGITS.copy() for _ in range(9)]
-    blocks = [DIGITS.copy() for _ in range(9)]
-    empty = []
-    for i, row in enumerate(board):
-        for j, value in enumerate(row):
-            block = i // 3 * 3 + j // 3
-            if value == ".":
-                empty.append((i, j, block))
-            elif value in DIGITS:
-                rows[i].discard(value)
-                cols[j].discard(value)
-                blocks[block].discard(value)
-            else:
+    for row in grid:
+        for value in row:
+            if value != "." and value not in DIGITS:
                 return None
 
+    board = [row.copy() for row in grid]
+
     def search() -> bool:
-        if not empty:
+        pos = find_empty_positions(board)
+        if pos is None:
             return True
-        # Сначала пробуем клетку с наименьшим числом вариантов.
-        best = 10
-        for index, (i, j, b) in enumerate(empty):
-            options = rows[i] & cols[j] & blocks[b]
-            if not options:
-                return False
-            if len(options) < best:
-                best = len(options)
-                chosen = index
-                candidates = options
-                if best == 1:
-                    break
-        i, j, b = empty.pop(chosen)
-        for digit in sorted(candidates):
+
+        i, j = pos
+        options = find_possible_values(board, pos)
+        for digit in sorted(options):
             board[i][j] = digit
-            rows[i].remove(digit)
-            cols[j].remove(digit)
-            blocks[b].remove(digit)
             if search():
                 return True
-            rows[i].add(digit)
-            cols[j].add(digit)
-            blocks[b].add(digit)
-        board[i][j] = "."
-        empty.insert(chosen, (i, j, b))
+            board[i][j] = "."  # Отменяем ход, если дальше возник тупик.
+
         return False
 
-    return board if search() else None
+    if search():
+        return board
+    return None
 
 
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
