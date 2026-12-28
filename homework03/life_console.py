@@ -32,7 +32,13 @@ class Console(UI):
             self.draw_grid(screen)
             _, width = screen.getmaxyx()
             if width > 2:
-                title = f" Generation {self.life.generations} | q: quit "
+                if self.life.is_max_generations_exceeded:
+                    title = " Game over: generation limit reached | q: quit "
+                elif not self.life.is_changing:
+                    title = " Game over: stable field | q: quit "
+                else:
+                    title = f" Generation {self.life.generations} | q: quit "
+
                 screen.addnstr(0, 1, title, width - 2)
             screen.refresh()
 
