@@ -1,5 +1,6 @@
 import pygame
 from life import GameOfLife
+from life_proto import draw_grid_lines
 from ui import UI
 
 
@@ -14,11 +15,7 @@ class GUI(UI):
         self.screen: pygame.Surface
 
     def draw_lines(self) -> None:
-        black = pygame.Color("black")
-        for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, black, (x, 0), (x, self.height))
-        for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, black, (0, y), (self.width, y))
+        draw_grid_lines(self.screen, self.cell_size)
 
     def draw_grid(self) -> None:
         self.screen.fill(pygame.Color("white"))

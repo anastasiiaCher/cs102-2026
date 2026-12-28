@@ -4,6 +4,17 @@ from life import GameOfLife as LifeModel
 from life import Grid
 
 
+def draw_grid_lines(screen: pygame.Surface, cell_size: int) -> None:
+    width, height = screen.get_size()
+    black = pygame.Color("black")
+
+    for x in range(0, width, cell_size):
+        pygame.draw.line(screen, black, (x, 0), (x, height))
+
+    for y in range(0, height, cell_size):
+        pygame.draw.line(screen, black, (0, y), (width, y))
+
+
 class GameOfLife:
     def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
         self.width = width
@@ -34,11 +45,7 @@ class GameOfLife:
         return self.model.get_next_generation()
 
     def draw_lines(self) -> None:
-        black = pygame.Color("black")
-        for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, black, (x, 0), (x, self.height))
-        for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, black, (0, y), (self.width, y))
+        draw_grid_lines(self.screen, self.cell_size)
 
     def draw_grid(self) -> None:
         self.screen.fill(pygame.Color("white"))
