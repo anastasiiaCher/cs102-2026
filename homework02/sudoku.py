@@ -1,6 +1,5 @@
 import pathlib
 import random
-from turtle import width
 import typing as tp
 
 T = tp.TypeVar("T")
