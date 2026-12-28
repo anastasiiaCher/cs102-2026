@@ -29,8 +29,7 @@ class GameOfLife:
         self.generations = 1
 
     def create_grid(self, randomize: bool = False) -> Grid:
-        # Copy from previous assignment
-
+        """Создать пустое или случайно заполненное игровое поле."""
         grid = []
         for i in range(self.rows):
             row = []
@@ -43,7 +42,7 @@ class GameOfLife:
         return grid
 
     def get_neighbours(self, cell: Cell) -> Cells:
-        # Copy from previous assignment
+        """Вернуть состояния соседних клеток."""
         row, col = cell
         neighbours = []
         for i in range(-1, 2):
@@ -52,13 +51,15 @@ class GameOfLife:
                     continue
                 new_row = row + i
                 new_col = col + j
-                if new_row >= self.rows or new_col >= self.cols or new_row < 0 or new_col < 0:
+                row_out_of_bounds = new_row < 0 or new_row >= self.rows
+                col_out_of_bounds = new_col < 0 or new_col >= self.cols
+                if row_out_of_bounds or col_out_of_bounds:
                     continue
                 neighbours.append(self.curr_generation[new_row][new_col])
         return neighbours
 
     def get_next_generation(self) -> Grid:
-        # Copy from previous assignment
+        """Вычислить следующее поколение клеток."""
         new_grid = []
         for i in range(self.rows):
             row = []

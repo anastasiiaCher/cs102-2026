@@ -15,14 +15,24 @@ class GUI(UI):
         self.screen = pygame.display.set_mode((self.width, self.height))
 
     def draw_lines(self) -> None:
-        # Copy from previous assignment
+        """Отрисовать линии игрового поля."""
         for x in range(0, self.width, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (x, 0), (x, self.height))
+            pygame.draw.line(
+                self.screen,
+                pygame.Color("black"),
+                (x, 0),
+                (x, self.height),
+            )
         for y in range(0, self.height, self.cell_size):
-            pygame.draw.line(self.screen, pygame.Color("black"), (0, y), (self.width, y))
+            pygame.draw.line(
+                self.screen,
+                pygame.Color("black"),
+                (0, y),
+                (self.width, y),
+            )
 
     def draw_grid(self) -> None:
-        # Copy from previous assignment
+        """Отрисовать клетки в соответствии с их состоянием."""
         for i in range(self.life.rows):
             for j in range(self.life.cols):
                 cell = self.life.curr_generation[i][j]
@@ -36,8 +46,7 @@ class GUI(UI):
                 pygame.draw.rect(self.screen, color, rect)
 
     def run(self) -> None:
-        # Copy from previous assignment
-
+        """Запустить игру в графическом интерфейсе."""
         pygame.init()
         clock = pygame.time.Clock()
         pygame.display.set_caption("Game of Life")

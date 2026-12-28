@@ -10,7 +10,13 @@ Grid = tp.List[Cells]
 
 
 class GameOfLife:
-    def __init__(self, width: int = 640, height: int = 480, cell_size: int = 10, speed: int = 10) -> None:
+    def __init__(
+        self,
+        width: int = 640,
+        height: int = 480,
+        cell_size: int = 10,
+        speed: int = 10,
+    ) -> None:
         self.width = width
         self.height = height
         self.cell_size = cell_size
@@ -137,7 +143,9 @@ class GameOfLife:
                     continue
                 new_row = row + i
                 new_col = col + j
-                if new_row >= self.cell_height or new_col >= self.cell_width or new_row < 0 or new_col < 0:
+                row_out_of_bounds = new_row < 0 or new_row >= self.cell_height
+                col_out_of_bounds = new_col < 0 or new_col >= self.cell_width
+                if row_out_of_bounds or col_out_of_bounds:
                     continue
                 neighbours.append(self.grid[new_row][new_col])
         return neighbours

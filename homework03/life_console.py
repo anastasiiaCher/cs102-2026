@@ -22,12 +22,13 @@ class Console(UI):
             for j in range(self.life.cols):
                 cell = self.life.curr_generation[i][j]
                 if cell == 1:
-                    symbol = "*"  # alive
+                    symbol = "*"  # Живая клетка.
                 else:
-                    symbol = "."  # dead
+                    symbol = "."  # Мёртвая клетка.
                 screen.addstr(i + 1, j + 1, symbol)
 
     def run(self) -> None:
+        """Запустить игру в консоли."""
         screen = curses.initscr()
         screen.nodelay(True)
         while self.life.is_changing and not self.life.is_max_generations_exceeded:
