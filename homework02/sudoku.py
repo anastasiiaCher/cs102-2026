@@ -25,8 +25,7 @@ def display(grid: tp.List[tp.List[str]]) -> None:
     for row in range(9):
         print(
             "".join(
-                grid[row][col].center(width)
-                + ("|" if str(col) in "25" else "")
+                grid[row][col].center(width) + ("|" if str(col) in "25" else "")
                 for col in range(9)
             )
         )
@@ -46,9 +45,7 @@ def group(values: tp.List[T], n: int) -> tp.List[tp.List[T]]:
     return [values[i : i + n] for i in range(0, len(values), n)]
 
 
-def get_row(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.List[str]:
+def get_row(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
     """Возвращает все значения для номера строки, указанной в pos
     >>> get_row([['1', '2', '.'], ['4', '5', '6'], ['7', '8', '9']], (0, 0))
     ['1', '2', '.']
@@ -61,9 +58,7 @@ def get_row(
     return list(grid[row])
 
 
-def get_col(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.List[str]:
+def get_col(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
     """Возвращает все значения для номера столбца, указанного в pos
     >>> get_col([['1', '2', '.'], ['4', '5', '6'], ['7', '8', '9']], (0, 0))
     ['1', '4', '7']
@@ -76,9 +71,7 @@ def get_col(
     return [row[col] for row in grid]
 
 
-def get_block(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.List[str]:
+def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[str]:
     """Возвращает все значения из квадрата, в который попадает позиция pos
     >>> grid = read_sudoku('puzzle1.txt')
     >>> get_block(grid, (0, 1))
@@ -128,17 +121,11 @@ def find_possible_values(
     >>> values == {'2', '5', '9'}
     True
     """
-    used = (
-        set(get_row(grid, pos))
-        | set(get_col(grid, pos))
-        | set(get_block(grid, pos))
-    )
+    used = set(get_row(grid, pos)) | set(get_col(grid, pos)) | set(get_block(grid, pos))
     return set("123456789") - used
 
 
-def solve(
-    grid: tp.List[tp.List[str]]
-) -> tp.Optional[tp.List[tp.List[str]]]:
+def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
     """Решение пазла, заданного в grid"""
     """ Как решать Судоку?
         1. Найти свободную позицию
