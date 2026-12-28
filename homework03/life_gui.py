@@ -10,6 +10,8 @@ class GUI(UI):
 
     def __init__(self, life: GameOfLife, cell_size: int = 10, speed: int = 10) -> None:
         super().__init__(life)
+        if cell_size <= 0:
+            raise ValueError("Размер клетки должен быть положительным")
         self.cell_size = cell_size
         self.speed = speed
         self.paused = False

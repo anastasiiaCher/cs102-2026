@@ -2,9 +2,6 @@ import pathlib
 import random
 import typing as tp
 
-import pygame
-from pygame.locals import *
-
 Cell = tp.Tuple[int, int]
 Cells = tp.List[int]
 Grid = tp.List[Cells]
@@ -74,9 +71,18 @@ class GameOfLife:
     def from_file(filename: tp.Union[str, pathlib.Path]) -> "GameOfLife":
         """Прочитать состояние клеток из указанного файла."""
         lines = pathlib.Path(filename).read_text(encoding="utf-8").strip().splitlines()
-        if not lines or any(len(line) != len(lines[0]) or set(line) - {"0", "1"} for line in lines):
-            raise ValueError("Ожидается прямоугольное поле из нулей и единиц")
-        game = GameOfLife((len(lines), len(lines[0])), randomize=False)
+
+        if not lines:
+            raise ValueError("Файл с игровым полем пуст")
+
+        width = len(lines[0])
+        for line in lines:
+            if len(line) != width:
+                raise ValueError("Строки поля должны быть одинаковой длины")
+            if any(char not in "01" for char in line):
+                raise ValueError("В поле допустимы только 0 и 1")
+
+        game = GameOfLife((len(lines), width), randomize=False)
         game.curr_generation = [[int(char) for char in line] for line in lines]
         return game
 
