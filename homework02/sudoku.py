@@ -91,7 +91,31 @@ def check_solution(solution: tp.List[tp.List[str]]) -> bool:
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
-    base = create_grid("534678912672195348198342567859761423426853791713924856961537284287419635345286179")
+    base = create_grid("534678912672195348198342567" "859761423426853791713924856" "961537284287419635345286179")
+    digits = list("123456789")
+    random.shuffle(digits)
+    mapping = dict(zip("123456789", digits))
+    base = [[mapping[c] for c in row] for row in base]
+
+    rows = list(range(9))
+    for band in range(0, 9, 3):
+        block = rows[band : band + 3]
+        random.shuffle(block)
+        rows[band : band + 3] = block
+    bands = [0, 3, 6]
+    random.shuffle(bands)
+    base = [base[rows[b + i]] for b in bands for i in range(3)]
+
+    cols = list(range(9))
+    for stack in range(0, 9, 3):
+        block = cols[stack : stack + 3]
+        random.shuffle(block)
+        cols[stack : stack + 3] = block
+    stacks = [0, 3, 6]
+    random.shuffle(stacks)
+    new_cols = [cols[s + i] for s in stacks for i in range(3)]
+    base = [[row[c] for c in new_cols] for row in base]
+
     grid = [row[:] for row in base]
     cells = [(i, j) for i in range(9) for j in range(9)]
     random.shuffle(cells)
