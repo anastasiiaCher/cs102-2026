@@ -19,10 +19,7 @@ def create_grid(puzzle: str) -> tp.List[tp.List[str]]:
 def display(grid: tp.List[tp.List[str]]) -> None:
     line = "+".join(["-" * 6] * 3)
     for row in range(9):
-        cells = (
-            grid[row][col].center(2) + ("|" if str(col) in "25" else "")
-            for col in range(9)
-        )
+        cells = (grid[row][col].center(2) + ("|" if str(col) in "25" else "") for col in range(9))
         print("".join(cells))
         if str(row) in "25":
             print(line)
@@ -58,9 +55,7 @@ def find_empty_positions(
     return None
 
 
-def find_possible_values(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.Set[str]:
+def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.Set[str]:
     used = set(get_row(grid, pos)) | set(get_col(grid, pos))
     used |= set(get_block(grid, pos))
     return set("123456789") - used
@@ -96,11 +91,7 @@ def check_solution(solution: tp.List[tp.List[str]]) -> bool:
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
-    base = create_grid(
-        "534678912672195348198342567"
-        "859761423426853791713924856"
-        "961537284287419635345286179"
-    )
+    base = create_grid("534678912672195348198342567859761423426853791713924856961537284287419635345286179")
     grid = [row[:] for row in base]
     cells = [(i, j) for i in range(9) for j in range(9)]
     random.shuffle(cells)
