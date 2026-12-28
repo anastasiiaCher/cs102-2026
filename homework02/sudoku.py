@@ -23,12 +23,7 @@ def display(grid: tp.List[tp.List[str]]) -> None:
     width = 2
     line = "+".join(["-" * (width * 3)] * 3)
     for row in range(9):
-        print(
-            "".join(
-                grid[row][col].center(width) + ("|" if str(col) in "25" else "")
-                for col in range(9)
-            )
-        )
+        print("".join(grid[row][col].center(width) + ("|" if str(col) in "25" else "") for col in range(9)))
         if str(row) in "25":
             print(line)
     print()
@@ -84,11 +79,7 @@ def get_block(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.List[s
     row, col = pos
     row_start = (row // 3) * 3
     col_start = (col // 3) * 3
-    return [
-        grid[r][c]
-        for r in range(row_start, row_start + 3)
-        for c in range(col_start, col_start + 3)
-    ]
+    return [grid[r][c] for r in range(row_start, row_start + 3) for c in range(col_start, col_start + 3)]
 
 
 def find_empty_positions(
@@ -109,9 +100,7 @@ def find_empty_positions(
     return None
 
 
-def find_possible_values(
-    grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]
-) -> tp.Set[str]:
+def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -> tp.Set[str]:
     """Вернуть множество возможных значения для указанной позиции
     >>> grid = read_sudoku('puzzle1.txt')
     >>> values = find_possible_values(grid, (0,2))
@@ -162,11 +151,7 @@ def check_solution(solution: tp.List[tp.List[str]]) -> bool:
             return False
     for block_row in range(0, 9, 3):
         for block_col in range(0, 9, 3):
-            block = {
-                solution[r][c]
-                for r in range(block_row, block_row + 3)
-                for c in range(block_col, block_col + 3)
-            }
+            block = {solution[r][c] for r in range(block_row, block_row + 3) for c in range(block_col, block_col + 3)}
             if block != required:
                 return False
     return True
@@ -195,13 +180,7 @@ def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
     """
     base = 3
     side = 9
-    grid = [
-        [
-            str((base * (row % base) + row // base + col) % side + 1)
-            for col in range(side)
-        ]
-        for row in range(side)
-    ]
+    grid = [[str((base * (row % base) + row // base + col) % side + 1) for col in range(side)] for row in range(side)]
     to_remove = max(0, 81 - N)
     order = [(i * 37) % 81 for i in range(81)]
     for idx in order[:to_remove]:
