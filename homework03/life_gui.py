@@ -1,4 +1,5 @@
 import pygame
+
 from life import GameOfLife, Grid
 from ui import UI
 

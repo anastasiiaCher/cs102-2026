@@ -10,6 +10,8 @@ class Console(UI):
 
     def draw_grid(self, screen: curses.window) -> None:
         height, width = screen.getmaxyx()
+        if height <= 2 or width <= 2:
+            return
         for row_index, row in enumerate(self.life.curr_generation[: height - 2], start=1):
             line = "".join("#" if cell else " " for cell in row[: width - 2])
             screen.addstr(row_index, 1, line)
