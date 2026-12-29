@@ -1,5 +1,4 @@
 import pygame
-
 from life import GameOfLife as Life
 from life import Grid
 from life_gui import draw_cells, draw_grid_lines
