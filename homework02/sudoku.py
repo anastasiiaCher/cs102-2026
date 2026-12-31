@@ -112,8 +112,8 @@ def find_possible_values(grid: tp.List[tp.List[str]], pos: tp.Tuple[int, int]) -
 
 
 def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
-    """ Решение пазла, заданного в grid """
-    """ Как решать Судоку?
+    """Решение пазла, заданного в grid.
+
         1. Найти свободную позицию
         2. Найти все возможные значения, которые могут находиться на этой позиции
         3. Для каждого возможного значения:
@@ -123,13 +123,54 @@ def solve(grid: tp.List[tp.List[str]]) -> tp.Optional[tp.List[tp.List[str]]]:
     >>> solve(grid)
     [['5', '3', '4', '6', '7', '8', '9', '1', '2'], ['6', '7', '2', '1', '9', '5', '3', '4', '8'], ['1', '9', '8', '3', '4', '2', '5', '6', '7'], ['8', '5', '9', '7', '6', '1', '4', '2', '3'], ['4', '2', '6', '8', '5', '3', '7', '9', '1'], ['7', '1', '3', '9', '2', '4', '8', '5', '6'], ['9', '6', '1', '5', '3', '7', '2', '8', '4'], ['2', '8', '7', '4', '1', '9', '6', '3', '5'], ['3', '4', '5', '2', '8', '6', '1', '7', '9']]
     """
-    pass
+    pos = find_empty_positions(grid)
+    if pos is None:
+        return grid
+
+    # Начинаем с клетки, для которой меньше всего вариантов.
+    choices = find_possible_values(grid, pos)
+    for i, row in enumerate(grid):
+        if len(choices) <= 1:
+            break
+        for j, cell in enumerate(row):
+            if cell == ".":
+                values = find_possible_values(grid, (i, j))
+                if len(values) < len(choices):
+                    pos, choices = (i, j), values
+                    if len(choices) <= 1:
+                        break
+
+    row_index, col_index = pos
+    for value in sorted(choices):
+        grid[row_index][col_index] = value
+        result = solve(grid)
+        if result is not None:
+            return result
+        grid[row_index][col_index] = "."
+    return None
 
 
 def check_solution(solution: tp.List[tp.List[str]]) -> bool:
-    """ Если решение solution верно, то вернуть True, в противном случае False """
-    # TODO: Add doctests with bad puzzles
-    pass
+    """Проверить строки, столбцы и блоки заполненной доски.
+    >>> check_solution(read_sudoku("puzzle1.txt"))
+    False
+    >>> check_solution([list("123456789") for _ in range(9)])
+    False
+    >>> check_solution([list("123456789"[i:] + "123456789"[:i]) for i in range(9)])
+    False
+    """
+    if len(solution) != 9 or any(len(row) != 9 for row in solution):
+        return False
+
+    digits = set("123456789")
+    for i in range(9):
+        if set(get_row(solution, (i, 0))) != digits or set(get_col(solution, (0, i))) != digits:
+            return False
+    for i in range(0, 9, 3):
+        for j in range(0, 9, 3):
+            if set(get_block(solution, (i, j))) != digits:
+                return False
+    return True
 
 
 def generate_sudoku(N: int) -> tp.List[tp.List[str]]:
@@ -165,3 +206,4 @@ if __name__ == "__main__":
             print(f"Puzzle {fname} can't be solved")
         else:
             display(solution)
+            print("Solution is correct" if check_solution(solution) else "Ooops")
