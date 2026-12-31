@@ -11,7 +11,11 @@ def encrypt_caesar(plaintext: str, shift: int = 3) -> str:
     ''
     """
     ciphertext = ""
-    # PUT YOUR CODE HERE
+    for char in plaintext:
+        if char.isascii() and char.isalpha():
+            base = ord("A") if char.isupper() else ord("a")
+            char = chr(base + (ord(char) - base + shift) % 26)
+        ciphertext += char
     return ciphertext
 
 
@@ -28,5 +32,5 @@ def decrypt_caesar(ciphertext: str, shift: int = 3) -> str:
     ''
     """
     plaintext = ""
-    # PUT YOUR CODE HERE
+    plaintext = encrypt_caesar(ciphertext, -shift)
     return plaintext
