@@ -112,6 +112,6 @@ if __name__ == "__main__":
     encrypted_msg = encrypt(public, message)
     print("Your encrypted message is: ")
     print("".join(map(lambda x: str(x), encrypted_msg)))
-    print("Decrypting message with private key ", public, " . . .")
+    print("Decrypting message with private key . . .")
     print("Your message is:")
     print(decrypt(private, encrypted_msg))
